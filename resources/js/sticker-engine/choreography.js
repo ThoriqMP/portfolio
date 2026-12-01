@@ -173,10 +173,15 @@ export function animateToGrid(engine, activeCategory = 'all') {
         (s) => activeCategory !== 'all' && s.item.category !== activeCategory
     );
 
-    const cols = isMobile ? 2 : Math.min(4, Math.max(2, Math.ceil(Math.sqrt(visibleStickers.length * 1.4))));
-    const rows = Math.ceil(visibleStickers.length / cols);
-    const spacingX = isMobile ? 3.2 : 3.55;
-    const spacingY = isMobile ? 2.9 : 2.95;
+    const count = visibleStickers.length;
+    const isDense = count > 8;
+    const cols = isMobile
+        ? (isDense ? 3 : 2)
+        : Math.min(isDense ? 5 : 4, Math.max(2, Math.ceil(Math.sqrt(count * 1.45))));
+    const rows = Math.ceil(count / cols);
+    const spacingX = isMobile ? (isDense ? 2.45 : 3.1) : (isDense ? 2.85 : 3.55);
+    const spacingY = isMobile ? (isDense ? 2.35 : 2.9) : (isDense ? 2.35 : 2.95);
+    const itemScale = isMobile ? (isDense ? 0.66 : 0.82) : (isDense ? 0.76 : 0.92);
 
     visibleStickers.forEach((s, i) => {
         const col = i % cols;
@@ -192,7 +197,7 @@ export function animateToGrid(engine, activeCategory = 'all') {
             y: targetY,
             z: 0.35,
             duration: dur,
-            delay: prefersReducedMotion() ? 0 : i * 0.025,
+            delay: prefersReducedMotion() ? 0 : i * 0.02,
             ease: 'power3.out',
             overwrite: 'auto',
         });
@@ -205,9 +210,9 @@ export function animateToGrid(engine, activeCategory = 'all') {
             overwrite: 'auto',
         });
         gsap.to(s.group.scale, {
-            x: isMobile ? 0.82 : 0.92,
-            y: isMobile ? 0.82 : 0.92,
-            z: isMobile ? 0.82 : 0.92,
+            x: itemScale,
+            y: itemScale,
+            z: itemScale,
             duration: dur * 0.85,
             ease: 'power3.out',
             overwrite: 'auto',

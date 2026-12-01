@@ -173,10 +173,10 @@ class PublicController extends Controller
             }
         }
 
-        // 3. Experience Retro Typographic Stamps (Top 3)
+        // 3. Experience Retro Typographic Stamps (All)
         $typoAccents = ['#637544', '#455230', '#455230', '#637544'];
         if ($user->experiences && $user->experiences->count() > 0) {
-            foreach ($user->experiences->take(3) as $eIdx => $exp) {
+            foreach ($user->experiences as $eIdx => $exp) {
                 $period = ($exp->start_date ? $exp->start_date->format('Y') : '2024')
                     . '–' . ($exp->end_date ? $exp->end_date->format('Y') : 'NOW');
                 $items[] = [
@@ -204,9 +204,9 @@ class PublicController extends Controller
             }
         }
 
-        // 4. Skill / Badge 3D Poker-Chip / Coin Stickers (Top 4)
+        // 4. Skill / Badge 3D Poker-Chip / Coin Stickers (All from CMS)
         $badgeList = ($user->badges && $user->badges->count() > 0)
-            ? $user->badges->take(4)->map(fn ($b) => ['id' => 'badge-' . $b->id, 'name' => $b->name, 'color' => $b->bg_color ?: '#455230'])->values()->all()
+            ? $user->badges->map(fn ($b) => ['id' => 'badge-' . $b->id, 'name' => $b->name, 'color' => $b->bg_color ?: '#455230'])->values()->all()
             : [
                 ['id' => 'badge-laravel', 'name' => 'LARAVEL 13', 'color' => '#455230'],
                 ['id' => 'badge-three', 'name' => 'THREE.JS', 'color' => '#455230'],
@@ -236,9 +236,9 @@ class PublicController extends Controller
             ];
         }
 
-        // 5. Testimonial Note Stickers (Top 2 approved)
+        // 5. Testimonial Note Stickers (All approved)
         if ($testimonials && $testimonials->count() > 0) {
-            foreach ($testimonials->take(2) as $tIdx => $testi) {
+            foreach ($testimonials as $tIdx => $testi) {
                 $items[] = [
                     'id' => 'testimonial-' . $testi->id,
                     'type' => 'testimonial',
