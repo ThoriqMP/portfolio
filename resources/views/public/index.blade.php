@@ -1,106 +1,122 @@
 @extends('layouts.public')
 
 @section('content')
-<!-- Hero Section (Organic Paper Texture, 3-Column Mockup Composition & Ambient Warmth) -->
-<section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden w-full max-w-full">
-    <!-- Soft Reddish-Orange Ambient Glow (Morph Bloom on load + breathing pulse) -->
-    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] max-w-full h-[350px] bg-accent-400/15 blur-[120px] rounded-full pointer-events-none -z-0 animate-aura-bloom"></div>
+<!-- Hero Section (Obsidian Dark Mode, Kinetic Typography & Interactive Three.js 3D Stage) -->
+<section id="hero" class="relative min-h-screen flex items-center pt-28 pb-20 md:pt-36 md:pb-24 overflow-hidden w-full max-w-full bg-[#0A0A0A] text-[#F8FAFC]">
+    <!-- Ambient Obsidian Glow Orbs -->
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[760px] max-w-full h-[380px] bg-accent-500/15 blur-[140px] rounded-full pointer-events-none z-0"></div>
+    <div class="absolute bottom-0 right-0 w-[460px] max-w-full h-[360px] bg-blue-500/10 blur-[140px] rounded-full pointer-events-none z-0"></div>
 
-    <!-- Giant Faint Background Watermark: Title from Mockup -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none z-0 flex items-center justify-center">
-        <div class="select-none text-[5rem] sm:text-[9rem] md:text-[13rem] lg:text-[16rem] font-black text-slate-900/[0.03] uppercase tracking-tighter whitespace-nowrap">
+    <!-- Interactive Three.js 3D WebGL Canvas (Iridescent TorusKnot + Wireframe Cage + Particles) -->
+    <div data-hero-3d class="absolute inset-0 w-full h-full pointer-events-none z-[1] opacity-85" aria-hidden="true"></div>
+
+    <!-- Subtle Vignette for Crisp Typography Contrast -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(10,10,10,0.75)_100%)] pointer-events-none z-[2]"></div>
+
+    <!-- Giant Faint Background Watermark -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-[1] flex items-center justify-center">
+        <div class="font-brand select-none text-[4.5rem] sm:text-[8rem] md:text-[12rem] lg:text-[15rem] font-black text-white/[0.025] uppercase tracking-tighter whitespace-nowrap">
             {{ strtoupper($user->title ?? 'BRAND DESIGNER') }}
         </div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
             
-            <!-- Left Column: Typographic Hero & Intro (Dramatic Morph-In Entrance) -->
-            <div class="lg:col-span-4 space-y-5 text-center lg:text-left min-w-0 animate-morph-left">
-                <div class="space-y-1">
-                    <span class="block text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-slate-800">
+            <!-- Left Column: Kinetic Display Typography & Magnetic CTAs -->
+            <div class="lg:col-span-4 space-y-6 text-center lg:text-left min-w-0">
+                <!-- Availability Pill -->
+                <div data-hero-stagger class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 backdrop-blur-md">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-slate-300">
+                        Available for Projects
+                    </span>
+                </div>
+
+                <!-- Kinetic Headline (Unbounded Display Font) -->
+                <div class="space-y-1.5">
+                    <span data-hero-kinetic class="block font-brand text-lg sm:text-2xl font-bold uppercase tracking-[0.22em] text-slate-400">
                         I'M
                     </span>
-                    <h1 class="text-5xl sm:text-7xl md:text-8xl font-black italic tracking-tighter text-slate-950 leading-none break-words">
+                    <h1 data-hero-kinetic class="font-brand text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white leading-[0.95] break-words">
                         {{ explode(' ', $user->name ?? 'Ethan')[0] }}
                     </h1>
                 </div>
 
-                <!-- Stylized Title Pill with Spring Morph -->
-                <div>
-                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-accent-500 text-white shadow-sm shadow-accent-500/30 transition-transform duration-300 hover:scale-105 cursor-default animate-morph-pill">
+                <!-- Stylized Title Pill -->
+                <div data-hero-stagger>
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-accent-500 text-white shadow-lg shadow-accent-500/30 transition-transform duration-300 hover:scale-105 cursor-default">
                         {{ $user->title ?? 'DIGITAL PRODUCT DESIGNER' }}
                     </span>
                 </div>
 
                 <!-- Bio / Intro Copy -->
-                <p class="text-sm sm:text-base font-normal text-slate-600 leading-relaxed max-w-md mx-auto lg:mx-0">
+                <p data-hero-stagger class="text-sm sm:text-base font-normal text-slate-300/90 leading-relaxed max-w-md mx-auto lg:mx-0">
                     {{ $user->bio ?? 'Creating meaningful digital products that drive engagement, solve complex business problems, and elevate human experiences.' }}
                 </p>
 
-                <!-- Quick Action Buttons (Staggered Morph Pop) -->
-                <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                    <a href="#projects" class="animate-morph-tool delay-300 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-slate-900 hover:bg-accent-500 text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md hover:shadow-accent-500/25 hover:-translate-y-0.5 active:translate-y-0">
+                <!-- Magnetic Quick Action Buttons -->
+                <div data-hero-stagger class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                    <a href="#projects" data-magnetic data-magnetic-strength="0.35" data-cursor-label="EXPLORE" class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent-500 hover:bg-accent-600 text-white text-xs sm:text-sm font-semibold transition-colors duration-200 shadow-lg shadow-accent-500/25">
                         Explore Work
-                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </a>
-                    <a href="#about" class="animate-morph-tool delay-350 inline-flex items-center px-5 py-2.5 rounded-full border border-paper-300 hover:border-slate-800 bg-white/70 hover:bg-white text-xs sm:text-sm font-semibold text-slate-800 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                    <a href="#about" data-magnetic data-magnetic-strength="0.28" class="inline-flex items-center px-5 py-3 rounded-full border border-white/15 hover:border-accent-500/60 bg-white/[0.04] hover:bg-white/[0.08] text-xs sm:text-sm font-semibold text-slate-100 backdrop-blur-md transition-colors duration-200">
                         About Me
                     </a>
                 </div>
             </div>
 
-            <!-- Middle Column: Portrait Cutout Photo with Morph-In Glassmorphism Tools Card -->
-            <div class="lg:col-span-4 flex flex-col items-center justify-center order-first lg:order-none">
-                <!-- Portrait Cutout Container with Organic Morph-In -->
-                <div class="animate-morph-portrait relative w-64 h-80 sm:w-80 sm:h-96 md:w-96 md:h-[430px] flex items-end justify-center">
+            <!-- Middle Column: Portrait Cutout Photo with Obsidian Glassmorphism Tools Card -->
+            <div data-hero-stagger class="lg:col-span-4 flex flex-col items-center justify-center order-first lg:order-none">
+                <!-- Portrait Cutout Container -->
+                <div class="relative w-64 h-80 sm:w-80 sm:h-96 md:w-96 md:h-[430px] flex items-end justify-center">
                     <!-- Subtle ambient warmth behind portrait -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-accent-500/15 to-transparent rounded-full blur-2xl -z-10 animate-aura-pulse"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-accent-500/25 via-accent-500/5 to-transparent rounded-full blur-3xl -z-10 animate-aura-pulse"></div>
 
                     @if ($user->avatar_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($user->avatar_path))
                         <img src="{{ asset('storage/' . $user->avatar_path) }}" 
                              alt="{{ $user->name }}" 
-                             class="w-full h-full object-cover object-top rounded-3xl drop-shadow-2xl transition-transform duration-700 hover:scale-[1.02]">
+                             class="w-full h-full object-cover object-top rounded-3xl drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)] transition-transform duration-700 hover:scale-[1.02]">
                     @else
-                        <!-- High Fidelity Designer Portrait Matching Mockup -->
-                        <div class="relative w-full h-full overflow-hidden rounded-3xl group">
+                        <!-- High Fidelity Designer Portrait -->
+                        <div class="relative w-full h-full overflow-hidden rounded-3xl group border border-white/10">
                             <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" 
                                  alt="{{ $user->name ?? 'Ethan Ward' }}" 
-                                 class="w-full h-full object-cover object-top drop-shadow-2xl filter contrast-[1.02] brightness-[1.02] transition-transform duration-700 group-hover:scale-105">
-                            <!-- Soft subtle bottom gradient overlay -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-white/20 via-transparent to-transparent"></div>
+                                 class="w-full h-full object-cover object-top drop-shadow-2xl filter contrast-[1.04] transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/50 via-transparent to-transparent"></div>
                         </div>
                     @endif
                 </div>
 
-                <!-- Glassmorphism Tools Card Floating on Lower Photo -->
-                <!-- Outer wrapper handles the continuous floating levitation -->
+                <!-- Obsidian Glassmorphism Tools Card Floating on Lower Photo -->
                 <div class="relative -mt-10 sm:-mt-14 w-full max-w-[340px] sm:max-w-[420px] z-20 px-2 sm:px-0 animate-float-levitate">
-                    <!-- Inner card runs the dramatic Morph-In entrance + Specular Shimmer Wipe -->
-                    <div class="animate-morph-glass morph-shimmer bg-white/80 backdrop-blur-xl border border-white/90 shadow-[0_16px_36px_rgba(15,23,42,0.12)] rounded-2xl sm:rounded-3xl p-3 sm:p-4 transition-all duration-300 hover:shadow-[0_24px_48px_rgba(255,77,45,0.18)] hover:border-white">
+                    <div class="morph-shimmer bg-[#121218]/85 backdrop-blur-2xl border border-white/12 shadow-[0_20px_48px_rgba(0,0,0,0.65)] rounded-2xl sm:rounded-3xl p-3 sm:p-4 transition-all duration-300 hover:border-accent-500/40 hover:shadow-[0_24px_54px_rgba(255,77,45,0.2)]">
                         <!-- Top Header Indicator -->
-                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/60">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
                             <div class="flex items-center gap-1.5">
                                 <span class="relative flex h-2 w-2">
                                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                     <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                                 </span>
-                                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-800">
+                                <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-100">
                                     Tools &amp; Stack
                                 </span>
                             </div>
-                            <span class="text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent-50 text-accent-600 border border-accent-200 transition-colors hover:bg-accent-100">
+                            <span class="text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent-500/15 text-accent-400 border border-accent-500/30">
                                 10 Core Tools
                             </span>
                         </div>
 
-                        <!-- 10 Tools Grid (Cascading Morph Pop for each tool) -->
+                        <!-- 10 Tools Grid -->
                         <div class="grid grid-cols-5 gap-1 sm:gap-1.5 text-center">
                             <!-- 1. Figma -->
-                            <div class="animate-morph-tool delay-100 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/>
@@ -110,13 +126,13 @@
                                         <path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     Figma
                                 </span>
                             </div>
 
                             <!-- 2. Capcut -->
-                            <div class="animate-morph-tool delay-150 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <rect width="32" height="32" rx="7" fill="#0F172A"/>
@@ -124,13 +140,13 @@
                                         <path d="M7 20.5C7 20.5 10.5 18 16 18C21.5 18 25 20.5 25 20.5L23.5 16C23.5 16 20 18 16 18C12 18 8.5 16 8.5 16L7 20.5Z" fill="#00D2C4"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     Capcut
                                 </span>
                             </div>
 
                             <!-- 3. Laravel -->
-                            <div class="animate-morph-tool delay-200 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M37.3 12.3L21.4 3.1c-.8-.5-1.9-.5-2.8 0L2.7 12.3c-.9.5-1.4 1.4-1.4 2.4v18.4c0 1 .5 1.9 1.4 2.4l15.9 9.2c.8.5 1.9.5 2.8 0l15.9-9.2c.9-.5 1.4-1.4 1.4-2.4V14.7c0-1-.5-1.9-1.4-2.4z" fill="#FF2D20"/>
@@ -139,13 +155,13 @@
                                         <path d="M35 16.3L20 25v13.5l15-8.7V16.3z" fill="#B31911"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     Laravel
                                 </span>
                             </div>
 
                             <!-- 4. Rust -->
-                            <div class="animate-morph-tool delay-250 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <circle cx="16" cy="16" r="14" fill="#1E1E1E"/>
@@ -153,51 +169,51 @@
                                         <path d="M12 10h5.5c2.3 0 4 1.3 4 3.5 0 1.8-1.3 3-3.2 3.4L22 22h-3l-3.3-4.8H14.5V22H12V10zm2.5 5h2.8c1.1 0 1.9-.6 1.9-1.5s-.8-1.5-1.9-1.5h-2.8V15z" fill="#FFFFFF"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     Rust
                                 </span>
                             </div>
 
                             <!-- 5. PHP -->
-                            <div class="animate-morph-tool delay-300 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <ellipse cx="16" cy="16" rx="15" ry="9.5" fill="#777BB4"/>
                                         <path d="M9.5 12.5h2.3c1.5 0 2.3.7 2 2-.3 1.3-1.6 2-3 2h-1.3l-.7 3H7.3l2.2-7zm1 2.7h.8c.8 0 1.4-.3 1.5-.9.1-.5-.3-.8-1.1-.8h-.8l-.4 1.7zm6-2.7h1.5l-.7 3h2.2l.7-3h1.5l-1.6 7h-1.5l.7-2.8h-2.2l-.7 2.8h-1.5l1.6-7zm7.5 0h2.3c1.5 0 2.3.7 2 2-.3 1.3-1.6 2-3 2h-1.3l-.7 3h-1.5l2.2-7zm1 2.7h.8c.8 0 1.4-.3 1.5-.9.1-.5-.3-.8-1.1-.8h-.8l-.4 1.7z" fill="#FFFFFF"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     PHP
                                 </span>
                             </div>
 
                             <!-- 6. Tailwind -->
-                            <div class="animate-morph-tool delay-350 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M16 9c-4 0-6.5 2-7.5 6 1.5-2 3.5-2.7 6-2 1.4.4 2.4 1.4 3.5 2.6C19.8 17.4 22 20 27 20c4 0 6.5-2 7.5-6-1.5 2-3.5 2.7-6 2-1.4-.4-2.4-1.4-3.5-2.6C23.2 11.6 21 9 16 9zm-11 9c-4 0-6.5 2-7.5 6 1.5-2 3.5-2.7 6-2 1.4.4 2.4 1.4 3.5 2.6C8.8 26.4 11 29 16 29c4 0 6.5-2 7.5-6-1.5 2-3.5 2.7-6 2-1.4-.4-2.4-1.4-3.5-2.6C12.2 20.6 10 18 5 18z" transform="scale(0.85) translate(2, 0)" fill="#06B6D4"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     Tailwind
                                 </span>
                             </div>
 
                             <!-- 7. Supabase -->
-                            <div class="animate-morph-tool delay-400 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <rect width="32" height="32" rx="7" fill="#1C1C1C"/>
                                         <path d="M18.8 3L6.5 18.2c-.6.8 0 1.9 1 1.9H16l-2.8 9.9c-.4 1.2 1.1 2 2 1.1L27.5 15.9c.6-.8 0-1.9-1-1.9H18l2.8-9.9c.4-1.2-1.1-2-2-1.1z" fill="#3ECF8E"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     Supabase
                                 </span>
                             </div>
 
                             <!-- 8. MY SQL -->
-                            <div class="animate-morph-tool delay-450 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <rect width="32" height="32" rx="7" fill="#00758F"/>
@@ -206,13 +222,13 @@
                                         <path d="M12 21c2 2 6 3 9 1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     MY SQL
                                 </span>
                             </div>
 
                             <!-- 9. MEDIAMTX -->
-                            <div class="animate-morph-tool delay-500 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <rect width="32" height="32" rx="7" fill="#4F46E5"/>
@@ -221,13 +237,13 @@
                                         <circle cx="14" cy="16" r="2" fill="#4F46E5"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     MEDIAMTX
                                 </span>
                             </div>
 
                             <!-- 10. WEB RTC -->
-                            <div class="animate-morph-tool delay-600 flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/90 hover:scale-105 transition-all duration-150 group/tool cursor-default">
+                            <div class="flex flex-col items-center justify-center p-1 sm:p-1.5 rounded-xl hover:bg-white/[0.08] hover:scale-105 transition-all duration-150 group/tool cursor-default">
                                 <div class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                                     <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <rect width="32" height="32" rx="7" fill="#0284C7"/>
@@ -238,7 +254,7 @@
                                         <circle cx="16" cy="17" r="1.3" fill="#38BDF8"/>
                                     </svg>
                                 </div>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 group-hover/tool:text-accent-500 tracking-tight mt-1 truncate max-w-full">
+                                <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 group-hover/tool:text-accent-400 tracking-tight mt-1 truncate max-w-full">
                                     WEB RTC
                                 </span>
                             </div>
@@ -247,48 +263,48 @@
                 </div>
             </div>
 
-            <!-- Right Column: Follow Me Socials & Big Display Label (Dramatic Morph-In Entrance) -->
-            <div class="lg:col-span-4 flex flex-col justify-between h-full space-y-12 lg:space-y-24 text-center lg:text-left animate-morph-right">
+            <!-- Right Column: Magnetic Socials & Kinetic Display Title -->
+            <div class="lg:col-span-4 flex flex-col justify-between h-full space-y-12 lg:space-y-24 text-center lg:text-left">
                 <!-- Top: Follow Me Socials -->
-                <div class="space-y-3">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block animate-morph-pill">
+                <div data-hero-stagger class="space-y-3">
+                    <span class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-slate-400 block">
                         Follow me
                     </span>
                     <div class="flex items-center justify-center lg:justify-start gap-2.5">
                         @if ($user->socialLinks && $user->socialLinks->count() > 0)
                             @foreach ($user->socialLinks->take(4) as $sIndex => $social)
-                                <a href="{{ $social->link }}" target="_blank" rel="noopener noreferrer" class="animate-morph-social delay-{{ ($sIndex + 1) * 75 }} w-9 h-9 rounded-full bg-white border border-paper-300 text-slate-700 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center shadow-xs hover:scale-110 hover:-translate-y-0.5 transition-all duration-200" title="{{ $social->name }}">
+                                <a href="{{ $social->link }}" target="_blank" rel="noopener noreferrer" data-magnetic data-magnetic-strength="0.4" class="w-10 h-10 rounded-full bg-white/[0.05] border border-white/15 text-slate-200 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center shadow-sm transition-colors duration-200" title="{{ $social->name }}">
                                     @include('partials.social-icon', ['social' => $social])
                                 </a>
                             @endforeach
                         @else
-                            <a href="{{ $user->linkedin_link ?? 'https://linkedin.com' }}" target="_blank" rel="noopener noreferrer" class="animate-morph-social delay-100 w-9 h-9 rounded-full bg-white border border-paper-300 shadow-xs text-slate-600 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center hover:scale-110 hover:-translate-y-0.5 transition-all duration-200" title="LinkedIn">
+                            <a href="{{ $user->linkedin_link ?? 'https://linkedin.com' }}" target="_blank" rel="noopener noreferrer" data-magnetic data-magnetic-strength="0.4" class="w-10 h-10 rounded-full bg-white/[0.05] border border-white/15 text-slate-200 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center transition-colors duration-200" title="LinkedIn">
                                 @include('partials.social-icon', ['type' => 'linkedin'])
                             </a>
-                            <a href="{{ $user->github_link ?? 'https://github.com' }}" target="_blank" rel="noopener noreferrer" class="animate-morph-social delay-150 w-9 h-9 rounded-full bg-white border border-paper-300 shadow-xs text-slate-600 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center hover:scale-110 hover:-translate-y-0.5 transition-all duration-200" title="GitHub">
+                            <a href="{{ $user->github_link ?? 'https://github.com' }}" target="_blank" rel="noopener noreferrer" data-magnetic data-magnetic-strength="0.4" class="w-10 h-10 rounded-full bg-white/[0.05] border border-white/15 text-slate-200 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center transition-colors duration-200" title="GitHub">
                                 @include('partials.social-icon', ['type' => 'github'])
                             </a>
-                            <a href="{{ $user->instagram_link ?? 'https://instagram.com' }}" target="_blank" rel="noopener noreferrer" class="animate-morph-social delay-200 w-9 h-9 rounded-full bg-white border border-paper-300 shadow-xs text-slate-600 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center hover:scale-110 hover:-translate-y-0.5 transition-all duration-200" title="Instagram">
+                            <a href="{{ $user->instagram_link ?? 'https://instagram.com' }}" target="_blank" rel="noopener noreferrer" data-magnetic data-magnetic-strength="0.4" class="w-10 h-10 rounded-full bg-white/[0.05] border border-white/15 text-slate-200 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center transition-colors duration-200" title="Instagram">
                                 @include('partials.social-icon', ['type' => 'instagram'])
                             </a>
-                            <a href="mailto:{{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}" class="animate-morph-social delay-250 w-9 h-9 rounded-full bg-white border border-paper-300 shadow-xs text-slate-600 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center hover:scale-110 hover:-translate-y-0.5 transition-all duration-200" title="Email: thoriqpasya860@gmail.com">
+                            <a href="mailto:{{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}" data-magnetic data-magnetic-strength="0.4" class="w-10 h-10 rounded-full bg-white/[0.05] border border-white/15 text-slate-200 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center transition-colors duration-200" title="Email: thoriqpasya860@gmail.com">
                                 @include('partials.social-icon', ['type' => 'email'])
                             </a>
                         @endif
                     </div>
-                    <p class="text-xs text-slate-500 max-w-xs mx-auto lg:mx-0 leading-relaxed">
+                    <p class="text-xs text-slate-400 max-w-xs mx-auto lg:mx-0 leading-relaxed">
                         I design intuitive and visually stunning user experiences for modern products.
                     </p>
                 </div>
 
-                <!-- Bottom: Big Display Label Stacked (Exact Mockup) -->
+                <!-- Bottom: Big Kinetic Display Label Stacked -->
                 @php
                     $titleWords = explode(' ', $user->title ?? 'DIGITAL PRODUCT DESIGNER');
                 @endphp
                 <div class="pt-4 lg:pt-0 hidden lg:block text-right">
-                    <h2 class="text-3xl xl:text-4xl 2xl:text-5xl font-black uppercase tracking-tight text-slate-900 leading-none">
-                        @foreach ($titleWords as $wIndex => $word)
-                            <span class="block animate-morph-right delay-{{ ($wIndex + 1) * 100 }}">{{ $word }}</span>
+                    <h2 data-hero-kinetic class="font-brand text-2xl xl:text-3xl 2xl:text-4xl font-black uppercase tracking-tight text-white/90 leading-[1.08]">
+                        @foreach ($titleWords as $word)
+                            <span class="block">{{ $word }}</span>
                         @endforeach
                     </h2>
                 </div>
@@ -296,6 +312,12 @@
 
         </div>
     </div>
+
+    <!-- Bottom Scroll Cue -->
+    <a href="#about" class="hidden sm:flex flex-col items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-[10px] font-mono uppercase tracking-[0.25em] text-slate-400 hover:text-accent-400 transition-colors">
+        <span>Scroll</span>
+        <span class="w-px h-8 bg-gradient-to-b from-accent-500 to-transparent"></span>
+    </a>
 </section>
 
 <!-- About Section ("Designing with Purpose, Building with Passion") -->
@@ -541,60 +563,82 @@
 </section>
 
 <!-- Experience Section ("Exploring My Growth as a Designer" with Paper Warm Texture, No Grids) -->
-<section id="experience" class="py-24 md:py-32 bg-paper-warm border-y border-paper-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="experience" class="relative py-24 md:py-32 bg-[#0D0D12] text-[#F8FAFC] border-y border-white/10 overflow-hidden">
+    <!-- Subtle Ambient Glow -->
+    <div class="absolute top-1/3 right-0 w-[440px] h-[440px] bg-accent-500/8 blur-[140px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <!-- Section Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal-on-scroll">
-            <div class="space-y-2 max-w-xl">
-                <span class="text-xs font-bold uppercase tracking-wider text-accent-600 block">
-                    EXPERIENCE
-                </span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
-                    Exploring My Growth<br>as a Designer
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div class="space-y-2.5 max-w-xl">
+                <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.22em] text-accent-400">
+                    <span class="w-6 h-px bg-accent-500"></span>
+                    <span>EXPERIENCE &amp; EDUCATION</span>
+                </div>
+                <h2 data-animate="kinetic" class="font-brand text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.08]">
+                    Exploring My Growth<br>as a Builder
                 </h2>
             </div>
             
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-                <p class="text-sm text-slate-600 max-w-md leading-relaxed">
+                <p class="text-sm text-slate-400 max-w-md leading-relaxed">
                     A chronicle of hands-on experience and professional evolution across creative agencies, fast-growing tech studios, and independent ventures.
                 </p>
 
                 <!-- Work & Education Tab Switcher -->
-                <div class="flex items-center gap-1 bg-white/80 backdrop-blur-sm p-1 rounded-full border border-paper-300 self-start sm:self-auto shrink-0 shadow-2xs">
-                    <button id="tab-btn-exp" type="button" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-accent-500 text-white shadow-xs transition-all">
+                <div class="flex items-center gap-1 bg-white/[0.04] backdrop-blur-md p-1 rounded-full border border-white/10 self-start sm:self-auto shrink-0">
+                    <button id="tab-btn-exp" type="button" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-accent-500 text-white shadow-sm shadow-accent-500/30 transition-all cursor-pointer">
                         Work Experience
                     </button>
-                    <button id="tab-btn-edu" type="button" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-accent-500 transition-all">
+                    <button id="tab-btn-edu" type="button" class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition-all cursor-pointer">
                         Education
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Work Experience List Container -->
-        <div id="tab-content-exp" class="divide-y divide-paper-300 border-y border-paper-300 transition-opacity duration-300">
+        <!-- Work Experience Scroll-Driven SVG Timeline Container -->
+        <div id="tab-content-exp" data-timeline-container class="relative pl-7 sm:pl-12 space-y-5 transition-opacity duration-300">
+            <!-- Scroll-Driven Vertical SVG Spine -->
+            <div class="absolute left-2 sm:left-4 top-2 bottom-2 w-1 pointer-events-none" aria-hidden="true">
+                <svg data-timeline-svg class="w-full h-full overflow-visible" viewBox="0 0 4 1000" preserveAspectRatio="none">
+                    <line x1="2" y1="0" x2="2" y2="1000" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+                    <path d="M 2 0 L 2 1000" stroke="url(#expTimelineGrad)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    <defs>
+                        <linearGradient id="expTimelineGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FF4D2D" />
+                            <stop offset="65%" stop-color="#FB923C" />
+                            <stop offset="100%" stop-color="#3B82F6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
             @if ($user->experiences && $user->experiences->count() > 0)
                 @foreach ($user->experiences as $exp)
-                    <div class="py-5 sm:py-8 px-3 sm:px-4 rounded-2xl hover:bg-white/80 hover:shadow-xs transition-all duration-300 group reveal-on-scroll">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6">
+                    <div data-timeline-card class="relative rounded-2xl bg-[#14141B]/90 border border-white/10 hover:border-accent-500/45 p-5 sm:p-7 shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-colors duration-300 group">
+                        <!-- Glowing Timeline Node Dot -->
+                        <span class="absolute -left-[1.68rem] sm:-left-[2.45rem] top-7 w-3.5 h-3.5 rounded-full bg-[#0D0D12] border-2 border-accent-500 shadow-[0_0_14px_rgba(255,77,45,0.75)] group-hover:scale-125 transition-transform"></span>
+
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
                             <!-- Period / Year -->
                             <div class="w-full sm:w-44 lg:w-48 shrink-0">
-                                <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider block">
+                                <span class="font-mono text-xs font-semibold text-accent-400 bg-accent-500/10 border border-accent-500/25 px-3 py-1 rounded-full inline-block uppercase tracking-wider">
                                     {{ $exp->start_date ? $exp->start_date->format('Y') : '2023' }} &mdash; 
                                     {{ $exp->end_date ? $exp->end_date->format('Y') : 'Present' }}
                                 </span>
                             </div>
 
                             <!-- Role / Title, Mobile Company & Description -->
-                            <div class="flex-1 min-w-0 sm:pr-6 space-y-1">
-                                <h3 class="text-base sm:text-xl font-bold text-slate-900 group-hover:text-accent-500 transition-colors leading-snug">
+                            <div class="flex-1 min-w-0 sm:pr-6 space-y-1.5">
+                                <h3 class="text-base sm:text-xl font-bold text-white group-hover:text-accent-400 transition-colors leading-snug">
                                     {{ $exp->position }}
                                 </h3>
-                                <span class="block sm:hidden text-xs font-semibold text-accent-600">
+                                <span class="block sm:hidden text-xs font-semibold text-accent-400">
                                     {{ $exp->company_name }}
                                 </span>
                                 @if ($exp->has_bullet_points)
-                                    <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-600 max-w-2xl">
+                                    <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-400 max-w-2xl">
                                         @foreach ($exp->points as $point)
                                             <li class="flex items-start gap-2.5">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-accent-500 mt-1.5 shrink-0"></span>
@@ -603,15 +647,15 @@
                                         @endforeach
                                     </ul>
                                 @elseif ($exp->description)
-                                    <p class="text-xs sm:text-sm text-slate-600 mt-2 max-w-2xl leading-relaxed whitespace-pre-line">
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl leading-relaxed whitespace-pre-line">
                                         {{ $exp->description }}
                                     </p>
                                 @endif
                             </div>
 
-                            <!-- Company / Studio (Desktop Only, Right Justified) -->
-                            <div class="hidden sm:flex sm:w-64 md:w-72 lg:w-80 shrink-0 sm:justify-end text-right">
-                                <span class="text-sm sm:text-base font-bold text-slate-800 text-right leading-snug">
+                            <!-- Company / Studio (Desktop Only) -->
+                            <div class="hidden sm:flex sm:w-56 md:w-64 lg:w-72 shrink-0 sm:justify-end text-right">
+                                <span class="text-sm sm:text-base font-bold text-slate-200 text-right leading-snug">
                                     {{ $exp->company_name }}
                                 </span>
                             </div>
@@ -619,127 +663,70 @@
                     </div>
                 @endforeach
             @else
-                <!-- Mockup-Accurate Fallback Preset Rows -->
-                <div class="py-5 sm:py-8 px-3 sm:px-4 rounded-2xl hover:bg-white/70 transition-all duration-200 group">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6">
-                        <div class="w-full sm:w-44 lg:w-48 shrink-0">
-                            <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider block">
-                                2023 &mdash; Present
-                            </span>
-                        </div>
-                        <div class="flex-1 min-w-0 sm:pr-6 space-y-1">
-                            <h3 class="text-base sm:text-xl font-bold text-slate-900 group-hover:text-accent-500 transition-colors leading-snug">
-                                Senior UI/UX Designer
-                            </h3>
-                            <span class="block sm:hidden text-xs font-semibold text-accent-600">
-                                Odama Studio
-                            </span>
-                        </div>
-                        <div class="hidden sm:flex sm:w-64 md:w-72 lg:w-80 shrink-0 sm:justify-end text-right">
-                            <span class="text-sm sm:text-base font-bold text-slate-800 text-right leading-snug">
-                                Odama Studio
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="py-5 sm:py-8 px-3 sm:px-4 rounded-2xl hover:bg-white/70 transition-all duration-200 group">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6">
-                        <div class="w-full sm:w-44 lg:w-48 shrink-0">
-                            <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider block">
-                                2022 &mdash; 2023
-                            </span>
-                        </div>
-                        <div class="flex-1 min-w-0 sm:pr-6 space-y-1">
-                            <h3 class="text-base sm:text-xl font-bold text-slate-900 group-hover:text-accent-500 transition-colors leading-snug">
-                                Product Designer
-                            </h3>
-                            <span class="block sm:hidden text-xs font-semibold text-accent-600">
-                                Voltrans Studio
-                            </span>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
-                                Led user research and iterative prototyping for cross-platform applications and design system maintenance.
-                            </p>
-                        </div>
-                        <div class="hidden sm:flex sm:w-64 md:w-72 lg:w-80 shrink-0 sm:justify-end text-right">
-                            <span class="text-sm sm:text-base font-bold text-slate-800 text-right leading-snug">
-                                Voltrans Studio
-                            </span>
+                @foreach ([
+                    ['period' => '2023 — Present', 'role' => 'Senior UI/UX Designer', 'company' => 'Odama Studio', 'desc' => null],
+                    ['period' => '2022 — 2023', 'role' => 'Product Designer', 'company' => 'Voltrans Studio', 'desc' => 'Led user research and iterative prototyping for cross-platform applications and design system maintenance.'],
+                    ['period' => '2021 — 2022', 'role' => 'Graphic Designer', 'company' => 'Kanota Studio', 'desc' => null],
+                    ['period' => '2020 — 2021', 'role' => 'Web Developer', 'company' => 'Peluru Studio', 'desc' => null],
+                ] as $fallbackExp)
+                    <div data-timeline-card class="relative rounded-2xl bg-[#14141B]/90 border border-white/10 hover:border-accent-500/45 p-5 sm:p-7 transition-colors duration-300 group">
+                        <span class="absolute -left-[1.68rem] sm:-left-[2.45rem] top-7 w-3.5 h-3.5 rounded-full bg-[#0D0D12] border-2 border-accent-500 shadow-[0_0_14px_rgba(255,77,45,0.75)]"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6">
+                            <div class="w-full sm:w-44 shrink-0">
+                                <span class="font-mono text-xs font-semibold text-accent-400 bg-accent-500/10 border border-accent-500/25 px-3 py-1 rounded-full inline-block uppercase">{{ $fallbackExp['period'] }}</span>
+                            </div>
+                            <div class="flex-1 min-w-0 space-y-1">
+                                <h3 class="text-base sm:text-xl font-bold text-white group-hover:text-accent-400 transition-colors">{{ $fallbackExp['role'] }}</h3>
+                                <span class="block sm:hidden text-xs font-semibold text-accent-400">{{ $fallbackExp['company'] }}</span>
+                                @if ($fallbackExp['desc'])
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">{{ $fallbackExp['desc'] }}</p>
+                                @endif
+                            </div>
+                            <div class="hidden sm:flex sm:w-64 shrink-0 sm:justify-end text-right">
+                                <span class="text-sm sm:text-base font-bold text-slate-200">{{ $fallbackExp['company'] }}</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="py-5 sm:py-8 px-3 sm:px-4 rounded-2xl hover:bg-white/70 transition-all duration-200 group">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6">
-                        <div class="w-full sm:w-44 lg:w-48 shrink-0">
-                            <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider block">
-                                2021 &mdash; 2022
-                            </span>
-                        </div>
-                        <div class="flex-1 min-w-0 sm:pr-6 space-y-1">
-                            <h3 class="text-base sm:text-xl font-bold text-slate-900 group-hover:text-accent-500 transition-colors leading-snug">
-                                Graphic Designer
-                            </h3>
-                            <span class="block sm:hidden text-xs font-semibold text-accent-600">
-                                Kanota Studio
-                            </span>
-                        </div>
-                        <div class="hidden sm:flex sm:w-64 md:w-72 lg:w-80 shrink-0 sm:justify-end text-right">
-                            <span class="text-sm sm:text-base font-bold text-slate-800 text-right leading-snug">
-                                Kanota Studio
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="py-5 sm:py-8 px-3 sm:px-4 rounded-2xl hover:bg-white/70 transition-all duration-200 group">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6">
-                        <div class="w-full sm:w-44 lg:w-48 shrink-0">
-                            <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider block">
-                                2020 &mdash; 2021
-                            </span>
-                        </div>
-                        <div class="flex-1 min-w-0 sm:pr-6 space-y-1">
-                            <h3 class="text-base sm:text-xl font-bold text-slate-900 group-hover:text-accent-500 transition-colors leading-snug">
-                                Web Developer
-                            </h3>
-                            <span class="block sm:hidden text-xs font-semibold text-accent-600">
-                                Peluru Studio
-                            </span>
-                        </div>
-                        <div class="hidden sm:flex sm:w-64 md:w-72 lg:w-80 shrink-0 sm:justify-end text-right">
-                            <span class="text-sm sm:text-base font-bold text-slate-800 text-right leading-snug">
-                                Peluru Studio
-                            </span>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             @endif
         </div>
 
-        <!-- Education List Container (Hidden by default, activated via tab) -->
-        <div id="tab-content-edu" class="divide-y divide-paper-300 border-y border-paper-300 hidden opacity-0 transition-opacity duration-300">
+        <!-- Education Scroll-Driven SVG Timeline Container (Hidden by default, activated via tab) -->
+        <div id="tab-content-edu" data-timeline-container class="relative pl-7 sm:pl-12 space-y-5 hidden opacity-0 transition-opacity duration-300">
+            <div class="absolute left-2 sm:left-4 top-2 bottom-2 w-1 pointer-events-none" aria-hidden="true">
+                <svg data-timeline-svg class="w-full h-full overflow-visible" viewBox="0 0 4 1000" preserveAspectRatio="none">
+                    <line x1="2" y1="0" x2="2" y2="1000" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+                    <path d="M 2 0 L 2 1000" stroke="url(#eduTimelineGrad)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    <defs>
+                        <linearGradient id="eduTimelineGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#3B82F6" />
+                            <stop offset="100%" stop-color="#FF4D2D" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
             @if ($user->educations && $user->educations->count() > 0)
                 @foreach ($user->educations as $edu)
-                    <div class="py-5 sm:py-8 px-3 sm:px-4 rounded-2xl hover:bg-white/70 transition-all duration-200 group">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-6">
-                            <!-- Period / Year -->
+                    <div data-timeline-card class="relative rounded-2xl bg-[#14141B]/90 border border-white/10 hover:border-accent-500/45 p-5 sm:p-7 shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-colors duration-300 group">
+                        <span class="absolute -left-[1.68rem] sm:-left-[2.45rem] top-7 w-3.5 h-3.5 rounded-full bg-[#0D0D12] border-2 border-accent-500 shadow-[0_0_14px_rgba(255,77,45,0.75)] group-hover:scale-125 transition-transform"></span>
+
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-6">
                             <div class="w-full sm:w-44 lg:w-48 shrink-0">
-                                <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider block">
+                                <span class="font-mono text-xs font-semibold text-accent-400 bg-accent-500/10 border border-accent-500/25 px-3 py-1 rounded-full inline-block uppercase tracking-wider">
                                     {{ $edu->start_year }} &mdash; {{ $edu->end_year ?? 'Selesai' }}
                                 </span>
                             </div>
 
-                            <!-- Degree / Major, Mobile Institution & Description -->
-                            <div class="flex-1 min-w-0 sm:pr-6 space-y-1">
-                                <h3 class="text-base sm:text-xl font-bold text-slate-900 group-hover:text-accent-500 transition-colors leading-snug">
+                            <div class="flex-1 min-w-0 sm:pr-6 space-y-1.5">
+                                <h3 class="text-base sm:text-xl font-bold text-white group-hover:text-accent-400 transition-colors leading-snug">
                                     {{ $edu->degree }}{{ !empty($edu->major) ? ' &bull; ' . $edu->major : '' }}
                                 </h3>
-                                <span class="block sm:hidden text-xs font-semibold text-accent-600">
+                                <span class="block sm:hidden text-xs font-semibold text-accent-400">
                                     {{ $edu->institution_name }}
                                 </span>
                                 @if ($edu->has_bullet_points)
-                                    <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-600 max-w-2xl">
+                                    <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-400 max-w-2xl">
                                         @foreach ($edu->points as $point)
                                             <li class="flex items-start gap-2.5">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-accent-500 mt-1.5 shrink-0"></span>
@@ -748,15 +735,14 @@
                                         @endforeach
                                     </ul>
                                 @elseif ($edu->description)
-                                    <p class="text-xs sm:text-sm text-slate-600 mt-2 max-w-2xl leading-relaxed whitespace-pre-line">
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl leading-relaxed whitespace-pre-line">
                                         {{ $edu->description }}
                                     </p>
                                 @endif
                             </div>
 
-                            <!-- Institution (Desktop Only, Right Justified) -->
-                            <div class="hidden sm:flex sm:w-64 md:w-72 lg:w-80 shrink-0 sm:justify-end text-right">
-                                <span class="text-sm sm:text-base font-bold text-slate-800 text-right leading-snug">
+                            <div class="hidden sm:flex sm:w-56 md:w-64 lg:w-72 shrink-0 sm:justify-end text-right">
+                                <span class="text-sm sm:text-base font-bold text-slate-200 text-right leading-snug">
                                     {{ $edu->institution_name }}
                                 </span>
                             </div>
@@ -773,186 +759,146 @@
     </div>
 </section>
 
-<!-- Portfolio / Projects Section ("Bringing Ideas to Life through Design") -->
-<section id="projects" class="py-24 md:py-32 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Portfolio / Projects Section (Obsidian Pinned Horizontal Scroll Gallery on Desktop, Vertical Stack on Mobile) -->
+<section id="projects" data-horizontal-gallery class="relative py-20 lg:py-0 lg:min-h-screen lg:flex lg:flex-col lg:justify-center bg-[#0A0A0A] text-[#F8FAFC] overflow-hidden border-t border-white/10">
+    <!-- Subtle Ambient Accent Glow -->
+    <div class="absolute top-1/2 -left-32 -translate-y-1/2 w-[480px] h-[480px] bg-accent-500/10 blur-[140px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 lg:pt-20">
         <!-- Section Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal-on-scroll">
-            <div class="space-y-2 max-w-xl">
-                <span class="text-xs font-bold uppercase tracking-wider text-accent-500 block">
-                    PORTFOLIO
-                </span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-12">
+            <div class="space-y-2.5 max-w-2xl">
+                <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.22em] text-accent-400">
+                    <span class="w-6 h-px bg-accent-500"></span>
+                    <span>SELECTED PORTFOLIO</span>
+                </div>
+                <h2 data-animate="kinetic" class="font-brand text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.08]">
                     Bringing Ideas to Life<br>through Design
                 </h2>
             </div>
-            <p class="text-sm text-slate-500 max-w-md leading-relaxed">
-                Selected featured projects spanning mobile products, full-stack web applications, brand identities, and editorial packaging.
-            </p>
-        </div>
 
-        <!-- 2x2 Grid of Rounded Project Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            <div class="space-y-3 max-w-sm">
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Selected featured projects spanning mobile products, full-stack web applications, brand identities, and editorial systems.
+                </p>
+                <!-- Desktop Horizontal Progress Bar Indicator -->
+                <div class="hidden lg:flex items-center gap-3 pt-1">
+                    <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 shrink-0">Scroll Gallery</span>
+                    <div class="h-[2px] flex-1 bg-white/10 rounded-full overflow-hidden">
+                        <div data-horizontal-progress class="h-full w-full bg-gradient-to-r from-accent-500 to-amber-400 origin-left scale-x-0"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Horizontal Viewport Container (Desktop Pinned Track / Mobile Responsive Grid) -->
+    <div data-horizontal-viewport class="w-full overflow-hidden relative z-10 px-4 sm:px-6 lg:px-0 lg:pb-14">
+        <div data-horizontal-track class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:flex lg:flex-nowrap lg:w-max lg:gap-8 lg:px-12 xl:px-20">
             @if ($user->projects && $user->projects->count() > 0)
                 @foreach ($user->projects as $index => $project)
                     @php
-                        // Fallback image curation if project has no uploaded image
                         $presetImages = [
                             'https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=1000&q=80',
                             'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&q=80',
                             'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=80',
                             'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1000&q=80',
                         ];
-                        $imgSrc = ($project->image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($project->image_path)) 
-                            ? asset('storage/' . $project->image_path) 
+                        $imgSrc = ($project->image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($project->image_path))
+                            ? asset('storage/' . $project->image_path)
                             : ($presetImages[$index % 4]);
-                        $yearBadge = 2024 - ($index % 3);
-                        $delays = ['delay-100', 'delay-200', 'delay-150', 'delay-250'];
-                        $delayClass = $delays[$index % 4];
+                        $yearBadge = $project->created_at ? $project->created_at->format('Y') : (2026 - ($index % 3));
+                        $cardNumber = str_pad($index + 1, 2, '0', STR_PAD_LEFT);
                     @endphp
 
-                    <div class="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-slate-900 border border-paper-300 shadow-md hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500 reveal-on-scroll {{ $delayClass }}">
-                        <!-- Project Image with Zoom on Hover -->
-                        <img src="{{ $imgSrc }}" 
-                             alt="{{ $project->title }}" 
-                             class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700">
-
-                        <!-- Dark Bottom Vignette Gradient Overlay -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"></div>
-
-                        <!-- Card Content Overlay -->
-                        <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
-                            <!-- Top Link Arrow Button -->
-                            <div class="flex justify-end">
-                                <a href="{{ route('projects.show', $project->id) }}" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-accent-500 hover:scale-110 flex items-center justify-center transition-all duration-200" title="View Detail">
-                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                    </svg>
-                                </a>
+                    <article data-project-card data-cursor-label="VIEW" class="group relative rounded-3xl overflow-hidden aspect-[4/3] lg:aspect-[16/10] lg:w-[540px] xl:w-[620px] shrink-0 bg-[#121218] border border-white/10 hover:border-accent-500/50 shadow-[0_24px_60px_rgba(0,0,0,0.55)] transition-colors duration-500">
+                        <a href="{{ route('projects.show', $project->id) }}" class="block w-full h-full relative">
+                            <!-- Project Thumbnail with Internal Parallax -->
+                            <div class="absolute inset-0 overflow-hidden">
+                                <img src="{{ $imgSrc }}"
+                                     alt="{{ $project->title }}"
+                                     loading="lazy"
+                                     data-parallax-img
+                                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 will-change-transform">
                             </div>
 
-                            <!-- Bottom Info -->
-                            <div class="flex items-end justify-between gap-4">
-                                <div class="space-y-1">
-                                    <a href="{{ route('projects.show', $project->id) }}" class="text-xl sm:text-2xl font-bold text-white hover:text-accent-400 transition-colors block">
-                                        {{ $project->title }}
-                                    </a>
-                                    <span class="text-xs sm:text-sm text-slate-300 block">
-                                        {{ Str::limit(strip_tags($project->description), 65) }}
+                            <!-- Dark Cinematic Vignette -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/95 via-[#0A0A0A]/35 to-black/20 pointer-events-none"></div>
+
+                            <!-- Card Content Overlay -->
+                            <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
+                                <!-- Top Row: Index Number, Badges & Arrow -->
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="font-mono text-[11px] font-bold tracking-widest text-white/80 bg-black/55 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-full">
+                                            {{ $cardNumber }}
+                                        </span>
+                                        @if ($project->badges && $project->badges->count() > 0)
+                                            @foreach ($project->badges->take(2) as $badge)
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/55 backdrop-blur-md border border-white/15 text-slate-200">
+                                                    {{ $badge->name }}
+                                                </span>
+                                            @endforeach
+                                        @endif
+                                    </div>
+
+                                    <span class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:bg-accent-500 group-hover:border-accent-500 group-hover:scale-110 flex items-center justify-center transition-all duration-300 shrink-0" aria-hidden="true">
+                                        <svg class="w-4 h-4 -rotate-45 group-hover:rotate-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                        </svg>
                                     </span>
                                 </div>
-                                <span class="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full shrink-0">
-                                    {{ $yearBadge }}
-                                </span>
+
+                                <!-- Bottom Row: Title, Summary & Year -->
+                                <div class="flex items-end justify-between gap-4">
+                                    <div class="space-y-1.5 min-w-0">
+                                        <h3 class="font-brand text-xl sm:text-2xl font-bold text-white group-hover:text-accent-400 transition-colors leading-snug truncate">
+                                            {{ $project->title }}
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-slate-300/90 line-clamp-2 max-w-md">
+                                            {{ Str::limit(strip_tags($project->cv_description ?: $project->description), 85) }}
+                                        </p>
+                                    </div>
+                                    <span class="font-mono text-xs font-semibold text-white/90 bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full shrink-0">
+                                        {{ $yearBadge }}
+                                    </span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
+                        </a>
+                    </article>
                 @endforeach
             @else
-                <!-- Mockup-Accurate Default Preset Cards -->
-                <!-- Card 1: Thrift Shop App -->
-                <div class="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-slate-900 border border-paper-300 shadow-md hover:shadow-2xl transition-all duration-300">
-                    <img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=1000&q=80" 
-                         alt="Thrift Shop App" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"></div>
-                    <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
-                        <div class="flex justify-end">
-                            <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white group-hover:bg-accent-500 group-hover:scale-110 flex items-center justify-center transition-all">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                            </span>
+                <!-- Default Preset Cards (Fallback when DB has no projects) -->
+                @foreach ([
+                    ['title' => 'Thrift Shop App', 'desc' => 'UI/UX Design & Mobile App', 'year' => '2024', 'img' => 'https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=1000&q=80'],
+                    ['title' => 'Tape Branding', 'desc' => 'Branding & Packaging', 'year' => '2024', 'img' => 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&q=80'],
+                    ['title' => 'Book Design', 'desc' => 'Print & Editorial Layout', 'year' => '2023', 'img' => 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=80'],
+                    ['title' => 'Livora Estate', 'desc' => 'UI/UX Design & Web Platform', 'year' => '2023', 'img' => 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1000&q=80'],
+                ] as $pIdx => $preset)
+                    <article data-project-card data-cursor-label="VIEW" class="group relative rounded-3xl overflow-hidden aspect-[4/3] lg:aspect-[16/10] lg:w-[540px] xl:w-[620px] shrink-0 bg-[#121218] border border-white/10 hover:border-accent-500/50 shadow-[0_24px_60px_rgba(0,0,0,0.55)] transition-colors duration-500">
+                        <div class="absolute inset-0 overflow-hidden">
+                            <img src="{{ $preset['img'] }}" alt="{{ $preset['title'] }}" loading="lazy" data-parallax-img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                         </div>
-                        <div class="flex items-end justify-between gap-4">
-                            <div>
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-accent-400 transition-colors">
-                                    Thrift Shop App
-                                </h3>
-                                <span class="text-xs sm:text-sm text-slate-300">UI/UX Design & Mobile App</span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/95 via-[#0A0A0A]/35 to-black/20 pointer-events-none"></div>
+                        <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono text-[11px] font-bold tracking-widest text-white/80 bg-black/55 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-full">
+                                    0{{ $pIdx + 1 }}
+                                </span>
+                                <span class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:bg-accent-500 flex items-center justify-center transition-all">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                                </span>
                             </div>
-                            <span class="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">
-                                2023
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Tape Branding -->
-                <div class="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-slate-900 border border-paper-300 shadow-md hover:shadow-2xl transition-all duration-300">
-                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&q=80" 
-                         alt="Tape Branding" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"></div>
-                    <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
-                        <div class="flex justify-end">
-                            <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white group-hover:bg-accent-500 group-hover:scale-110 flex items-center justify-center transition-all">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                            </span>
-                        </div>
-                        <div class="flex items-end justify-between gap-4">
-                            <div>
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-accent-400 transition-colors">
-                                    Tape Branding
-                                </h3>
-                                <span class="text-xs sm:text-sm text-slate-300">Branding & Packaging</span>
+                            <div class="flex items-end justify-between gap-4">
+                                <div>
+                                    <h3 class="font-brand text-xl sm:text-2xl font-bold text-white group-hover:text-accent-400 transition-colors">{{ $preset['title'] }}</h3>
+                                    <span class="text-xs sm:text-sm text-slate-300">{{ $preset['desc'] }}</span>
+                                </div>
+                                <span class="font-mono text-xs font-semibold text-white/90 bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full">{{ $preset['year'] }}</span>
                             </div>
-                            <span class="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">
-                                2024
-                            </span>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Book Design -->
-                <div class="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-slate-900 border border-paper-300 shadow-md hover:shadow-2xl transition-all duration-300">
-                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=80" 
-                         alt="Book Design" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"></div>
-                    <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
-                        <div class="flex justify-end">
-                            <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white group-hover:bg-accent-500 group-hover:scale-110 flex items-center justify-center transition-all">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                            </span>
-                        </div>
-                        <div class="flex items-end justify-between gap-4">
-                            <div>
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-accent-400 transition-colors">
-                                    Book Design
-                                </h3>
-                                <span class="text-xs sm:text-sm text-slate-300">Print & Editorial Layout</span>
-                            </div>
-                            <span class="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">
-                                2023
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: Livora Estate -->
-                <div class="group relative rounded-3xl overflow-hidden aspect-[4/3] bg-slate-900 border border-paper-300 shadow-md hover:shadow-2xl transition-all duration-300">
-                    <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1000&q=80" 
-                         alt="Livora Estate" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"></div>
-                    <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
-                        <div class="flex justify-end">
-                            <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white group-hover:bg-accent-500 group-hover:scale-110 flex items-center justify-center transition-all">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                            </span>
-                        </div>
-                        <div class="flex items-end justify-between gap-4">
-                            <div>
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-accent-400 transition-colors">
-                                    Livora Estate
-                                </h3>
-                                <span class="text-xs sm:text-sm text-slate-300">UI/UX Design & Web Platform</span>
-                            </div>
-                            <span class="text-xs font-semibold text-white/90 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">
-                                2022
-                            </span>
-                        </div>
-                    </div>
-                </div>
+                    </article>
+                @endforeach
             @endif
         </div>
     </div>
@@ -1269,26 +1215,106 @@
     });
 </script>
 
-<!-- Testimonials Section ("Testimonials that highlight my work" with Visitor Form) -->
-<section id="testimonials" class="py-24 md:py-32 bg-paper-100 border-t border-paper-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- ======================================================== -->
+<!-- DUAL-DIRECTION INFINITE MARQUEE: SKILLS & BADGES         -->
+<!-- ======================================================== -->
+@php
+    $marqueeBadges = collect();
+    if ($user->badges && $user->badges->count() > 0) {
+        foreach ($user->badges as $b) {
+            $marqueeBadges->push([
+                'name' => $b->name,
+                'bg' => $b->bg_color ?: 'rgba(255,77,45,0.14)',
+                'text' => $b->text_color ?: '#F8FAFC',
+            ]);
+        }
+    }
+    $fallbackStack = [
+        ['name' => 'Laravel 13', 'bg' => 'rgba(255,45,32,0.14)', 'text' => '#FCA5A5'],
+        ['name' => 'PHP 8.4', 'bg' => 'rgba(119,123,180,0.18)', 'text' => '#C7D2FE'],
+        ['name' => 'Tailwind CSS', 'bg' => 'rgba(6,182,212,0.15)', 'text' => '#67E8F9'],
+        ['name' => 'GSAP & Three.js', 'bg' => 'rgba(16,185,129,0.15)', 'text' => '#6EE7B7'],
+        ['name' => 'Figma UI/UX', 'bg' => 'rgba(162,89,255,0.16)', 'text' => '#DDD6FE'],
+        ['name' => 'Rust & Tauri', 'bg' => 'rgba(222,165,132,0.16)', 'text' => '#FDE68A'],
+        ['name' => 'WebRTC & MediaMTX', 'bg' => 'rgba(59,130,246,0.16)', 'text' => '#93C5FD'],
+        ['name' => 'MySQL & SQLite', 'bg' => 'rgba(242,145,17,0.16)', 'text' => '#FCD34D'],
+    ];
+    if ($marqueeBadges->count() < 6) {
+        foreach ($fallbackStack as $item) {
+            if (!$marqueeBadges->contains('name', $item['name'])) {
+                $marqueeBadges->push($item);
+            }
+        }
+    }
+@endphp
+
+<section id="skills-marquee" class="py-16 md:py-20 bg-[#0A0A0A] text-white border-t border-white/10 overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.22em] text-accent-400">
+            <span class="w-6 h-px bg-accent-500"></span>
+            <span>TECH STACK &amp; BADGES</span>
+        </div>
+        <span class="hidden sm:inline-block text-[11px] font-mono text-slate-500 uppercase tracking-widest">
+            Hover to slow down
+        </span>
+    </div>
+
+    <div class="space-y-4 marquee-mask">
+        <!-- Row 1: Moving Left -->
+        <div class="overflow-hidden">
+            <div data-marquee-track data-marquee-direction="left" data-marquee-speed="26" class="flex items-center gap-3.5 w-max will-change-transform">
+                @for ($dup = 0; $dup < 2; $dup++)
+                    @foreach ($marqueeBadges as $badgeItem)
+                        <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#14141C] border border-white/10 hover:border-accent-500/60 transition-colors shrink-0">
+                            <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+                            <span class="font-brand text-xs sm:text-sm font-bold tracking-wide text-slate-100 whitespace-nowrap">
+                                {{ $badgeItem['name'] }}
+                            </span>
+                        </div>
+                    @endforeach
+                @endfor
+            </div>
+        </div>
+
+        <!-- Row 2: Moving Right -->
+        <div class="overflow-hidden">
+            <div data-marquee-track data-marquee-direction="right" data-marquee-speed="30" class="flex items-center gap-3.5 w-max will-change-transform">
+                @for ($dup = 0; $dup < 2; $dup++)
+                    @foreach ($marqueeBadges->reverse() as $badgeItem)
+                        <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-accent-500/60 transition-colors shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                            <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-slate-300 whitespace-nowrap">
+                                {{ $badgeItem['name'] }}
+                            </span>
+                        </div>
+                    @endforeach
+                @endfor
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section (Obsidian Dark Mode + 3D Perspective Tilt Cards + Visitor Form) -->
+<section id="testimonials" class="py-24 md:py-32 bg-[#0D0D12] text-[#F8FAFC] border-t border-white/10 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <!-- Section Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal-on-scroll">
-            <div class="space-y-2 max-w-xl">
-                <span class="text-xs font-bold uppercase tracking-wider text-accent-500 block">
-                    TESTIMONIALS
-                </span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div class="space-y-2.5 max-w-xl">
+                <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.22em] text-accent-400">
+                    <span class="w-6 h-px bg-accent-500"></span>
+                    <span>TESTIMONIALS</span>
+                </div>
+                <h2 data-animate="kinetic" class="font-brand text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.08]">
                     Testimonials that<br>highlight my work
                 </h2>
             </div>
             
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-                <p class="text-sm text-slate-500 max-w-md leading-relaxed">
+                <p class="text-sm text-slate-400 max-w-md leading-relaxed">
                     Real words from founders, product leaders, and design partners who experienced the impact of our collaborative work.
                 </p>
                 @if (isset($testimonials) && $testimonials->count() > 0)
-                    <button id="toggle-t-form-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-accent-300 bg-accent-50 hover:bg-accent-100 text-accent-700 text-xs font-semibold transition-colors shrink-0">
+                    <button id="toggle-t-form-btn" type="button" data-magnetic data-magnetic-strength="0.28" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-accent-500/40 bg-accent-500/10 hover:bg-accent-500 text-accent-400 hover:text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
@@ -1299,25 +1325,27 @@
         </div>
 
         @if (isset($testimonials) && $testimonials->count() > 0)
-            <!-- Interactive Testimonial Card Component (Only Rendered When Real Testimonials Exist) -->
-            <div class="bg-white rounded-3xl border border-paper-300 p-8 sm:p-12 md:p-16 shadow-[0_10px_30px_rgba(0,0,0,0.03)] relative mb-8 reveal-scale">
+            <!-- 3D Perspective Tilt Testimonial Card with Specular Cursor Glare -->
+            <div data-tilt-card class="bg-[#14141C]/95 rounded-3xl border border-white/10 p-8 sm:p-12 md:p-16 shadow-[0_24px_60px_rgba(0,0,0,0.55)] relative mb-8 overflow-hidden">
+                <div class="tilt-glare" aria-hidden="true"></div>
+
                 <!-- Accent Quote Mark Icon -->
-                <div class="text-accent-500 text-6xl font-serif font-black leading-none mb-6 select-none">
+                <div class="text-accent-500 text-6xl font-serif font-black leading-none mb-6 select-none relative z-10">
                     &ldquo;
                 </div>
 
                 <!-- Testimonial Items (Dynamic from Database) -->
-                <div id="testimonial-container">
+                <div id="testimonial-container" class="relative z-10">
                     @foreach ($testimonials as $tIndex => $testi)
                         <div class="testimonial-slide {{ $tIndex === 0 ? 'active' : 'hidden opacity-0' }} transition-opacity duration-300">
                             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                                 <!-- Avatar -->
                                 <div class="md:col-span-3 flex justify-center md:justify-start">
-                                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-paper-300 bg-paper-200 flex items-center justify-center shadow-xs">
+                                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-white/15 bg-white/[0.05] flex items-center justify-center shadow-lg">
                                         @if (!empty($testi->avatar_path) && \Illuminate\Support\Facades\Storage::disk('public')->exists($testi->avatar_path))
-                                            <img src="{{ asset('storage/' . $testi->avatar_path) }}" alt="{{ $testi->name }}" class="w-full h-full object-cover">
+                                            <img src="{{ asset('storage/' . $testi->avatar_path) }}" alt="{{ $testi->name }}" loading="lazy" class="w-full h-full object-cover">
                                         @else
-                                            <div class="w-full h-full bg-paper-200 text-accent-600 font-extrabold text-3xl flex items-center justify-center">
+                                            <div class="w-full h-full bg-accent-500/15 text-accent-400 font-brand font-black text-3xl flex items-center justify-center">
                                                 {{ strtoupper(substr($testi->name, 0, 1)) }}
                                             </div>
                                         @endif
@@ -1331,15 +1359,15 @@
                                             @for ($s = 1; $s <= 5; $s++)
                                                 <span>{{ $s <= $testi->rating ? '★' : '☆' }}</span>
                                             @endfor
-                                            <span class="text-xs font-semibold text-slate-500 ml-1.5">{{ $testi->rating }}.0 / 5.0</span>
+                                            <span class="text-xs font-mono font-semibold text-slate-400 ml-1.5">{{ $testi->rating }}.0 / 5.0</span>
                                         </div>
                                     @endif
-                                    <p class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-relaxed">
+                                    <p class="text-lg sm:text-xl md:text-2xl font-bold text-white leading-relaxed">
                                         &ldquo;{{ $testi->content ?? $testi->message }}&rdquo;
                                     </p>
                                     <div>
-                                        <span class="block text-base font-extrabold text-slate-950">{{ $testi->name }}</span>
-                                        <span class="block text-xs sm:text-sm font-medium text-slate-500">
+                                        <span class="block text-base font-extrabold text-white">{{ $testi->name }}</span>
+                                        <span class="block text-xs sm:text-sm font-medium text-slate-400">
                                             {{ $testi->role ?? 'Client' }} {{ $testi->company ? 'at ' . $testi->company : '' }}
                                         </span>
                                     </div>
@@ -1351,13 +1379,13 @@
 
                 @if ($testimonials->count() > 1)
                     <!-- Slider Control Buttons -->
-                    <div class="flex items-center justify-center md:justify-end gap-3 pt-8 border-t border-paper-300 mt-8">
-                        <button id="prev-testimonial" type="button" class="w-10 h-10 rounded-full border border-paper-300 hover:border-slate-800 text-slate-600 hover:text-slate-950 flex items-center justify-center transition-all" aria-label="Previous Testimonial">
+                    <div class="flex items-center justify-center md:justify-end gap-3 pt-8 border-t border-white/10 mt-8 relative z-10">
+                        <button id="prev-testimonial" type="button" data-magnetic data-magnetic-strength="0.3" class="w-10 h-10 rounded-full border border-white/15 hover:border-accent-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Previous Testimonial">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                             </svg>
                         </button>
-                        <button id="next-testimonial" type="button" class="w-10 h-10 rounded-full bg-accent-500 hover:bg-accent-600 text-white flex items-center justify-center shadow-md shadow-accent-500/20 transition-all" aria-label="Next Testimonial">
+                        <button id="next-testimonial" type="button" data-magnetic data-magnetic-strength="0.3" class="w-10 h-10 rounded-full bg-accent-500 hover:bg-accent-600 text-white flex items-center justify-center shadow-md shadow-accent-500/30 transition-colors cursor-pointer" aria-label="Next Testimonial">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
@@ -1367,24 +1395,24 @@
             </div>
         @endif
 
-        <!-- Visitor Testimonial Submission Form (Device-Restricted via Fingerprint & IP) -->
+        <!-- Visitor Testimonial Submission Form (Obsidian Dark Card, Device-Restricted) -->
         <div id="visitor-form-container" class="{{ (isset($testimonials) && $testimonials->count() > 0) ? 'hidden' : '' }} transition-all duration-300">
-            <div class="paper-card p-6 sm:p-10 bg-white border border-paper-300 shadow-sm max-w-2xl mx-auto">
+            <div class="rounded-3xl p-6 sm:p-10 bg-[#14141C] border border-white/10 shadow-2xl max-w-2xl mx-auto">
                 <div class="space-y-6">
                     <div class="text-center space-y-1">
-                        <span class="text-xs font-bold uppercase tracking-wider text-accent-500 block">
-                            Feedback & Ulasan
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-accent-400 block">
+                            Feedback &amp; Ulasan
                         </span>
-                        <h3 class="text-2xl font-extrabold text-slate-950 tracking-tight">Tinggalkan Ulasan / Testimoni</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+                        <h3 class="font-brand text-2xl font-bold text-white tracking-tight">Tinggalkan Ulasan / Testimoni</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
                             Masukan Anda sangat berharga bagi kami. Setiap perangkat dibatasi mengirimkan 1 testimoni.
                         </p>
                     </div>
 
                     <!-- Already Submitted Notice -->
-                    <div id="testimonial-already-submitted" class="hidden p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm text-center">
+                    <div id="testimonial-already-submitted" class="hidden p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm text-center">
                         <p class="font-bold text-sm">✓ Anda telah mengirimkan ulasan dari perangkat ini.</p>
-                        <p class="text-emerald-700 mt-1">Terima kasih banyak atas feedback dan kepercayaan Anda!</p>
+                        <p class="text-emerald-400/90 mt-1">Terima kasih banyak atas feedback dan kepercayaan Anda!</p>
                     </div>
 
                     <!-- Actual Form -->
@@ -1395,20 +1423,20 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="t-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
+                                <label for="t-name" class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap *</label>
                                 <input type="text" id="t-name" name="name" required placeholder="Nama Lengkap Anda"
-                                       class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-paper-300 focus:outline-none focus:border-accent-500 bg-paper-50/50">
+                                       class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-accent-500 bg-white/[0.04] text-white placeholder-slate-500">
                             </div>
                             <div>
-                                <label for="t-role" class="block text-xs font-semibold text-slate-700 mb-1">Jabatan & Perusahaan</label>
+                                <label for="t-role" class="block text-xs font-semibold text-slate-300 mb-1">Jabatan &amp; Perusahaan</label>
                                 <input type="text" id="t-role" name="role" placeholder="Jabatan atau Perusahaan (Opsional)"
-                                       class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-paper-300 focus:outline-none focus:border-accent-500 bg-paper-50/50">
+                                       class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-accent-500 bg-white/[0.04] text-white placeholder-slate-500">
                             </div>
                         </div>
 
                         <!-- Star Rating Selector -->
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Rating Kepuasan</label>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Rating Kepuasan</label>
                             <div class="flex items-center gap-2">
                                 <div class="flex items-center gap-1 text-amber-400 text-xl" id="star-rating-container">
                                     <button type="button" class="star-btn hover:scale-110 transition-transform" data-star="1">★</button>
@@ -1417,25 +1445,25 @@
                                     <button type="button" class="star-btn hover:scale-110 transition-transform" data-star="4">★</button>
                                     <button type="button" class="star-btn hover:scale-110 transition-transform" data-star="5">★</button>
                                 </div>
-                                <span id="rating-text" class="text-xs font-medium text-slate-500">5 dari 5 Bintang</span>
+                                <span id="rating-text" class="text-xs font-medium text-slate-400">5 dari 5 Bintang</span>
                             </div>
                         </div>
 
                         <div>
-                            <label for="t-message-input" class="block text-xs font-semibold text-slate-700 mb-1">Pesan Ulasan *</label>
+                            <label for="t-message-input" class="block text-xs font-semibold text-slate-300 mb-1">Pesan Ulasan *</label>
                             <textarea id="t-message-input" name="content" rows="3" required placeholder="Tuliskan pengalaman atau penilaian Anda selama bekerja sama..."
-                                      class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-paper-300 focus:outline-none focus:border-accent-500 bg-paper-50/50"></textarea>
+                                      class="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-accent-500 bg-white/[0.04] text-white placeholder-slate-500"></textarea>
                         </div>
 
                         <div id="t-message" class="hidden text-xs font-semibold p-2.5 rounded-xl text-center"></div>
 
                         <div class="flex items-center justify-end gap-3 pt-2">
                             @if (isset($testimonials) && $testimonials->count() > 0)
-                                <button type="button" id="cancel-t-form-btn" class="px-5 py-2 rounded-full border border-paper-300 text-slate-600 hover:text-slate-900 text-xs font-semibold">
+                                <button type="button" id="cancel-t-form-btn" class="px-5 py-2 rounded-full border border-white/15 text-slate-300 hover:text-white text-xs font-semibold cursor-pointer">
                                     Tutup
                                 </button>
                             @endif
-                            <button type="submit" id="t-submit-btn" class="px-6 py-2.5 rounded-full bg-accent-500 hover:bg-accent-600 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md hover:shadow-accent-500/20 transition-all">
+                            <button type="submit" id="t-submit-btn" data-magnetic data-magnetic-strength="0.25" class="px-6 py-2.5 rounded-full bg-accent-500 hover:bg-accent-600 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-accent-500/30 transition-colors cursor-pointer">
                                 Kirim Ulasan
                             </button>
                         </div>
@@ -1447,25 +1475,26 @@
     </div>
 </section>
 
-<!-- Call to Action Banner ("Let's Build Something Truly Meaningful Together" with Warm Paper Texture) -->
-<section class="py-20 md:py-28 bg-white">
+<!-- Call to Action Banner (Obsidian 3D Tilt Card) -->
+<section class="py-20 md:py-28 bg-[#0A0A0A] border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative bg-paper-warm rounded-3xl border border-paper-300 shadow-[0_15px_40px_rgba(45,35,25,0.06)] overflow-hidden reveal-scale hover:shadow-2xl transition-all duration-500">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-12 md:p-16">
+        <div data-tilt-card class="relative bg-gradient-to-br from-[#161620] via-[#111118] to-[#0B0B10] rounded-3xl border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.65)] overflow-hidden">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-12 md:p-16 relative z-10">
                 
                 <!-- Left Banner Copy -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left z-10 min-w-0 reveal-left">
-                    <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left z-10 min-w-0">
+                    <h2 data-animate="kinetic" class="font-brand text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.1]">
                         Let's Build Something Truly<br>
-                        <span class="italic font-bold text-accent-500">Meaningful Together</span>
+                        <span class="text-accent-500">Meaningful Together</span>
                     </h2>
                     
-                    <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                    <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
                         Whether you are launching a brand-new venture, elevating an existing digital ecosystem, or seeking expert product consulting, I am excited to connect.
                     </p>
 
                     <div class="pt-2">
-                        <a href="mailto:{{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-accent-500 hover:bg-accent-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-accent-500/30 hover:shadow-xl hover:shadow-accent-500/40 hover:-translate-y-0.5 transition-all">
+                        <a href="mailto:{{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}" data-magnetic data-magnetic-strength="0.35" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-accent-500 hover:bg-accent-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-accent-500/30 transition-colors">
                             Start a Project
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -1475,15 +1504,17 @@
                 </div>
 
                 <!-- Right Banner Cutout Image -->
-                <div class="lg:col-span-5 flex justify-center lg:justify-end z-10 reveal-right delay-100">
-                    <div class="relative w-60 h-68 sm:w-72 sm:h-80 md:w-80 md:h-96 max-w-full overflow-hidden rounded-2xl group">
+                <div class="lg:col-span-5 flex justify-center lg:justify-end z-10">
+                    <div class="relative w-60 h-68 sm:w-72 sm:h-80 md:w-80 md:h-96 max-w-full overflow-hidden rounded-2xl border border-white/10 group">
                         @if ($user->cta_image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($user->cta_image_path))
                             <img src="{{ asset('storage/' . $user->cta_image_path) }}" 
                                  alt="Let's build together" 
+                                 loading="lazy"
                                  class="w-full h-full object-cover object-top drop-shadow-xl group-hover:scale-105 transition-transform duration-700">
                         @else
                             <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80" 
                                  alt="Let's build together" 
+                                 loading="lazy"
                                  class="w-full h-full object-cover object-top drop-shadow-xl group-hover:scale-105 transition-transform duration-700">
                         @endif
                     </div>
@@ -1494,10 +1525,10 @@
     </div>
 </section>
 
-<!-- Vanilla JS for Interactive Elements (Tabs, Testimonial Slider & Device-Restricted Form) -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. EXPERIENCE & EDUCATION TABS
+<!-- Swup-Safe Interactive Elements (Tabs, Testimonial Slider & Device-Restricted Form) -->
+<script data-swup-reload-script>
+(function initHomeInteractions() {
+    // 1. EXPERIENCE & EDUCATION TABS (with ScrollTrigger refresh)
     const tabBtnExp = document.getElementById('tab-btn-exp');
     const tabBtnEdu = document.getElementById('tab-btn-edu');
     const tabContentExp = document.getElementById('tab-content-exp');
@@ -1505,19 +1536,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (tabBtnExp && tabBtnEdu && tabContentExp && tabContentEdu) {
         tabBtnExp.addEventListener('click', () => {
-            tabBtnExp.className = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-accent-500 text-white shadow-xs transition-all';
-            tabBtnEdu.className = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-accent-500 transition-all';
+            tabBtnExp.className = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-accent-500 text-white shadow-sm shadow-accent-500/30 transition-all cursor-pointer';
+            tabBtnEdu.className = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition-all cursor-pointer';
             tabContentEdu.classList.add('hidden', 'opacity-0');
             tabContentExp.classList.remove('hidden');
-            setTimeout(() => tabContentExp.classList.remove('opacity-0'), 20);
+            setTimeout(() => {
+                tabContentExp.classList.remove('opacity-0');
+                window.PortfolioApp?.refreshScrollTriggers?.();
+            }, 30);
         });
 
         tabBtnEdu.addEventListener('click', () => {
-            tabBtnEdu.className = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-accent-500 text-white shadow-xs transition-all';
-            tabBtnExp.className = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-accent-500 transition-all';
+            tabBtnEdu.className = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-accent-500 text-white shadow-sm shadow-accent-500/30 transition-all cursor-pointer';
+            tabBtnExp.className = 'px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white transition-all cursor-pointer';
             tabContentExp.classList.add('hidden', 'opacity-0');
             tabContentEdu.classList.remove('hidden');
-            setTimeout(() => tabContentEdu.classList.remove('opacity-0'), 20);
+            setTimeout(() => {
+                tabContentEdu.classList.remove('opacity-0');
+                window.PortfolioApp?.refreshScrollTriggers?.();
+            }, 30);
         });
     }
 
@@ -1682,6 +1719,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-});
+})();
 </script>
 @endsection

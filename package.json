@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "echo 'Bypassing Vite compilation: Assets are integrated dynamically via high-performance CDNs.'",
+        "build": "vite build",
         "dev": "vite"
     },
     "devDependencies": {

@@ -103,12 +103,12 @@
             width: 100%;
         }
 
-        /* Base Paper Texture using SVG Fractal Noise */
+        /* Base Obsidian Dark Mode Theme */
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FAF8F5;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.038'/%3E%3C/svg%3E");
-            color: #0F172A;
+            background-color: #0A0A0A;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+            color: #F8FAFC;
         }
 
         ::selection {
@@ -616,32 +616,40 @@
             scroll-margin-top: 5.5rem;
         }
 
-        /* Clean scrollbar styling */
+        /* Clean Obsidian scrollbar styling */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #FAF8F5;
+            background: #0A0A0A;
         }
         ::-webkit-scrollbar-thumb {
-            background: #D8D2C5;
+            background: #27272A;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #FF4D2D;
         }
     </style>
+
+    <!-- Modular Interactive Animation Engine (GSAP, Lenis, Three.js, Swup via Vite) -->
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/animations.css', 'resources/js/app.js'])
+    @endif
 </head>
 <body class="preloader-active min-h-screen flex flex-col antialiased selection:bg-accent-500 selection:text-white w-full max-w-full overflow-x-hidden relative">
 
     <!-- Luxury Kinetic Preloader -->
     @include('partials.preloader')
 
+    <!-- Swup Page Transition Curtain Overlay -->
+    <div id="page-transition-curtain" aria-hidden="true"></div>
+
     <!-- Header / Navigation (Floating Pill Navbar) -->
     @include('partials.navbar')
 
-    <!-- Main Content -->
-    <main class="flex-grow w-full max-w-full overflow-x-hidden">
+    <!-- Main Content (Swup Transition Container) -->
+    <main id="swup" class="transition-fade flex-grow w-full max-w-full overflow-x-hidden">
         @yield('content')
     </main>
 
@@ -807,11 +815,11 @@
                     if (navCheckPos >= top && navCheckPos < top + height) {
                         navLinks.forEach(link => {
                             if (link.getAttribute('href').endsWith('#' + id)) {
-                                link.classList.add('text-accent-500', 'font-semibold');
-                                link.classList.remove('text-slate-600');
+                                link.classList.add('text-accent-400', 'font-semibold');
+                                link.classList.remove('text-slate-300');
                             } else {
-                                link.classList.remove('text-accent-500', 'font-semibold');
-                                link.classList.add('text-slate-600');
+                                link.classList.remove('text-accent-400', 'font-semibold');
+                                link.classList.add('text-slate-300');
                             }
                         });
                     }

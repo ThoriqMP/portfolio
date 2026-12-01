@@ -123,9 +123,14 @@
             if (counter) counter.textContent = '100%';
             if (statusText) statusText.textContent = 'READY';
 
-            // Unlock hero animations right as curtain starts lifting
+            // Unlock hero animations & trigger GSAP kinetic entrance right as curtain lifts
             document.body.classList.remove('preloader-active');
             document.body.classList.add('page-loaded');
+
+            window.dispatchEvent(new CustomEvent('portfolio:preloader:done'));
+            if (window.PortfolioApp && typeof window.PortfolioApp.playHeroEntrance === 'function') {
+                window.PortfolioApp.playHeroEntrance();
+            }
 
             // Lift curtain upwards
             preloader.classList.add('preloader-curtain-up');
@@ -136,7 +141,13 @@
                 if (preloader.parentNode) {
                     preloader.parentNode.removeChild(preloader);
                 }
-            }, 1250);
+            }, 1150);
+        }
+
+        // Respect prefers-reduced-motion: skip preloader immediately
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            dismissPreloader();
+            return;
         }
 
         // Allow click or tap to dismiss immediately
@@ -147,15 +158,14 @@
             if (e.key === 'Escape') dismissPreloader();
         });
 
-        // Animate counter from 0 to 100 with smooth easeOutCubic
-        const duration = 3000; // 3.0s smooth duration
+        // Animate counter from 0 to 100 with crisp easeOutCubic (~1.9s)
+        const duration = 1900;
         const startTime = performance.now();
 
         function tick(now) {
             if (dismissed) return;
             const elapsed = now - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            // Cubic ease-out
             const ease = 1 - Math.pow(1 - progress, 3);
             const currentPercent = Math.min(Math.round(ease * 100), 100);
 
@@ -163,24 +173,23 @@
             if (counter) counter.textContent = currentPercent + '%';
 
             if (currentPercent > 30 && currentPercent < 70) {
-                if (statusText) statusText.textContent = 'LOADING ASSETS';
+                if (statusText) statusText.textContent = 'LOADING 3D & ASSETS';
             } else if (currentPercent >= 70 && currentPercent < 100) {
-                if (statusText) statusText.textContent = 'FINALIZING';
+                if (statusText) statusText.textContent = 'FINALIZING STAGE';
             }
 
             if (progress < 1) {
                 requestAnimationFrame(tick);
             } else {
                 if (statusText) statusText.textContent = 'READY';
-                // Hold at 100% for 500ms so user can appreciate the completed composition
-                setTimeout(dismissPreloader, 500);
+                setTimeout(dismissPreloader, 280);
             }
         }
 
         requestAnimationFrame(tick);
 
-        // Fail-safe timeout: dismiss after 5.5s under any circumstances
-        setTimeout(dismissPreloader, 5500);
+        // Fail-safe timeout: dismiss after 4.0s under any circumstances
+        setTimeout(dismissPreloader, 4000);
     })();
 </script>
 
