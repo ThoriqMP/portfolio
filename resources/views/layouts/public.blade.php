@@ -678,7 +678,7 @@
                     The Next Chapter
                 </span>
                 <span class="font-medium text-white/75">
-                    {{ strtoupper($user->domicile ?? 'INDONESIA') }} &bull; {{ date('Y') }}
+                    KOTA BOGOR, JAWA BARAT, INDONESIA &bull; {{ date('Y') }}
                 </span>
             </div>
 

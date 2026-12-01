@@ -38,7 +38,7 @@
                 {{ date('F jS, Y') }}
             </span>
             <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#EAE8DF]/90">
-                {{ strtoupper($user->domicile ?? 'INDONESIA') }} &mdash; {{ strtoupper($user->title ?? 'FULLSTACK DEVELOPER') }}
+                KOTA BOGOR, JAWA BARAT, INDONESIA &mdash; {{ strtoupper($user->title ?? 'FULLSTACK DEVELOPER') }}
             </span>
         </div>
 
