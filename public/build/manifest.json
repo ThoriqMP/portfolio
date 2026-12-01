@@ -1,0 +1,43 @@
+{
+  "_gsap-fFbKpyM1.js": {
+    "file": "assets/gsap-fFbKpyM1.js",
+    "name": "gsap"
+  },
+  "_navigation-BT5SExR9.js": {
+    "file": "assets/navigation-BT5SExR9.js",
+    "name": "navigation"
+  },
+  "_three-3wUfPpCV.js": {
+    "file": "assets/three-3wUfPpCV.js",
+    "name": "three"
+  },
+  "resources/css/animations.css": {
+    "file": "assets/animations-Jcfmclhd.css",
+    "name": "animations",
+    "names": [
+      "animations.css"
+    ],
+    "src": "resources/css/animations.css",
+    "isEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-B800nQUP.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-VOCfPsfC.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_navigation-BT5SExR9.js",
+      "_gsap-fFbKpyM1.js",
+      "_three-3wUfPpCV.js"
+    ]
+  }
+}
