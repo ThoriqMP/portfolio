@@ -747,9 +747,9 @@
                     {{ strtoupper($user->name ?? 'THORIQ MUHAMMAD PASYA') }}
                 </span>
                 <div class="flex items-center gap-5 uppercase tracking-[0.14em] text-[11px]">
-                    <a href="{{ Route::is('home') ? '#about' : route('home') . '#about' }}" class="hover:text-[#5B91A3] transition-colors">Foundations</a>
-                    <a href="{{ Route::is('home') ? '#projects' : route('home') . '#projects' }}" class="hover:text-[#5B91A3] transition-colors">Works</a>
-                    <a href="{{ Route::is('home') ? '#experience' : route('home') . '#experience' }}" class="hover:text-[#5B91A3] transition-colors">Chronicle</a>
+                    <a href="{{ Route::is('home') ? '#about' : route('home') . '#about' }}" class="hover:text-[#5B91A3] transition-colors">About Me</a>
+                    <a href="{{ Route::is('home') ? '#projects' : route('home') . '#projects' }}" class="hover:text-[#5B91A3] transition-colors">Projects</a>
+                    <a href="{{ Route::is('home') ? '#experience' : route('home') . '#experience' }}" class="hover:text-[#5B91A3] transition-colors">Experiences</a>
                 </div>
                 <p class="text-[11px] uppercase tracking-[0.14em]">
                     &copy; {{ date('Y') }} {{ $user->name }}. All rights reserved.

@@ -1,17 +1,17 @@
 <!-- Daddy Yankee Editorial 5-Slot Fixed Transparent Header + Full-Screen Vermilion Menu Overlay -->
 <header id="main-header" data-contrast="light" class="fixed top-0 inset-x-0 z-[9992] px-5 sm:px-8 lg:px-12 py-5 sm:py-6 pointer-events-none">
     <div class="max-w-[1600px] mx-auto grid grid-cols-3 md:grid-cols-5 items-center text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] pointer-events-auto">
-        <!-- Slot 1 (Far Left): WORKS -->
+        <!-- Slot 1 (Far Left): PROJECTS -->
         <div class="flex justify-start">
             <a href="{{ Route::is('home') ? '#projects' : route('home') . '#projects' }}" class="hover:opacity-65 transition-opacity">
-                WORKS
+                PROJECTS
             </a>
         </div>
 
-        <!-- Slot 2 (Mid-Left): FOUNDATIONS (Desktop) -->
+        <!-- Slot 2 (Mid-Left): ABOUT ME (Desktop) -->
         <div class="hidden md:flex justify-center">
             <a href="{{ Route::is('home') ? '#about' : route('home') . '#about' }}" class="hover:opacity-65 transition-opacity">
-                FOUNDATIONS
+                ABOUT ME
             </a>
         </div>
 
@@ -24,10 +24,10 @@
             </a>
         </div>
 
-        <!-- Slot 4 (Mid-Right): CHRONICLE (Desktop) -->
+        <!-- Slot 4 (Mid-Right): EXPERIENCES (Desktop) -->
         <div class="hidden md:flex justify-center">
             <a href="{{ Route::is('home') ? '#experience' : route('home') . '#experience' }}" class="hover:opacity-65 transition-opacity">
-                CHRONICLE
+                EXPERIENCES
             </a>
         </div>
 
@@ -45,33 +45,33 @@
     <div class="h-full w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-12 flex flex-col justify-between overflow-y-auto">
         <!-- Asymmetric 3-Column Layout (Exact Yes Chef / Daddy Yankee Proportion) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start my-auto">
-            <!-- Left Column: Subtle Chapter Label -->
+            <!-- Left Column: Subtle Section Label -->
             <div class="lg:col-span-2 pt-2">
                 <span class="editorial-serif text-xl sm:text-2xl text-[#EAE8DF]/80 block">
-                    Chapters
+                    Navigation
                 </span>
             </div>
 
-            <!-- Center-Left Dominant Column: Monumental Stacked Compressed Chapters -->
-            <nav class="lg:col-span-7 flex flex-col space-y-2 sm:space-y-3" aria-label="Editorial Chapters">
+            <!-- Center-Left Dominant Column: Monumental Stacked Menu Links -->
+            <nav class="lg:col-span-7 flex flex-col space-y-2 sm:space-y-3" aria-label="Main Navigation">
                 <a href="{{ Route::is('home') ? '#about' : route('home') . '#about' }}" class="editorial-menu-link group inline-flex items-baseline gap-3 sm:gap-5 hover:text-[#5B91A3] transition-colors">
                     <span class="editorial-serif text-xl sm:text-3xl text-[#EAE8DF]/75 group-hover:text-[#5B91A3]">1.</span>
-                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">FOUNDATIONS</span>
+                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">ABOUT ME</span>
                 </a>
 
                 <a href="{{ Route::is('home') ? '#experience' : route('home') . '#experience' }}" class="editorial-menu-link group inline-flex items-baseline gap-3 sm:gap-5 hover:text-[#5B91A3] transition-colors">
                     <span class="editorial-serif text-xl sm:text-3xl text-[#EAE8DF]/75 group-hover:text-[#5B91A3]">2.</span>
-                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">CHRONICLE</span>
+                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">EXPERIENCES</span>
                 </a>
 
                 <a href="{{ Route::is('home') ? '#projects' : route('home') . '#projects' }}" class="editorial-menu-link group inline-flex items-baseline gap-3 sm:gap-5 hover:text-[#5B91A3] transition-colors">
                     <span class="editorial-serif text-xl sm:text-3xl text-[#EAE8DF]/75 group-hover:text-[#5B91A3]">3.</span>
-                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">SELECTED WORK</span>
+                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">PROJECTS</span>
                 </a>
 
                 <a href="{{ Route::is('home') ? '#testimonials' : route('home') . '#testimonials' }}" class="editorial-menu-link group inline-flex items-baseline gap-3 sm:gap-5 hover:text-[#5B91A3] transition-colors">
                     <span class="editorial-serif text-xl sm:text-3xl text-[#EAE8DF]/75 group-hover:text-[#5B91A3]">4.</span>
-                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">VOICES</span>
+                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">TESTIMONIALS</span>
                 </a>
             </nav>
 
@@ -79,9 +79,9 @@
             <div class="lg:col-span-3 flex flex-col justify-between space-y-10 lg:border-l lg:border-[#EAE8DF]/25 lg:pl-8 pt-2">
                 <div class="flex flex-col space-y-2.5">
                     <a href="{{ Route::is('home') ? '#hero' : route('home') }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#EAE8DF] hover:text-[#5B91A3] transition-colors">HOME</a>
-                    <a href="{{ Route::is('home') ? '#skills-marquee' : route('home') . '#skills-marquee' }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#EAE8DF] hover:text-[#5B91A3] transition-colors">TECH STACK</a>
-                    <a href="{{ Route::is('home') ? '#activity' : route('home') . '#activity' }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#EAE8DF] hover:text-[#5B91A3] transition-colors">GITHUB ACTIVITY</a>
-                    <a href="{{ Route::is('home') ? '#contact' : route('home') . '#contact' }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#5B91A3] hover:text-white transition-colors">LET'S TALK</a>
+                    <a href="{{ Route::is('home') ? '#skills-marquee' : route('home') . '#skills-marquee' }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#EAE8DF] hover:text-[#5B91A3] transition-colors">SKILLS &amp; STACK</a>
+                    <a href="{{ Route::is('home') ? '#activity' : route('home') . '#activity' }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#EAE8DF] hover:text-[#5B91A3] transition-colors">ACTIVITY</a>
+                    <a href="{{ Route::is('home') ? '#contact' : route('home') . '#contact' }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#5B91A3] hover:text-white transition-colors">CONTACT</a>
                 </div>
 
                 <!-- 2-Column Monochrome Social Icon Grid -->
