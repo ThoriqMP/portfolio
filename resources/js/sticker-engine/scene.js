@@ -63,6 +63,17 @@ export function createStickerScene(container, items = []) {
 
     const total = items.length;
 
+    // Compute full visible camera frustum dimensions at z = 0 so stickers fill the ENTIRE canvas
+    const getVisibleBounds = () => {
+        const vFov = THREE.MathUtils.degToRad(camera.fov);
+        const h = 2 * Math.tan(vFov / 2) * camera.position.z;
+        const w = h * camera.aspect;
+        return { w, h };
+    };
+
+    const initialBounds = getVisibleBounds();
+    const collagePoses = generateFullCanvasScatter(items, initialBounds.w, initialBounds.h, isMobile);
+
     items.forEach((item, index) => {
         const texture = createStickerTexture(item, maxAniso);
         const group = new THREE.Group();
@@ -70,8 +81,9 @@ export function createStickerScene(container, items = []) {
         let mainMesh;
         if (item.preset === 'coin-badge') {
             // Extruded 3D Poker Chip / Coin: Cylinder rim + upright horizontal CircleGeometry faces
+            const coinRadius = items.length > 16 ? 0.84 : 1.02;
             const coinGroup = new THREE.Group();
-            const rimGeo = new THREE.CylinderGeometry(1.12, 1.12, 0.14, 48, 1, true);
+            const rimGeo = new THREE.CylinderGeometry(coinRadius, coinRadius, 0.12, 48, 1, true);
             rimGeo.rotateX(Math.PI / 2);
             const sideMat = new THREE.MeshStandardMaterial({
                 color: new THREE.Color(item.accent || '#455230'),
@@ -81,7 +93,7 @@ export function createStickerScene(container, items = []) {
             const rimMesh = new THREE.Mesh(rimGeo, sideMat);
             coinGroup.add(rimMesh);
 
-            const faceGeo = new THREE.CircleGeometry(1.12, 48);
+            const faceGeo = new THREE.CircleGeometry(coinRadius, 48);
             const faceMat = new THREE.MeshPhysicalMaterial({
                 map: texture,
                 roughness: 0.22,
@@ -90,13 +102,13 @@ export function createStickerScene(container, items = []) {
                 clearcoatRoughness: 0.15,
             });
             const frontFace = new THREE.Mesh(faceGeo, faceMat);
-            frontFace.position.z = 0.072;
+            frontFace.position.z = 0.062;
             frontFace.userData.stickerIndex = index;
             coinGroup.add(frontFace);
 
             const backFace = new THREE.Mesh(faceGeo, faceMat);
             backFace.rotation.y = Math.PI;
-            backFace.position.z = -0.072;
+            backFace.position.z = -0.062;
             backFace.userData.stickerIndex = index;
             coinGroup.add(backFace);
 
@@ -120,8 +132,8 @@ export function createStickerScene(container, items = []) {
             group.add(mainMesh);
         }
 
-        // Compute organic Free Collage placement
-        const collagePos = computeCollagePose(item, index, total, isMobile);
+        // Full-canvas stratified random collage placement (zero center clumping, zero Z-clipping)
+        const collagePos = collagePoses[index];
         group.position.set(collagePos.x, collagePos.y, collagePos.z);
         group.rotation.set(0, 0, collagePos.rotZ);
 
@@ -168,7 +180,7 @@ export function createStickerScene(container, items = []) {
     let didDrag = false;
     let draggedTarget = null; // { kind: 'sticker' | 'prop', ref, startZ }
     let activeFocusId = null;
-    let topZCounter = 1.2;
+    let topZCounter = -1.2 + items.length * 0.14 + 0.25;
 
     const updatePointerNDC = (clientX, clientY) => {
         const rect = renderer.domElement.getBoundingClientRect();
@@ -438,6 +450,19 @@ export function createStickerScene(container, items = []) {
         camera,
         renderer,
         stickers,
+        getVisibleBounds,
+        reshufflePoses() {
+            const b = getVisibleBounds();
+            const poses = generateFullCanvasScatter(
+                stickers.map((s) => s.item),
+                b.w,
+                b.h,
+                window.innerWidth < 768
+            );
+            stickers.forEach((s, i) => {
+                s.collagePose = poses[i];
+            });
+        },
         setFocusId(id) {
             activeFocusId = id;
             if (id) {
@@ -481,26 +506,57 @@ function getStickerDimensions(preset) {
 }
 
 /**
- * Compute organic scrapbook collage poses centered around the Profile sticker.
+ * Full-canvas stratified random scatter:
+ * Distributes ALL stickers evenly & randomly across the entire visible canvas
+ * (no center clumping!) with strictly unique Z-layers so coins/stamps never clip through each other.
  */
-function computeCollagePose(item, index, total, isMobile) {
-    if (item.type === 'profile') {
-        return { x: 0, y: 0.1, z: 0.65, rotZ: -0.04 };
+function generateFullCanvasScatter(items, visibleW, visibleH, isMobile) {
+    const count = Math.max(items.length, 1);
+    const padX = isMobile ? 1.15 : 1.75;
+    const padY = isMobile ? 1.25 : 1.35;
+    const usableW = Math.max(visibleW - padX * 2, 4);
+    const usableH = Math.max(visibleH - padY * 2, 4);
+
+    // Build stratified cells across the entire board, then Fisher-Yates shuffle cell order
+    const aspect = usableW / usableH;
+    const cols = Math.max(2, Math.round(Math.sqrt(count * aspect)));
+    const rows = Math.max(2, Math.ceil(count / cols));
+    const cellW = usableW / cols;
+    const cellH = usableH / rows;
+
+    const cells = [];
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            cells.push({ r, c });
+        }
     }
 
-    // Golden-angle spiral ring distribution for balanced, readable scrapbook collage
-    const ringIndex = index;
-    const angle = ringIndex * 2.39996 + 0.4;
-    const spreadX = isMobile ? 3.2 : 5.7;
-    const spreadY = isMobile ? 3.6 : 2.85;
-    const radiusFactor = 0.48 + ((ringIndex % 4) / 4) * 0.56;
+    // Fisher-Yates shuffle for true organic randomness across all edges & corners
+    for (let i = cells.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cells[i], cells[j]] = [cells[j], cells[i]];
+    }
 
-    const x = Math.cos(angle) * spreadX * radiusFactor;
-    const y = Math.sin(angle) * spreadY * radiusFactor;
-    const z = item.preset === 'coin-badge'
-        ? 0.95 + (ringIndex % 3) * 0.12
-        : -0.5 + (ringIndex * 0.08);
-    const rotZ = (((ringIndex * 7) % 11) - 5) * 0.045; // roughly -13deg to +13deg
+    // Assign strictly unique Z-layers (separated by 0.14 so extruded 3D coins never clip!)
+    const zOrder = items.map((_, i) => i);
+    for (let i = zOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [zOrder[i], zOrder[j]] = [zOrder[j], zOrder[i]];
+    }
 
-    return { x, y, z, rotZ };
+    return items.map((_, idx) => {
+        const cell = cells[idx % cells.length];
+        const baseX = -usableW / 2 + (cell.c + 0.5) * cellW;
+        const baseY = usableH / 2 - (cell.r + 0.5) * cellH;
+
+        const jitterX = (Math.random() - 0.5) * cellW * 0.72;
+        const jitterY = (Math.random() - 0.5) * cellH * 0.72;
+
+        const x = THREE.MathUtils.clamp(baseX + jitterX, -usableW / 2, usableW / 2);
+        const y = THREE.MathUtils.clamp(baseY + jitterY, -usableH / 2, usableH / 2);
+        const z = -1.2 + zOrder[idx] * 0.14;
+        const rotZ = (Math.random() - 0.5) * 0.52; // roughly -15deg to +15deg
+
+        return { x, y, z, rotZ };
+    });
 }

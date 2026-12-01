@@ -27,24 +27,14 @@ export function animateToCollage(engine, activeCategory = 'all', reshuffle = fal
     engine.setFocusId(null);
     engine.resetPan();
 
-    const isMobile = window.innerWidth < 768;
+    if (reshuffle && typeof engine.reshufflePoses === 'function') {
+        engine.reshufflePoses();
+    }
+
     const dur = prefersReducedMotion() ? 0.01 : 0.85;
 
-    engine.stickers.forEach((s, idx) => {
+    engine.stickers.forEach((s) => {
         const matches = activeCategory === 'all' || s.item.category === activeCategory;
-
-        if (reshuffle && s.item.type !== 'profile') {
-            const angle = Math.random() * Math.PI * 2;
-            const spreadX = isMobile ? 3.2 : 5.8;
-            const spreadY = isMobile ? 3.5 : 2.9;
-            const radius = 0.45 + Math.random() * 0.6;
-            s.collagePose = {
-                x: Math.cos(angle) * spreadX * radius,
-                y: Math.sin(angle) * spreadY * radius,
-                z: -0.6 + ((idx % 5) * 0.24),
-                rotZ: (Math.random() - 0.5) * 0.46, // ~ -13deg to +13deg
-            };
-        }
 
         if (matches) {
             s.group.visible = true;
