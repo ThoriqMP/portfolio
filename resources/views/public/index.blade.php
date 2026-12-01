@@ -6,13 +6,13 @@
 @php
     $firstName = strtoupper(explode(' ', $user->name ?? 'THORIQ')[0]);
     $roleShort = strtoupper($user->title ?? 'FULLSTACK DEV');
-    $locationLabel = strtoupper($user->domicile ?? 'JAKARTA');
+    $locationLabel = 'KOTA BOGOR, JAWA BARAT, INDONESIA';
     $portfolioMeta = [
         'name' => $user->name ?? 'Thoriq Muhammad Pasya',
         'title' => $user->title ?? 'Fullstack Web Developer',
         'email' => $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com'),
         'cv_url' => url('/cv/download'),
-        'domicile' => $user->domicile ?? 'Indonesia',
+        'domicile' => 'Kota Bogor, Jawa Barat, Indonesia',
     ];
 @endphp
 

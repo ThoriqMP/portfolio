@@ -90,7 +90,7 @@ class PublicController extends Controller
             'detail_url' => null,
             'meta' => [
                 'email' => $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com'),
-                'domicile' => $user->domicile ?? 'Indonesia',
+                'domicile' => 'Kota Bogor, Jawa Barat, Indonesia',
                 'cv_url' => url('/cv/download'),
                 'socials' => $user->socialLinks ? $user->socialLinks->map(fn ($s) => [
                     'name' => $s->name,
