@@ -21,7 +21,7 @@
     "isEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-0qT6pWIr.css",
+    "file": "assets/app-DpdVSmcv.css",
     "name": "app",
     "names": [
       "app.css"
@@ -30,7 +30,7 @@
     "isEntry": true
   },
   "resources/css/sticker-canvas.css": {
-    "file": "assets/sticker-canvas-VWWyTAAA.css",
+    "file": "assets/sticker-canvas-DkSMxgWB.css",
     "name": "sticker-canvas",
     "names": [
       "sticker-canvas.css"
@@ -50,7 +50,7 @@
     ]
   },
   "resources/js/sticker-canvas.js": {
-    "file": "assets/sticker-canvas-CiUKO2AD.js",
+    "file": "assets/sticker-canvas-rPK7aNhV.js",
     "name": "sticker-canvas",
     "src": "resources/js/sticker-canvas.js",
     "isEntry": true,

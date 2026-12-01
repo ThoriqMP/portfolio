@@ -221,7 +221,6 @@ body.is-sticker-board {
     justify-content: center;
     overflow: hidden;
     user-select: none;
-    cursor: pointer;
 }
 
 #preloader-light-sweep {

@@ -22,34 +22,39 @@
     window.__PORTFOLIO_META__ = @json($portfolioMeta);
 </script>
 
-<!-- 3D Extruded Logo Pop-Up Preloader with Radiant Light Flash -->
-<div id="preloader-3d" aria-label="Loading 3D Portfolio" title="Klik atau tekan ESC untuk skip">
+<!-- 3D Extruded Logo Pop-Up Preloader with Interactive [ENTER] & Radiant Light Flash -->
+<div id="preloader-3d" aria-label="Loading 3D Portfolio">
     <div id="preloader-light-sweep" aria-hidden="true"></div>
     <div id="preloader-light-flash" aria-hidden="true"></div>
 
     <div class="relative z-10 flex flex-col items-center gap-4 px-6 text-center">
         <!-- Three.js 3D Extruded Monogram Canvas -->
-        <div id="preloader-3d-canvas" class="w-56 h-56 sm:w-68 sm:h-68 flex items-center justify-center"></div>
+        <div id="preloader-3d-canvas" class="w-60 h-60 sm:w-72 sm:h-72 flex items-center justify-center"></div>
 
         <div class="space-y-1.5">
-            <span class="font-brand text-lg sm:text-xl font-black tracking-[0.26em] uppercase text-[#EBEBD8] block">
+            <span class="font-brand text-xl sm:text-2xl font-black tracking-[0.26em] uppercase text-[#EBEBD8] block">
                 {{ $firstName }}
             </span>
-            <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9BA685] block">
-                LOADING 3D WORKSPACE
+            <span id="preloader-status-label" class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9BA685] block">
+                PREPARING 3D WORKSPACE
             </span>
         </div>
 
-        <!-- Crisp Progress Bar & Counter -->
-        <div class="w-48 sm:w-56 space-y-1.5 pt-1">
+        <!-- Smooth Progress Bar (morphs into [ENTER] button at 100%) -->
+        <div id="preloader-progress-wrap" class="w-52 sm:w-60 space-y-1.5 pt-2">
             <div class="w-full h-[3px] bg-[#EBEBD8]/20 rounded-full overflow-hidden">
                 <div id="preloader-3d-bar" class="h-full bg-[#EBEBD8] transition-all duration-75" style="width: 0%;"></div>
             </div>
             <div class="flex items-center justify-between font-mono text-[10px] font-bold text-[#EBEBD8]/80">
-                <span>INIT 3D</span>
+                <span>LOADING 3D</span>
                 <span id="preloader-3d-counter" class="tabular-nums text-[#EBEBD8]">0%</span>
             </div>
         </div>
+
+        <!-- Interactive [ENTER] Button (Appears at 100% — Click or Press Enter) -->
+        <button id="preloader-enter-btn" type="button" class="hidden mt-2 px-8 py-3 bg-[#EBEBD8] hover:bg-[#9BA685] text-[#455230] hover:text-[#EBEBD8] border-2 border-[#EBEBD8] font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.22em] rounded-xs shadow-[4px_4px_0px_#637544] hover:shadow-[2px_2px_0px_#EBEBD8] transition-all duration-200 cursor-pointer">
+            ENTER PORTFOLIO &crarr;
+        </button>
     </div>
 </div>
 
