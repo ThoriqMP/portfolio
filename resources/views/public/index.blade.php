@@ -357,14 +357,14 @@
 
 <!-- ====================================================================== -->
 <!-- CHAPTER 3: SELECTED WORK (#projects) — PINNED POSTCARD GALLERY         -->
-<!-- Desktop: Pinned Horizontal Scroll | Mobile: Vertical Editorial Stack   -->
+<!-- Pinned Horizontal Scroll Gallery on ALL Screen Sizes (Mobile & Desktop)-->
 <!-- ====================================================================== -->
-<section id="projects" data-nav-theme="dark" data-horizontal-gallery class="relative py-20 lg:py-0 lg:min-h-screen lg:flex lg:flex-col lg:justify-center bg-[#EAE8DF] text-[#131B2B] overflow-hidden border-b border-[#131B2B]/15">
-    <div class="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12 w-full relative z-10 lg:pt-20">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-12">
+<section id="projects" data-nav-theme="dark" data-horizontal-gallery class="relative min-h-screen flex flex-col justify-center bg-[#EAE8DF] text-[#131B2B] overflow-hidden border-b border-[#131B2B]/15">
+    <div class="max-w-[1500px] mx-auto px-5 sm:px-8 lg:px-12 w-full relative z-10 pt-20 sm:pt-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-10 lg:mb-12">
             <div>
-                <span class="editorial-serif text-2xl sm:text-3xl text-[#607938] block">3. Portfolio Archive</span>
-                <h2 data-animate="kinetic" class="display-compressed text-6xl sm:text-7xl lg:text-8xl text-[#131B2B] mt-1">
+                <span class="editorial-serif text-xl sm:text-3xl text-[#607938] block">3. Portfolio Archive</span>
+                <h2 data-animate="kinetic" class="display-compressed text-5xl sm:text-7xl lg:text-8xl text-[#131B2B] mt-1">
                     SELECTED PROJECTS
                 </h2>
             </div>
@@ -373,7 +373,7 @@
                 <p class="text-sm sm:text-base text-[#131B2B]/75 leading-relaxed">
                     A curated collection of digital products, web applications, and brand experiences crafted with precision.
                 </p>
-                <div class="hidden lg:flex items-center gap-3 pt-1">
+                <div class="flex items-center gap-3 pt-1">
                     <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#131B2B]/60 shrink-0">Scroll Archive</span>
                     <div class="h-[2px] flex-1 bg-[#131B2B]/15 overflow-hidden">
                         <div data-horizontal-progress class="h-full w-full bg-[#607938] origin-left scale-x-0"></div>
@@ -383,9 +383,9 @@
         </div>
     </div>
 
-    <!-- Horizontal Viewport Track -->
-    <div data-horizontal-viewport class="w-full overflow-hidden relative z-10 px-5 sm:px-8 lg:px-0 lg:pb-14">
-        <div data-horizontal-track class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:flex lg:flex-nowrap lg:w-max lg:gap-10 lg:px-12 xl:px-20">
+    <!-- Horizontal Viewport Track (Mobile & Desktop) -->
+    <div data-horizontal-viewport class="w-full overflow-hidden relative z-10 pb-12 sm:pb-14">
+        <div data-horizontal-track class="flex flex-nowrap w-max gap-5 sm:gap-8 lg:gap-10 px-5 sm:px-8 lg:px-12 xl:px-20">
             @if ($user->projects && $user->projects->count() > 0)
                 @foreach ($user->projects as $index => $project)
                     @php
@@ -402,7 +402,7 @@
                         $cardNumber = str_pad($index + 1, 2, '0', STR_PAD_LEFT);
                     @endphp
 
-                    <article data-project-card data-cursor-label="VIEW" class="group lg:w-[540px] xl:w-[600px] shrink-0 bg-[#EAE8DF] border-2 border-[#607938] p-3 sm:p-4 shadow-[0_18px_40px_rgba(19,27,43,0.08)] hover:shadow-[0_24px_56px_rgba(96,121,56,0.18)] transition-shadow duration-300">
+                    <article data-project-card data-cursor-label="VIEW" class="group w-[82vw] sm:w-[440px] lg:w-[540px] xl:w-[600px] shrink-0 bg-[#EAE8DF] border-2 border-[#607938] p-3 sm:p-4 shadow-[0_18px_40px_rgba(19,27,43,0.08)] hover:shadow-[0_24px_56px_rgba(96,121,56,0.18)] transition-shadow duration-300">
                         <a href="{{ route('projects.show', $project->id) }}" class="block space-y-4">
                             <!-- Framed Image with Internal Parallax -->
                             <div class="relative aspect-[16/10] overflow-hidden bg-[#131B2B]">

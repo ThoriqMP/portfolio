@@ -96,6 +96,7 @@ export function initScrollAnimations() {
         initKineticTypography();
         initPhotoUnmasks();
         initScrollReveals();
+        initHorizontalGallery();
         initProjectCardHover();
         initProjectDetailAnimations();
         initTimelineSvg();
@@ -109,13 +110,11 @@ export function initScrollAnimations() {
     gsapMatchMedia.add('(min-width: 1024px)', () => {
         initPostcardHero();
         initCobaltPosterPin();
-        initHorizontalGallery();
     });
 
     gsapMatchMedia.add('(max-width: 1023px)', () => {
         initPostcardHeroMobile();
         initCobaltPosterMobile();
-        initMobileProjectCards();
     });
 
     // If preloader is NOT active (e.g. after Swup navigation or skipped), play Hero immediately
