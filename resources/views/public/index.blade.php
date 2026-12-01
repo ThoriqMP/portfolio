@@ -202,17 +202,17 @@
                 </svg>
             </div>
 
-            <!-- Left 50% (Sticky Giant Odometer Year) -->
+            <!-- Left 50% (Sticky Giant Odometer Year — also sticks cleanly on mobile!) -->
             <div class="lg:col-span-6 lg:pr-12">
-                <div class="lg:sticky lg:top-28 flex flex-col justify-between">
+                <div class="sticky top-16 lg:top-28 z-20 bg-[#EAE8DF]/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none py-3 lg:py-0 border-b border-[#131B2B]/15 lg:border-b-0 flex flex-row lg:flex-col items-baseline lg:items-start justify-between">
                     <div class="overflow-hidden">
-                        <span data-odometer-year="exp" class="display-compressed block text-[30vw] sm:text-[22vw] lg:text-[15rem] xl:text-[18rem] text-[#131B2B] leading-[0.82] select-none tabular-nums">
+                        <span data-odometer-year="exp" class="display-compressed block text-7xl sm:text-8xl lg:text-[15rem] xl:text-[18rem] text-[#131B2B] leading-[0.82] select-none tabular-nums">
                             {{ $firstExpYear }}
                         </span>
                     </div>
-                    <div class="flex items-center gap-3 mt-4">
-                        <span class="w-8 h-[1.5px] bg-[#607938]"></span>
-                        <span class="editorial-serif text-xl sm:text-2xl text-[#131B2B]/80">
+                    <div class="flex items-center gap-3 lg:mt-4">
+                        <span class="hidden sm:inline-block w-8 h-[1.5px] bg-[#607938]"></span>
+                        <span class="editorial-serif text-lg sm:text-2xl text-[#131B2B]/80">
                             2. Work Chronicle
                         </span>
                     </div>
@@ -272,15 +272,15 @@
             </div>
 
             <div class="lg:col-span-6 lg:pr-12">
-                <div class="lg:sticky lg:top-28 flex flex-col justify-between">
+                <div class="sticky top-16 lg:top-28 z-20 bg-[#EAE8DF]/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none py-3 lg:py-0 border-b border-[#131B2B]/15 lg:border-b-0 flex flex-row lg:flex-col items-baseline lg:items-start justify-between">
                     <div class="overflow-hidden">
-                        <span data-odometer-year="edu" class="display-compressed block text-[30vw] sm:text-[22vw] lg:text-[15rem] xl:text-[18rem] text-[#607938] leading-[0.82] select-none tabular-nums">
+                        <span data-odometer-year="edu" class="display-compressed block text-7xl sm:text-8xl lg:text-[15rem] xl:text-[18rem] text-[#607938] leading-[0.82] select-none tabular-nums">
                             {{ $firstEduYear }}
                         </span>
                     </div>
-                    <div class="flex items-center gap-3 mt-4">
-                        <span class="w-8 h-[1.5px] bg-[#131B2B]"></span>
-                        <span class="editorial-serif text-xl sm:text-2xl text-[#131B2B]/80">
+                    <div class="flex items-center gap-3 lg:mt-4">
+                        <span class="hidden sm:inline-block w-8 h-[1.5px] bg-[#131B2B]"></span>
+                        <span class="editorial-serif text-lg sm:text-2xl text-[#131B2B]/80">
                             2. Academic Archive
                         </span>
                     </div>

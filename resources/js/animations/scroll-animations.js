@@ -4,6 +4,7 @@ import { SplitText } from 'gsap/SplitText';
 import { prefersReducedMotion } from './smooth-scroll.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 let gsapContext = null;
 let gsapMatchMedia = null;
@@ -103,12 +104,18 @@ export function initScrollAnimations() {
         initTiltCards();
     });
 
-    // Responsive pinned scroll choreography (desktop only)
+    // Responsive scroll choreography: Desktop pinned + Mobile smooth scrubbed equivalents
     gsapMatchMedia = gsap.matchMedia();
     gsapMatchMedia.add('(min-width: 1024px)', () => {
         initPostcardHero();
         initCobaltPosterPin();
         initHorizontalGallery();
+    });
+
+    gsapMatchMedia.add('(max-width: 1023px)', () => {
+        initPostcardHeroMobile();
+        initCobaltPosterMobile();
+        initMobileProjectCards();
     });
 
     // If preloader is NOT active (e.g. after Swup navigation or skipped), play Hero immediately
@@ -648,6 +655,98 @@ function initCobaltPosterPin() {
     if (colRight) {
         tl.fromTo(colRight, { yPercent: 32 }, { yPercent: -32, ease: 'none' }, 0);
     }
+}
+
+/**
+ * Mobile (< 1024px) Hero-to-Postcard scrubbed scale & border reveal.
+ */
+function initPostcardHeroMobile() {
+    const heroWrapper = document.querySelector('[data-hero-postcard-wrap]');
+    const heroCard = document.querySelector('[data-hero-postcard]');
+    if (!heroWrapper || !heroCard) return;
+
+    gsap.to(heroCard, {
+        scale: 0.88,
+        boxShadow: '0 0 0 3px #607938, 0 22px 44px rgba(19, 27, 43, 0.2)',
+        ease: 'none',
+        scrollTrigger: {
+            trigger: heroWrapper,
+            start: 'top top',
+            end: 'bottom 25%',
+            scrub: 0.6,
+        },
+    });
+}
+
+/**
+ * Mobile (< 1024px) Cobalt Poster scrubbed counter-motion.
+ */
+function initCobaltPosterMobile() {
+    const section = document.querySelector('[data-poster-pin]');
+    if (!section) return;
+
+    const colLeft = section.querySelector('[data-poster-col="left"]');
+    const colCenter = section.querySelector('[data-poster-col="center"]');
+    const colRight = section.querySelector('[data-poster-col="right"]');
+
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: section,
+            start: 'top 85%',
+            end: 'bottom 15%',
+            scrub: 0.7,
+        },
+    });
+
+    if (colLeft) {
+        tl.fromTo(colLeft, { xPercent: -18 }, { xPercent: 14, ease: 'none' }, 0);
+    }
+    if (colCenter) {
+        tl.fromTo(colCenter, { scale: 0.9 }, { scale: 1.06, ease: 'none' }, 0);
+    }
+    if (colRight) {
+        tl.fromTo(colRight, { xPercent: 18 }, { xPercent: -14, ease: 'none' }, 0);
+    }
+}
+
+/**
+ * Mobile (< 1024px) Project Cards vertical reveal + internal scroll parallax.
+ */
+function initMobileProjectCards() {
+    const cards = document.querySelectorAll('[data-project-card]');
+    cards.forEach((card) => {
+        gsap.from(card, {
+            y: 44,
+            opacity: 0,
+            scale: 0.96,
+            duration: 0.75,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 88%',
+                once: true,
+            },
+        });
+
+        const img = card.querySelector('[data-parallax-img]');
+        if (img) {
+            gsap.fromTo(
+                img,
+                { yPercent: -6, scale: 1.12 },
+                {
+                    yPercent: 6,
+                    scale: 1.12,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 0.6,
+                    },
+                }
+            );
+        }
+    });
 }
 
 /**
