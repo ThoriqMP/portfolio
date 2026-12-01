@@ -11,7 +11,7 @@
         'name' => $user->name ?? 'Thoriq Muhammad Pasya',
         'title' => $user->title ?? 'Fullstack Web Developer',
         'email' => $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com'),
-        'cv_url' => route('public.cv.download'),
+        'cv_url' => url('/cv/download'),
         'domicile' => $user->domicile ?? 'Indonesia',
     ];
 @endphp

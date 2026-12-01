@@ -91,7 +91,7 @@ class PublicController extends Controller
             'meta' => [
                 'email' => $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com'),
                 'domicile' => $user->domicile ?? 'Indonesia',
-                'cv_url' => route('public.cv.download'),
+                'cv_url' => url('/cv/download'),
                 'socials' => $user->socialLinks ? $user->socialLinks->map(fn ($s) => [
                     'name' => $s->name,
                     'url' => $s->link,

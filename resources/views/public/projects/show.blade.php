@@ -186,7 +186,7 @@
                                 </a>
                             @endif
 
-                            <a href="{{ route('public.cv.download') }}" target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#EBEBD8] hover:bg-[#455230] text-[#455230] hover:text-[#EBEBD8] border border-[#455230] font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+                            <a href="{{ url('/cv/download') }}" target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#EBEBD8] hover:bg-[#455230] text-[#455230] hover:text-[#EBEBD8] border border-[#455230] font-mono text-xs font-bold uppercase tracking-wider transition-colors">
                                 ⬇ UNDUH CV (PDF)
                             </a>
                         </div>
