@@ -22,6 +22,37 @@
     window.__PORTFOLIO_META__ = @json($portfolioMeta);
 </script>
 
+<!-- 3D Extruded Logo Pop-Up Preloader with Radiant Light Flash -->
+<div id="preloader-3d" aria-label="Loading 3D Portfolio" title="Klik atau tekan ESC untuk skip">
+    <div id="preloader-light-sweep" aria-hidden="true"></div>
+    <div id="preloader-light-flash" aria-hidden="true"></div>
+
+    <div class="relative z-10 flex flex-col items-center gap-4 px-6 text-center">
+        <!-- Three.js 3D Extruded Monogram Canvas -->
+        <div id="preloader-3d-canvas" class="w-56 h-56 sm:w-68 sm:h-68 flex items-center justify-center"></div>
+
+        <div class="space-y-1.5">
+            <span class="font-brand text-lg sm:text-xl font-black tracking-[0.26em] uppercase text-[#EBEBD8] block">
+                {{ $firstName }}
+            </span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9BA685] block">
+                LOADING 3D WORKSPACE
+            </span>
+        </div>
+
+        <!-- Crisp Progress Bar & Counter -->
+        <div class="w-48 sm:w-56 space-y-1.5 pt-1">
+            <div class="w-full h-[3px] bg-[#EBEBD8]/20 rounded-full overflow-hidden">
+                <div id="preloader-3d-bar" class="h-full bg-[#EBEBD8] transition-all duration-75" style="width: 0%;"></div>
+            </div>
+            <div class="flex items-center justify-between font-mono text-[10px] font-bold text-[#EBEBD8]/80">
+                <span>INIT 3D</span>
+                <span id="preloader-3d-counter" class="tabular-nums text-[#EBEBD8]">0%</span>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Single-Viewport 100vw x 100vh Interactive 3D Sticker Board -->
 <div class="sticker-board-shell">
 

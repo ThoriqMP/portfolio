@@ -1,6 +1,7 @@
 import { createStickerScene } from './sticker-engine/scene.js';
 import { animateToCollage, animateToFocus, animateToGrid } from './sticker-engine/choreography.js';
 import { openStickerModal, closeStickerModal } from './sticker-engine/modal.js';
+import { run3DLogoPreloader } from './sticker-engine/preloader3d.js';
 
 /**
  * One-Page Interactive 3D Sticker Canvas — Main Controller (Fase 1–3)
@@ -188,14 +189,16 @@ function bootstrap() {
 
     const stageEl = document.getElementById('sticker-canvas-stage');
     const loadingHud = document.getElementById('canvas-loading-hud');
-    if (stageEl && state.items.length > 0) {
-        state.engine = createStickerScene(stageEl, state.items);
-        if (loadingHud) {
-            loadingHud.style.opacity = '0';
-            loadingHud.style.transition = 'opacity 0.45s ease';
-            setTimeout(() => loadingHud.remove(), 500);
+    if (loadingHud) loadingHud.remove();
+
+    const mountBoard = () => {
+        if (stageEl && state.items.length > 0 && !state.engine) {
+            state.engine = createStickerScene(stageEl, state.items);
         }
-    }
+    };
+
+    // Run 3D Logo Pop-Up & Light Flash preloader, then pop in the 3D Sticker Board!
+    run3DLogoPreloader(mountBoard);
 
     // Listen to 3D raycast selection & ESC / empty-space reset
     window.addEventListener('sticker:select', (e) => {

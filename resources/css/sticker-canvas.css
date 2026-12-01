@@ -209,6 +209,53 @@ body.is-sticker-board {
     border-top: 1.5px dashed rgba(69, 82, 48, 0.4);
 }
 
+/* 3D Logo Pop-Up Preloader & Radiant Light Flash */
+#preloader-3d {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at center, #55653b 0%, #455230 58%, #343e24 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    cursor: pointer;
+}
+
+#preloader-light-sweep {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background: linear-gradient(
+        112deg,
+        transparent 38%,
+        rgba(235, 235, 216, 0.55) 48%,
+        rgba(255, 255, 255, 0.95) 50%,
+        rgba(235, 235, 216, 0.55) 52%,
+        transparent 62%
+    );
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+#preloader-light-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at center,
+        #ffffff 0%,
+        #ebebd8 28%,
+        rgba(235, 235, 216, 0.85) 58%,
+        rgba(155, 166, 133, 0.35) 100%
+    );
+    opacity: 0;
+    transform: scale(0.75);
+    will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .dots-grid-icon,
     .brutalist-block,
