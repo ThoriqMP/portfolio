@@ -1,109 +1,113 @@
-<!-- Header / Navigation (Obsidian Dark Glass Floating Pill Bar) -->
-<header id="main-header" class="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.25rem)] sm:w-[calc(100%-2rem)] max-w-6xl transition-all duration-300">
-    <div class="glass-header-obsidian rounded-full px-3.5 sm:px-6 py-2 sm:py-3 flex items-center justify-between">
-        <!-- Luxury Brand Identity: Monogram Crest + Bespoke Extended Wordmark -->
-        <a href="{{ Route::is('home') ? '#hero' : route('home') }}" data-magnetic data-magnetic-strength="0.2" class="group flex items-center gap-2.5 sm:gap-3 select-none shrink-0 py-1" aria-label="THORIQ">
-            <!-- Luxury Monogram Icon Emblem -->
-            <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.06] p-0.5 shadow-md shadow-black/40 group-hover:shadow-accent-500/30 transition-all duration-300 group-hover:scale-105 border border-white/15 group-hover:border-accent-500/70 flex items-center justify-center shrink-0">
-                <!-- Inner Specular Light -->
-                <div class="absolute inset-0 rounded-[11px] bg-gradient-to-tr from-white/[0.03] to-white/[0.15] pointer-events-none"></div>
+<!-- Daddy Yankee Editorial 5-Slot Fixed Transparent Header + Full-Screen Vermilion Menu Overlay -->
+<header id="main-header" data-contrast="light" class="fixed top-0 inset-x-0 z-[9992] px-5 sm:px-8 lg:px-12 py-5 sm:py-6 pointer-events-none">
+    <div class="max-w-[1600px] mx-auto grid grid-cols-3 md:grid-cols-5 items-center text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] pointer-events-auto">
+        <!-- Slot 1 (Far Left): WORKS -->
+        <div class="flex justify-start">
+            <a href="{{ Route::is('home') ? '#projects' : route('home') . '#projects' }}" class="hover:opacity-65 transition-opacity">
+                WORKS
+            </a>
+        </div>
 
-                <!-- Architectural Monogram T -->
-                <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M 5 7 L 27 7 L 25.5 11.5 L 18 11.5 L 18 26 L 14 26 L 14 11.5 L 6.5 11.5 Z" fill="url(#navLuxuryT)"/>
-                    <path d="M 6 7 L 26 7 L 25 8.5 L 7 8.5 Z" fill="#FFFFFF" fill-opacity="0.7"/>
-                    <defs>
-                        <linearGradient id="navLuxuryT" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF"/>
-                            <stop offset="60%" stop-color="#F1F5F9"/>
-                            <stop offset="100%" stop-color="#94A3B8"/>
-                        </linearGradient>
-                    </defs>
+        <!-- Slot 2 (Mid-Left): FOUNDATIONS (Desktop) -->
+        <div class="hidden md:flex justify-center">
+            <a href="{{ Route::is('home') ? '#about' : route('home') . '#about' }}" class="hover:opacity-65 transition-opacity">
+                FOUNDATIONS
+            </a>
+        </div>
+
+        <!-- Slot 3 (Dead Center): Sharp Geometric Monogram Emblem -->
+        <div class="flex justify-center">
+            <a href="{{ Route::is('home') ? '#hero' : route('home') }}" data-magnetic data-magnetic-strength="0.22" class="group inline-flex items-center justify-center w-9 h-9 border border-current/40 hover:border-current transition-colors" aria-label="THORIQ">
+                <svg class="w-4.5 h-4.5 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 4 6 L 28 6 L 26.5 11.5 L 18.5 11.5 L 18.5 27 L 13.5 27 L 13.5 11.5 L 5.5 11.5 Z" fill="currentColor"/>
                 </svg>
+            </a>
+        </div>
 
-                <!-- Diamond Sparkle Accent on Top Right -->
-                <span class="absolute -top-1 -right-1 flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-500"></span>
-                </span>
-            </div>
+        <!-- Slot 4 (Mid-Right): CHRONICLE (Desktop) -->
+        <div class="hidden md:flex justify-center">
+            <a href="{{ Route::is('home') ? '#experience' : route('home') . '#experience' }}" class="hover:opacity-65 transition-opacity">
+                CHRONICLE
+            </a>
+        </div>
 
-            <!-- Brand Name Wordmark -->
-            <span class="font-brand font-black text-sm sm:text-base tracking-[0.28em] uppercase text-white group-hover:text-accent-400 transition-colors duration-200">
-                THORIQ
-            </span>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-            <a href="{{ Route::is('home') ? '#hero' : route('home') . '#hero' }}" class="nav-item px-3.5 py-1.5 text-xs lg:text-sm font-medium text-slate-300 hover:text-white rounded-full transition-colors">
-                Home
-            </a>
-            <a href="{{ Route::is('home') ? '#about' : route('home') . '#about' }}" class="nav-item px-3.5 py-1.5 text-xs lg:text-sm font-medium text-slate-300 hover:text-white rounded-full transition-colors">
-                About Me
-            </a>
-            <a href="{{ Route::is('home') ? '#services' : route('home') . '#services' }}" class="nav-item px-3.5 py-1.5 text-xs lg:text-sm font-medium text-slate-300 hover:text-white rounded-full transition-colors">
-                Services
-            </a>
-            <a href="{{ Route::is('home') ? '#experience' : route('home') . '#experience' }}" class="nav-item px-3.5 py-1.5 text-xs lg:text-sm font-medium text-slate-300 hover:text-white rounded-full transition-colors">
-                Experiences
-            </a>
-            <a href="{{ Route::is('home') ? '#projects' : route('home') . '#projects' }}" class="nav-item px-3.5 py-1.5 text-xs lg:text-sm font-medium text-slate-300 hover:text-white rounded-full transition-colors">
-                Projects
-            </a>
-            <a href="{{ Route::is('home') ? '#activity' : route('home') . '#activity' }}" class="nav-item px-3.5 py-1.5 text-xs lg:text-sm font-medium text-slate-300 hover:text-white rounded-full transition-colors">
-                Activity
-            </a>
-            <a href="{{ Route::is('home') ? '#testimonials' : route('home') . '#testimonials' }}" class="nav-item px-3.5 py-1.5 text-xs lg:text-sm font-medium text-slate-300 hover:text-white rounded-full transition-colors">
-                Testimonials
-            </a>
-        </nav>
-
-        <!-- Right Side: Magnetic Contact CTA & Mobile Menu Toggle -->
-        <div class="flex items-center gap-2 sm:gap-3">
-            <a href="{{ Route::is('home') ? '#contact' : route('home') . '#contact' }}" data-magnetic data-magnetic-strength="0.35" class="hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-full bg-accent-500 hover:bg-accent-600 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-accent-500/30 hover:shadow-md hover:shadow-accent-500/40 transition-colors duration-150">
-                Let's Talk
-            </a>
-
-            <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-full text-slate-200 hover:bg-white/10 hover:text-accent-400 transition-colors" aria-label="Toggle navigation menu">
-                <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                </svg>
-                <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+        <!-- Slot 5 (Far Right): MENU / CLOSE Toggle -->
+        <div class="flex justify-end">
+            <button id="editorial-menu-toggle" type="button" data-magnetic data-magnetic-strength="0.25" class="inline-flex items-center gap-2 uppercase tracking-[0.18em] font-semibold hover:opacity-65 transition-opacity cursor-pointer" aria-expanded="false" aria-controls="editorial-menu-overlay">
+                <span id="editorial-menu-label">MENU</span>
             </button>
         </div>
     </div>
-
-    <!-- Mobile Dropdown Menu (Obsidian Dark Glass) -->
-    <div id="mobile-menu" class="hidden md:hidden mt-2 glass-header-obsidian rounded-2xl shadow-2xl p-4 transition-all duration-200">
-        <nav class="flex flex-col space-y-1">
-            <a href="{{ Route::is('home') ? '#hero' : route('home') . '#hero' }}" class="mobile-nav-item px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-accent-400 rounded-xl transition-colors">
-                Home
-            </a>
-            <a href="{{ Route::is('home') ? '#about' : route('home') . '#about' }}" class="mobile-nav-item px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-accent-400 rounded-xl transition-colors">
-                About Me
-            </a>
-            <a href="{{ Route::is('home') ? '#services' : route('home') . '#services' }}" class="mobile-nav-item px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-accent-400 rounded-xl transition-colors">
-                Services
-            </a>
-            <a href="{{ Route::is('home') ? '#experience' : route('home') . '#experience' }}" class="mobile-nav-item px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-accent-400 rounded-xl transition-colors">
-                Experiences
-            </a>
-            <a href="{{ Route::is('home') ? '#projects' : route('home') . '#projects' }}" class="mobile-nav-item px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-accent-400 rounded-xl transition-colors">
-                Projects
-            </a>
-            <a href="{{ Route::is('home') ? '#activity' : route('home') . '#activity' }}" class="mobile-nav-item px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-accent-400 rounded-xl transition-colors">
-                Activity
-            </a>
-            <a href="{{ Route::is('home') ? '#testimonials' : route('home') . '#testimonials' }}" class="mobile-nav-item px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-accent-400 rounded-xl transition-colors">
-                Testimonials
-            </a>
-            <a href="{{ Route::is('home') ? '#contact' : route('home') . '#contact' }}" class="mt-2 text-center py-2.5 rounded-full bg-accent-500 text-white font-semibold text-sm shadow-sm">
-                Let's Talk
-            </a>
-        </nav>
-    </div>
 </header>
+
+<!-- Full-Screen Vermilion Red (#607938) Editorial Menu Takeover -->
+<div id="editorial-menu-overlay" aria-hidden="true">
+    <div class="h-full w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-12 flex flex-col justify-between overflow-y-auto">
+        <!-- Asymmetric 3-Column Layout (Exact Yes Chef / Daddy Yankee Proportion) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start my-auto">
+            <!-- Left Column: Subtle Chapter Label -->
+            <div class="lg:col-span-2 pt-2">
+                <span class="editorial-serif text-xl sm:text-2xl text-[#EAE8DF]/80 block">
+                    Chapters
+                </span>
+            </div>
+
+            <!-- Center-Left Dominant Column: Monumental Stacked Compressed Chapters -->
+            <nav class="lg:col-span-7 flex flex-col space-y-2 sm:space-y-3" aria-label="Editorial Chapters">
+                <a href="{{ Route::is('home') ? '#about' : route('home') . '#about' }}" class="editorial-menu-link group inline-flex items-baseline gap-3 sm:gap-5 hover:text-[#5B91A3] transition-colors">
+                    <span class="editorial-serif text-xl sm:text-3xl text-[#EAE8DF]/75 group-hover:text-[#5B91A3]">1.</span>
+                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">FOUNDATIONS</span>
+                </a>
+
+                <a href="{{ Route::is('home') ? '#experience' : route('home') . '#experience' }}" class="editorial-menu-link group inline-flex items-baseline gap-3 sm:gap-5 hover:text-[#5B91A3] transition-colors">
+                    <span class="editorial-serif text-xl sm:text-3xl text-[#EAE8DF]/75 group-hover:text-[#5B91A3]">2.</span>
+                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">CHRONICLE</span>
+                </a>
+
+                <a href="{{ Route::is('home') ? '#projects' : route('home') . '#projects' }}" class="editorial-menu-link group inline-flex items-baseline gap-3 sm:gap-5 hover:text-[#5B91A3] transition-colors">
+                    <span class="editorial-serif text-xl sm:text-3xl text-[#EAE8DF]/75 group-hover:text-[#5B91A3]">3.</span>
+                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">SELECTED WORK</span>
+                </a>
+
+                <a href="{{ Route::is('home') ? '#testimonials' : route('home') . '#testimonials' }}" class="editorial-menu-link group inline-flex items-baseline gap-3 sm:gap-5 hover:text-[#5B91A3] transition-colors">
+                    <span class="editorial-serif text-xl sm:text-3xl text-[#EAE8DF]/75 group-hover:text-[#5B91A3]">4.</span>
+                    <span class="display-compressed text-6xl sm:text-8xl lg:text-[7.5rem] text-[#EAE8DF] group-hover:text-[#5B91A3] transition-colors">VOICES</span>
+                </a>
+            </nav>
+
+            <!-- Right Column: Secondary Stacked Compressed Links + Monochrome Icon Grid -->
+            <div class="lg:col-span-3 flex flex-col justify-between space-y-10 lg:border-l lg:border-[#EAE8DF]/25 lg:pl-8 pt-2">
+                <div class="flex flex-col space-y-2.5">
+                    <a href="{{ Route::is('home') ? '#hero' : route('home') }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#EAE8DF] hover:text-[#5B91A3] transition-colors">HOME</a>
+                    <a href="{{ Route::is('home') ? '#skills-marquee' : route('home') . '#skills-marquee' }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#EAE8DF] hover:text-[#5B91A3] transition-colors">TECH STACK</a>
+                    <a href="{{ Route::is('home') ? '#activity' : route('home') . '#activity' }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#EAE8DF] hover:text-[#5B91A3] transition-colors">GITHUB ACTIVITY</a>
+                    <a href="{{ Route::is('home') ? '#contact' : route('home') . '#contact' }}" class="editorial-menu-link display-compressed text-3xl sm:text-4xl text-[#5B91A3] hover:text-white transition-colors">LET'S TALK</a>
+                </div>
+
+                <!-- 2-Column Monochrome Social Icon Grid -->
+                <div class="grid grid-cols-4 lg:grid-cols-2 gap-3 max-w-[140px] pt-4 border-t border-[#EAE8DF]/25">
+                    @if (isset($user) && $user->socialLinks && $user->socialLinks->count() > 0)
+                        @foreach ($user->socialLinks->take(4) as $social)
+                            <a href="{{ $social->link }}" target="_blank" rel="noopener noreferrer" title="{{ $social->name }}" class="w-10 h-10 border border-[#EAE8DF]/40 text-[#EAE8DF] hover:bg-[#5B91A3] hover:text-[#607938] hover:border-[#5B91A3] flex items-center justify-center transition-colors">
+                                @include('partials.social-icon', ['social' => $social])
+                            </a>
+                        @endforeach
+                    @else
+                        <a href="{{ $user->github_link ?? 'https://github.com' }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-[#EAE8DF]/40 text-[#EAE8DF] hover:bg-[#5B91A3] hover:text-[#607938] flex items-center justify-center transition-colors" title="GitHub">
+                            @include('partials.social-icon', ['type' => 'github'])
+                        </a>
+                        <a href="{{ $user->linkedin_link ?? 'https://linkedin.com' }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-[#EAE8DF]/40 text-[#EAE8DF] hover:bg-[#5B91A3] hover:text-[#607938] flex items-center justify-center transition-colors" title="LinkedIn">
+                            @include('partials.social-icon', ['type' => 'linkedin'])
+                        </a>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Overlay Metadata -->
+        <div class="pt-8 border-t border-[#EAE8DF]/25 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#EAE8DF]/80">
+            <span class="editorial-serif text-base normal-case tracking-normal">{{ $user->name ?? 'Thoriq Muhammad Pasya' }}</span>
+            <span>{{ date('Y') }} EDITION</span>
+        </div>
+    </div>
+</div>

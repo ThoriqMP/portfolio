@@ -49,10 +49,10 @@
     <link rel="alternate icon" href="{{ asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
 
-    <!-- Google Fonts: Plus Jakarta Sans, Unbounded (Futuristic Extended Display) & Syncopate -->
+    <!-- Google Fonts: Daddy Yankee Editorial Triad (Big Shoulders Display, Inter Tight, Instrument Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700;1,800&family=Unbounded:wght@700;800;900&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -61,33 +61,41 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        brand: ['"Unbounded"', '"Syncopate"', 'system-ui', 'sans-serif'],
+                        sans: ['"Inter Tight"', 'sans-serif'],
+                        brand: ['"Big Shoulders Display"', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
                     },
                     colors: {
+                        cream: '#EAE8DF',
+                        cerulean: '#2F4A63',
+                        cobalt: '#131B2B',
+                        'cobalt-deep': '#131B2B',
+                        vermilion: '#607938',
+                        canary: '#5B91A3',
+                        ink: '#131B2B',
                         accent: {
-                            50: '#FFF5F0',
-                            100: '#FFE8DF',
-                            200: '#FFD2C2',
-                            300: '#FFAC93',
-                            400: '#FF7B58',
-                            500: '#FF4D2D', // Primary vibrant reddish-orange
-                            600: '#E63D1F',
-                            700: '#C42F13',
-                            800: '#9E2711',
-                            900: '#7F2413',
+                            50: '#FFF4F2',
+                            100: '#FFE5E0',
+                            200: '#FFC7BD',
+                            300: '#FA9F90',
+                            400: '#E56654',
+                            500: '#607938', // Vermilion Poppy Red
+                            600: '#28301C',
+                            700: '#28301C',
+                            800: '#782219',
+                            900: '#631E17',
                         },
                         paper: {
-                            50: '#FDFBF8',
-                            100: '#FAF8F5', // Base paper
-                            200: '#F4EFEB', // Warm paper
-                            300: '#EBE4DB', // Border line
-                            400: '#D5CCBF',
+                            50: '#F4F2EB',
+                            100: '#EAE8DF', // Archival Cream Canvas
+                            200: '#DFDDD2',
+                            300: '#CFCBC0',
+                            400: '#B8B3A6',
                         },
                         dark: {
-                            800: '#141824',
-                            900: '#0C101B',
-                            950: '#070A12',
+                            800: '#131B2B',
+                            900: '#152B58',
+                            950: '#131B2B',
                         }
                     }
                 }
@@ -103,17 +111,17 @@
             width: 100%;
         }
 
-        /* Base Obsidian Dark Mode Theme */
+        /* Base Archival Cream Editorial Monograph Theme */
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0A0A0A;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
-            color: #F8FAFC;
+            font-family: 'Inter Tight', sans-serif;
+            background-color: #EAE8DF;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+            color: #131B2B;
         }
 
         ::selection {
-            background-color: #FF4D2D;
-            color: #ffffff;
+            background-color: #607938;
+            color: #5B91A3;
         }
 
         /* Glassmorphism header with soft paper tint */
@@ -616,19 +624,19 @@
             scroll-margin-top: 5.5rem;
         }
 
-        /* Clean Obsidian scrollbar styling */
+        /* Clean Editorial scrollbar styling */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #0A0A0A;
+            background: #EAE8DF;
         }
         ::-webkit-scrollbar-thumb {
-            background: #27272A;
-            border-radius: 9999px;
+            background: #131B2B;
+            border-radius: 0;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #FF4D2D;
+            background: #607938;
         }
     </style>
 
@@ -653,104 +661,99 @@
         @yield('content')
     </main>
 
-    <!-- Footer (Deep Dark Luxury Section with Giant Faded Watermark from Mockup) -->
-    <footer id="contact" class="bg-dark-950 text-white pt-24 pb-12 relative overflow-hidden border-t border-slate-800/80 w-full max-w-full">
-        <!-- Giant Watermark Background Text at bottom of footer (from mockup) -->
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 select-none text-[6rem] sm:text-[12rem] md:text-[18rem] lg:text-[24rem] font-black text-white/[0.035] leading-none tracking-tighter uppercase pointer-events-none z-0 whitespace-nowrap overflow-hidden">
-            {{ strtoupper(explode(' ', $user->name ?? 'ETHAN')[0]) }}
+    <!-- Footer (Daddy Yankee Archetype C: Full-Bleed Atmospheric Cerulean-to-Cobalt Finale) -->
+    <footer id="contact" data-nav-theme="light" class="relative bg-gradient-to-b from-[#2F4A63] via-[#131B2B] to-[#131B2B] text-white pt-24 pb-12 overflow-hidden w-full max-w-full">
+        <!-- Giant Faded Editorial Watermark -->
+        <div class="absolute inset-x-0 bottom-8 flex justify-center pointer-events-none select-none overflow-hidden z-0">
+            <span class="display-compressed text-[22vw] text-[#5B91A3]/[0.07] whitespace-nowrap">
+                {{ strtoupper(explode(' ', $user->name ?? 'THORIQ')[0]) }}
+            </span>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-            <!-- Top Footer Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-20 border-b border-slate-800/80 items-start">
-                <!-- Left: Big CTA & Direct Contact -->
-                <div class="lg:col-span-7 xl:col-span-7 space-y-6 min-w-0">
-                    <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-400">
-                        <span class="w-2 h-2 rounded-full bg-accent-500"></span>
-                        Let's Talk
-                    </span>
-                    
-                    <div class="min-w-0">
-                        <a href="mailto:{{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}" class="text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-4xl font-extrabold text-white hover:text-accent-400 transition-colors tracking-tight block break-all sm:break-normal max-w-full">
-                            {{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}
-                        </a>
-                        <p class="text-slate-400 text-sm mt-3 max-w-md leading-relaxed font-normal">
-                            Have an idea, a project inquiry, or just want to chat? Send me an email and let's craft something remarkable together.
-                        </p>
-                    </div>
+        <!-- Subtle Hairline Top Rule -->
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10 w-full">
+            <!-- Top Editorial Date & Monograph Tag -->
+            <div class="flex items-center justify-between pb-12 border-b border-white/20 text-xs uppercase tracking-[0.2em]">
+                <span class="editorial-serif text-base sm:text-lg normal-case tracking-normal text-[#5B91A3]">
+                    The Next Chapter
+                </span>
+                <span class="font-medium text-white/75">
+                    {{ strtoupper($user->domicile ?? 'INDONESIA') }} &bull; {{ date('Y') }}
+                </span>
+            </div>
 
-                    <!-- Social Media Links (Modern Circular Pills) -->
-                    <div class="flex items-center gap-3 pt-4 flex-wrap">
+            <!-- Signature 3-Column Strip: Monogram (Left) | Editorial CTA (Center) | Monochrome Socials (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center py-16 lg:py-20 border-b border-white/20">
+                <!-- Left: Geometric Monogram Emblem -->
+                <div class="lg:col-span-3 flex flex-col items-center lg:items-start gap-4">
+                    <a href="{{ Route::is('home') ? '#hero' : route('home') }}" class="group inline-flex items-center gap-3">
+                        <div class="w-14 h-14 border-2 border-[#5B91A3] flex items-center justify-center group-hover:bg-[#5B91A3] transition-colors duration-300">
+                            <svg class="w-7 h-7 text-[#5B91A3] group-hover:text-[#131B2B] transition-colors" viewBox="0 0 32 32" fill="none">
+                                <path d="M 4 6 L 28 6 L 26.5 11.5 L 18.5 11.5 L 18.5 27 L 13.5 27 L 13.5 11.5 L 5.5 11.5 Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </a>
+                    <span class="text-xs font-medium tracking-[0.18em] uppercase text-white/75">
+                        {{ $user->title ?? 'Fullstack Developer' }}
+                    </span>
+                </div>
+
+                <!-- Center: Editorial Inquiry Copy + Signature Flanked CTA -->
+                <div class="lg:col-span-6 text-center space-y-6">
+                    <p class="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-[#EAE8DF] leading-snug max-w-xl mx-auto">
+                        Have an idea, a digital product, or a creative collaboration in mind? Let's craft something timeless together.
+                    </p>
+                    <div class="pt-2">
+                        <a href="mailto:{{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}" data-magnetic data-magnetic-strength="0.3" class="editorial-cta text-2xl sm:text-3xl text-[#5B91A3] hover:text-white">
+                            LET'S TALK
+                        </a>
+                    </div>
+                    <p class="text-xs font-medium tracking-[0.14em] uppercase text-white/65">
+                        {{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}
+                    </p>
+                </div>
+
+                <!-- Right: 2-Row Monochrome Social Icon Cluster -->
+                <div class="lg:col-span-3 flex flex-col items-center lg:items-end gap-4">
+                    <span class="editorial-serif text-base text-white/80">Connect</span>
+                    <div class="flex items-center justify-center lg:justify-end gap-2.5 flex-wrap max-w-[200px]">
                         @if ($user->socialLinks && $user->socialLinks->count() > 0)
                             @foreach ($user->socialLinks as $social)
-                                <a href="{{ $social->link }}" target="_blank" rel="noopener noreferrer" title="{{ $social->name }}" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center transition-all duration-200">
+                                <a href="{{ $social->link }}" target="_blank" rel="noopener noreferrer" title="{{ $social->name }}" class="w-10 h-10 border border-white/30 text-white hover:bg-[#5B91A3] hover:text-[#131B2B] hover:border-[#5B91A3] flex items-center justify-center transition-all duration-200">
                                     @include('partials.social-icon', ['social' => $social])
                                 </a>
                             @endforeach
                         @else
-                            <a href="{{ $user->linkedin_link ?? 'https://linkedin.com' }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center transition-all duration-200" title="LinkedIn">
+                            <a href="{{ $user->linkedin_link ?? 'https://linkedin.com' }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-white/30 text-white hover:bg-[#5B91A3] hover:text-[#131B2B] flex items-center justify-center transition-all" title="LinkedIn">
                                 @include('partials.social-icon', ['type' => 'linkedin'])
                             </a>
-
-                            <a href="{{ $user->github_link ?? 'https://github.com' }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center transition-all duration-200" title="GitHub">
+                            <a href="{{ $user->github_link ?? 'https://github.com' }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-white/30 text-white hover:bg-[#5B91A3] hover:text-[#131B2B] flex items-center justify-center transition-all" title="GitHub">
                                 @include('partials.social-icon', ['type' => 'github'])
                             </a>
-
-                            <a href="{{ $user->instagram_link ?? 'https://instagram.com' }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center transition-all duration-200" title="Instagram">
+                            <a href="{{ $user->instagram_link ?? 'https://instagram.com' }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-white/30 text-white hover:bg-[#5B91A3] hover:text-[#131B2B] flex items-center justify-center transition-all" title="Instagram">
                                 @include('partials.social-icon', ['type' => 'instagram'])
                             </a>
-
-                            <a href="mailto:{{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-accent-500 hover:border-accent-500 flex items-center justify-center transition-all duration-200" title="Email: thoriqpasya860@gmail.com">
+                            <a href="mailto:{{ $user->email_contact ?: ($user->email ?: 'thoriqpasya860@gmail.com') }}" class="w-10 h-10 border border-white/30 text-white hover:bg-[#5B91A3] hover:text-[#131B2B] flex items-center justify-center transition-all" title="Email">
                                 @include('partials.social-icon', ['type' => 'email'])
                             </a>
                         @endif
                     </div>
                 </div>
-
-                <!-- Right: Navigation Columns -->
-                <div class="lg:col-span-5 xl:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8 min-w-0">
-                    <!-- Column 1: Navigation -->
-                    <div>
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Navigation</h4>
-                        <ul class="space-y-2.5 text-sm">
-                            <li><a href="#hero" class="text-slate-300 hover:text-accent-400 transition-colors">Home</a></li>
-                            <li><a href="#about" class="text-slate-300 hover:text-accent-400 transition-colors">About Me</a></li>
-                            <li><a href="#services" class="text-slate-300 hover:text-accent-400 transition-colors">Services</a></li>
-                            <li><a href="#experience" class="text-slate-300 hover:text-accent-400 transition-colors">Experiences</a></li>
-                            <li><a href="#projects" class="text-slate-300 hover:text-accent-400 transition-colors">Projects</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Column 2: Services -->
-                    <div>
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Services</h4>
-                        <ul class="space-y-2.5 text-sm text-slate-300">
-                            <li><span>UI/UX Design</span></li>
-                            <li><span>Web Design</span></li>
-                            <li><span>Graphic Design</span></li>
-                            <li><span>Design System</span></li>
-                        </ul>
-                    </div>
-
-                    <!-- Column 3: Explore -->
-                    <div>
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Explore</h4>
-                        <ul class="space-y-2.5 text-sm">
-                            <li><a href="#testimonials" class="text-slate-300 hover:text-accent-400 transition-colors">Testimonials</a></li>
-                            <li><a href="#contact" class="text-slate-300 hover:text-accent-400 transition-colors">Contact</a></li>
-                        </ul>
-                    </div>
-                </div>
             </div>
 
-            <!-- Bottom Copyright Bar -->
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-                <p>&copy; {{ date('Y') }} {{ $user->name }}. All rights reserved.</p>
-                <div class="flex items-center gap-6">
-                    <span class="hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
-                    <span>&bull;</span>
-                    <span class="hover:text-white transition-colors cursor-pointer">Terms of Service</span>
+            <!-- Bottom Bar: Wide-Tracked Italicized Wordmark & Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
+                <span class="editorial-serif text-lg tracking-[0.22em] uppercase text-[#EAE8DF]">
+                    {{ strtoupper($user->name ?? 'THORIQ MUHAMMAD PASYA') }}
+                </span>
+                <div class="flex items-center gap-5 uppercase tracking-[0.14em] text-[11px]">
+                    <a href="{{ Route::is('home') ? '#about' : route('home') . '#about' }}" class="hover:text-[#5B91A3] transition-colors">Foundations</a>
+                    <a href="{{ Route::is('home') ? '#projects' : route('home') . '#projects' }}" class="hover:text-[#5B91A3] transition-colors">Works</a>
+                    <a href="{{ Route::is('home') ? '#experience' : route('home') . '#experience' }}" class="hover:text-[#5B91A3] transition-colors">Chronicle</a>
                 </div>
+                <p class="text-[11px] uppercase tracking-[0.14em]">
+                    &copy; {{ date('Y') }} {{ $user->name }}. All rights reserved.
+                </p>
             </div>
         </div>
     </footer>

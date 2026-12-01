@@ -7,47 +7,40 @@
 @section('og_image', $project->thumbnail_url)
 
 @section('content')
-<!-- Project Detail Section (Obsidian Dark Mode + Hero Expansion + Scroll Parallax) -->
-<section class="relative py-28 md:py-36 min-h-screen bg-[#0A0A0A] text-[#F8FAFC] overflow-hidden">
-    <!-- Subtle Ambient Glow -->
-    <div class="absolute -top-24 right-0 w-[520px] h-[420px] bg-accent-500/12 blur-[150px] rounded-full pointer-events-none"></div>
+<!-- Project Detail Monograph (Archival Cream #EAE8DF + Cobalt #131B2B + Vermilion #607938) -->
+<section data-nav-theme="dark" class="relative py-28 md:py-36 min-h-screen bg-[#EAE8DF] text-[#131B2B]">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 space-y-10 md:space-y-14">
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 md:space-y-14 relative z-10">
-        
-        <!-- Back Navigation & Category Pill -->
-        <div data-project-meta-stagger class="flex items-center justify-between pb-5 border-b border-white/10">
-            <a href="{{ route('home') }}#projects" data-magnetic data-magnetic-strength="0.28" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-accent-500/70 hover:text-accent-400 text-xs font-semibold text-slate-200 backdrop-blur-md transition-colors">
-                &larr; Kembali ke Portofolio
+        <!-- Top Back Navigation & Monograph Tag -->
+        <div data-project-meta-stagger class="flex items-center justify-between pb-5 border-b border-[#131B2B]/20">
+            <a href="{{ route('home') }}#projects" data-magnetic data-magnetic-strength="0.25" class="text-xs font-semibold uppercase tracking-[0.18em] text-[#131B2B] hover:text-[#607938] transition-colors">
+                &larr; BACK TO ARCHIVE
             </a>
-            
-            <span class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-400">
-                STUDI KASUS PROYEK
+            <span class="editorial-serif text-lg sm:text-xl text-[#607938]">
+                Project Monograph
             </span>
         </div>
 
-        <!-- Header: Title & Badges -->
+        <!-- Header: Badges & Monumental Compressed Title -->
         <div class="space-y-4">
             <div data-project-meta-stagger class="flex flex-wrap items-center gap-2">
                 @forelse ($project->badges as $badge)
-                    <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase inline-block border"
-                          style="background-color: {{ $badge->bg_color }}; color: {{ $badge->text_color }}; border-color: rgba(255,255,255,0.12);">
+                    <span class="px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase border border-[#131B2B]/25 bg-[#F4F2EB] text-[#131B2B]">
                         {{ $badge->name }}
                     </span>
                 @empty
-                    <span class="px-3 py-1 rounded-full bg-accent-500/15 text-accent-400 text-xs font-bold tracking-wider uppercase border border-accent-500/30">
+                    <span class="px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase border border-[#607938] text-[#607938]">
                         Web Application
                     </span>
                 @endforelse
             </div>
 
-            <h1 data-project-meta-stagger class="font-brand text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.08]">
+            <h1 data-project-meta-stagger class="display-compressed text-5xl sm:text-7xl md:text-8xl text-[#131B2B] leading-[0.88]">
                 {{ $project->title }}
             </h1>
         </div>
 
-        <!-- ======================================================== -->
-        <!-- FOTO UTAMA & CAROUSEL MINI (SHOWCASE MEDIA PROYEK)      -->
-        <!-- ======================================================== -->
+        <!-- Showcase Gallery Logic -->
         @php
             $carouselSlides = $slides ?? $project->carousel_slides;
             $allGalleryItems = collect();
@@ -87,192 +80,103 @@
             $firstItem = $allGalleryItems->first();
         @endphp
 
+        <!-- Crimson-Bordered Editorial Hero Gallery Frame -->
         <div class="space-y-3">
-            <div data-project-meta-stagger class="flex items-center justify-between px-1">
-                <span class="text-xs font-mono font-bold uppercase tracking-widest text-slate-400">
-                    // FOTO &amp; DOKUMENTASI PROYEK
+            <div data-project-meta-stagger class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#131B2B]/60">
+                    // VISUAL ARCHIVE
                 </span>
-                <div class="flex items-center gap-2">
-                    @if ($allGalleryItems->count() > 1)
-                        <span class="text-[11px] font-semibold text-slate-400 hidden sm:inline-block">
-                            {{ $allGalleryItems->count() }} Foto Galeri
-                        </span>
-                    @endif
-                    <span id="active-badge-indicator" class="text-[11px] font-bold text-accent-400 bg-accent-500/15 px-3 py-0.5 rounded-full border border-accent-500/30 transition-all">
-                        {{ $firstItem['badge'] }}
-                    </span>
-                </div>
+                <span id="active-badge-indicator" class="editorial-serif text-lg text-[#607938]">
+                    {{ $firstItem['badge'] }}
+                </span>
             </div>
 
-            <!-- Obsidian Glass Showcase Frame -->
-            <div data-project-hero-frame class="rounded-3xl p-3 sm:p-4 bg-[#121218]/90 border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.65)] overflow-hidden relative space-y-3 sm:space-y-4">
-                
-                <!-- Main Large Display Frame -->
-                <div id="project-main-display" data-cursor-label="ZOOM" class="relative w-full h-[38vh] sm:h-[52vh] md:h-[64vh] min-h-[300px] max-h-[720px] bg-black rounded-2xl overflow-hidden select-none group flex items-center justify-center">
-                    
-                    <!-- Main Display Image with Smooth Fade Transition -->
+            <div data-project-hero-frame class="border-2 border-[#607938] p-3 sm:p-4 bg-[#F4F2EB] shadow-[0_24px_56px_rgba(19,27,43,0.08)] space-y-4">
+                <div id="project-main-display" data-cursor-label="ZOOM" class="relative w-full h-[38vh] sm:h-[52vh] md:h-[64vh] min-h-[300px] max-h-[720px] bg-[#131B2B] overflow-hidden select-none group flex items-center justify-center">
                     <img id="main-display-img"
-                         src="{{ $firstItem['url'] }}" 
-                         alt="{{ $project->title }}" 
+                         src="{{ $firstItem['url'] }}"
+                         alt="{{ $project->title }}"
                          class="w-full h-full object-contain md:object-cover transition-opacity duration-300 cursor-zoom-in"
                          onclick="openActiveZoom()">
-                    
-                    <!-- Vignette Overlay -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 pointer-events-none"></div>
 
-                    <!-- Top Left: Current Slide Pill -->
-                    <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
-                        <span id="main-slide-badge" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-white text-[11px] sm:text-xs font-bold tracking-wide shadow-sm">
+                    <div class="absolute top-4 left-4 z-20">
+                        <span id="main-slide-badge" class="px-3 py-1 bg-[#607938] text-[#5B91A3] text-xs font-semibold uppercase tracking-[0.14em]">
                             {{ $firstItem['badge'] }}
                         </span>
                     </div>
 
-                    <!-- Top Right: Slide Counter (if > 1 items) -->
                     @if ($allGalleryItems->count() > 1)
-                        <div class="absolute top-4 right-4 z-20 bg-black/65 backdrop-blur-md border border-white/20 text-white text-xs font-bold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
-                            <svg class="w-3.5 h-3.5 text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <span id="slide-counter-current">1</span>
-                            <span class="text-white/50">/</span>
-                            <span>{{ $allGalleryItems->count() }}</span>
+                        <div class="absolute top-4 right-4 z-20 bg-[#EAE8DF] text-[#131B2B] text-xs font-bold px-3 py-1">
+                            <span id="slide-counter-current">1</span> / {{ $allGalleryItems->count() }}
                         </div>
+
+                        <button type="button" id="showcase-prev-btn" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-[#EAE8DF]/90 hover:bg-[#607938] text-[#131B2B] hover:text-[#EAE8DF] flex items-center justify-center transition-colors cursor-pointer" aria-label="Foto Sebelumnya">&larr;</button>
+                        <button type="button" id="showcase-next-btn" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-[#EAE8DF]/90 hover:bg-[#607938] text-[#131B2B] hover:text-[#EAE8DF] flex items-center justify-center transition-colors cursor-pointer" aria-label="Foto Selanjutnya">&rarr;</button>
                     @endif
 
-                    <!-- Bottom Right: Click to Zoom CTA -->
-                    <button type="button" 
-                            onclick="openActiveZoom()"
-                            class="absolute bottom-4 right-4 z-20 bg-black/65 hover:bg-accent-500 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full flex items-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer border border-white/15">
-                        <svg class="w-3.5 h-3.5 text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
-                        </svg>
-                        <span>Perbesar Foto (+)</span>
+                    <button type="button" onclick="openActiveZoom()" class="absolute bottom-4 right-4 z-20 bg-[#131B2B]/85 hover:bg-[#607938] text-[#EAE8DF] text-xs font-semibold uppercase tracking-[0.14em] px-4 py-2 transition-colors cursor-pointer">
+                        Zoom (+)
                     </button>
-
-                    <!-- Navigation Arrows (If > 1 items) -->
-                    @if ($allGalleryItems->count() > 1)
-                        <button type="button" 
-                                id="showcase-prev-btn" 
-                                class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/55 hover:bg-accent-500 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 shadow-xl opacity-90 sm:opacity-0 group-hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer"
-                                aria-label="Foto Sebelumnya">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                            </svg>
-                        </button>
-
-                        <button type="button" 
-                                id="showcase-next-btn" 
-                                class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/55 hover:bg-accent-500 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 shadow-xl opacity-90 sm:opacity-0 group-hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer"
-                                aria-label="Foto Selanjutnya">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                            </svg>
-                        </button>
-                    @endif
                 </div>
 
-                <!-- Compact Carousel Strip Directly Underneath Main Photo -->
                 @if ($allGalleryItems->count() > 1)
-                    <div class="pt-2 sm:pt-3 border-t border-white/10">
-                        <div class="flex items-center justify-between mb-2 px-1">
-                            <div class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                                </svg>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                                    Carousel Foto &amp; Dokumentasi
-                                </span>
-                            </div>
-                            <span class="text-[10px] sm:text-[11px] font-medium text-slate-500">
-                                Klik thumbnail untuk menampilkan foto di atas
-                            </span>
-                        </div>
-
-                        <div class="relative flex items-center">
-                            <div id="carousel-strip" class="flex items-center gap-2.5 overflow-x-auto py-1 px-0.5 w-full scroll-smooth">
-                                @foreach ($allGalleryItems as $idx => $item)
-                                    <button type="button"
-                                            class="carousel-thumb relative shrink-0 w-20 h-13 sm:w-24 sm:h-16 md:w-28 md:h-18 rounded-xl overflow-hidden border-2 transition-all duration-200 cursor-pointer group/thumb {{ $idx === 0 ? 'border-accent-500 ring-2 ring-accent-500/40 opacity-100 scale-102' : 'border-white/15 opacity-55 hover:opacity-100 hover:border-white/40' }}"
-                                            data-thumb-index="{{ $idx }}"
-                                            title="{{ $item['title'] }}"
-                                            aria-label="{{ $item['title'] }}">
-                                        <img src="{{ $item['url'] }}" 
-                                             alt="{{ $item['title'] }}" 
-                                             loading="lazy"
-                                             class="w-full h-full object-cover">
-                                        
-                                        @if($item['is_cover'])
-                                            <div class="absolute bottom-0 inset-x-0 bg-accent-500/90 text-white text-[9px] font-bold uppercase py-0.5 text-center leading-none tracking-wider">
-                                                Cover
-                                            </div>
-                                        @else
-                                            <div class="absolute bottom-0 inset-x-0 bg-black/70 backdrop-blur-xs text-white text-[9px] font-bold py-0.5 text-center leading-none">
-                                                #{{ $idx + 1 }}
-                                            </div>
-                                        @endif
-                                    </button>
-                                @endforeach
-                            </div>
-                        </div>
+                    <div id="carousel-strip" class="flex items-center gap-2.5 overflow-x-auto py-1 w-full">
+                        @foreach ($allGalleryItems as $idx => $item)
+                            <button type="button"
+                                    class="carousel-thumb relative shrink-0 w-24 h-16 overflow-hidden border-2 transition-all cursor-pointer {{ $idx === 0 ? 'border-[#607938] opacity-100' : 'border-[#131B2B]/20 opacity-60 hover:opacity-100' }}"
+                                    data-thumb-index="{{ $idx }}"
+                                    title="{{ $item['title'] }}">
+                                <img src="{{ $item['url'] }}" alt="{{ $item['title'] }}" loading="lazy" class="w-full h-full object-cover">
+                            </button>
+                        @endforeach
                     </div>
                 @endif
-
             </div>
         </div>
 
-        <!-- ======================================================== -->
-        <!-- DESKRIPSI & SPESIFIKASI PROYEK                           -->
-        <!-- ======================================================== -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-4">
-            <!-- Left: Description / Story (Article Format from Quill.js) -->
+        <!-- Editorial Split Content: Article Left + Specs Sidebar Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-4">
             <div data-animate="reveal" class="lg:col-span-8 space-y-5">
-                <h2 class="font-brand text-xl sm:text-2xl font-bold text-white tracking-tight">
-                    Deskripsi &amp; Ruang Lingkup Proyek
+                <h2 class="display-compressed text-4xl sm:text-5xl text-[#131B2B]">
+                    DESCRIPTION &amp; SCOPE
                 </h2>
-                <div class="article-body text-base text-slate-300 leading-relaxed font-normal">
+                <div class="article-body text-base sm:text-lg text-[#131B2B]/85 leading-relaxed">
                     @if (strip_tags($project->description) !== $project->description)
                         <div class="article-content space-y-4">
                             {!! $project->description !!}
                         </div>
                     @else
-                        <div class="whitespace-pre-line leading-relaxed text-slate-300">
+                        <div class="whitespace-pre-line leading-relaxed">
                             {!! nl2br(e($project->description)) !!}
                         </div>
                     @endif
                 </div>
             </div>
-            
-            <!-- Right: Meta Specs Sidebar Card -->
-            <aside data-project-meta-stagger class="lg:col-span-4 rounded-3xl bg-[#121218]/90 border border-white/10 p-6 sm:p-7 space-y-5 sticky top-28 shadow-xl">
-                <span class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-accent-400 block">
-                    SPESIFIKASI PROYEK
-                </span>
-                
-                <div class="space-y-3.5 text-xs font-medium text-slate-400">
-                    <div class="pb-3 border-b border-white/10">
-                        <span class="block text-slate-500 mb-0.5">Pengembang:</span>
-                        <span class="text-sm font-bold text-white">{{ $project->user->name ?? $user->name }}</span>
+
+            <aside data-project-meta-stagger class="lg:col-span-4 bg-[#F4F2EB] border-2 border-[#131B2B] p-6 sm:p-8 space-y-5 sticky top-28">
+                <span class="editorial-serif text-xl text-[#607938] block">Project Specifications</span>
+
+                <div class="space-y-4 text-sm">
+                    <div class="pb-3 border-b border-[#131B2B]/15">
+                        <span class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#131B2B]/55 mb-0.5">Author</span>
+                        <span class="font-bold text-[#131B2B]">{{ $project->user->name ?? $user->name }}</span>
                     </div>
 
-                    <div class="pb-3 border-b border-white/10">
-                        <span class="block text-slate-500 mb-0.5">Fokus Teknis:</span>
-                        <span class="text-sm font-bold text-white">{{ $project->user->title ?? 'Fullstack Web Development' }}</span>
+                    <div class="pb-3 border-b border-[#131B2B]/15">
+                        <span class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#131B2B]/55 mb-0.5">Discipline</span>
+                        <span class="font-bold text-[#131B2B]">{{ $project->user->title ?? 'Fullstack Web Development' }}</span>
                     </div>
 
                     @if($project->project_link)
                         <div class="pt-2">
-                            <a href="{{ $project->project_link }}" target="_blank" rel="noopener noreferrer" data-magnetic data-magnetic-strength="0.3"
-                               class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-accent-500 hover:bg-accent-600 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-accent-500/25 transition-colors">
-                                Buka Aplikasi Live
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                </svg>
+                            <a href="{{ $project->project_link }}" target="_blank" rel="noopener noreferrer" data-magnetic data-magnetic-strength="0.28" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-[#607938] hover:bg-[#131B2B] text-[#EAE8DF] font-semibold text-xs uppercase tracking-[0.18em] transition-colors">
+                                OPEN LIVE PROJECT &rarr;
                             </a>
                         </div>
                     @else
-                        <div class="pb-1">
-                            <span class="block text-slate-500 mb-1">Akses:</span>
-                            <span class="text-xs font-semibold text-slate-300 bg-white/[0.06] border border-white/10 px-3 py-1 rounded-full inline-block">Sistem Internal / Portofolio Riil</span>
+                        <div>
+                            <span class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#131B2B]/55 mb-1">Access</span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-[#131B2B]">Internal System / Real Case Study</span>
                         </div>
                     @endif
                 </div>
@@ -280,25 +184,18 @@
         </div>
 
         <!-- Bottom Return CTA -->
-        <div class="pt-12 text-center space-y-3">
-            <div>
-                <a href="{{ route('home') }}#projects" data-magnetic data-magnetic-strength="0.3" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white/[0.07] hover:bg-accent-500 border border-white/15 hover:border-accent-500 text-white font-semibold text-xs sm:text-sm transition-colors shadow-sm">
-                    &larr; Kembali ke Semua Proyek
-                </a>
-            </div>
+        <div class="pt-12 border-t border-[#131B2B]/20 text-center">
+            <a href="{{ route('home') }}#projects" data-magnetic data-magnetic-strength="0.3" class="editorial-cta text-2xl sm:text-3xl text-[#131B2B] hover:text-[#607938]">
+                ALL PROJECTS
+            </a>
         </div>
-
     </div>
 </section>
 
-<!-- Zoom Modal Component -->
-<div id="zoom-modal" class="fixed inset-0 z-[9995] bg-black/92 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeZoomModal()">
-    <button type="button" class="absolute top-6 right-6 text-white/80 hover:text-white p-3 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer" aria-label="Tutup modal">
-        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-    </button>
-    <img id="zoom-modal-img" src="" alt="Zoomed view" class="max-w-[92vw] max-h-[88vh] object-contain rounded-2xl shadow-2xl" onclick="event.stopPropagation()">
+<!-- Zoom Modal -->
+<div id="zoom-modal" class="fixed inset-0 z-[9995] bg-[#131B2B]/95 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeZoomModal()">
+    <button type="button" class="absolute top-6 right-6 text-[#EAE8DF] hover:text-[#5B91A3] p-3 border border-white/20 cursor-pointer" aria-label="Tutup modal">&times;</button>
+    <img id="zoom-modal-img" src="" alt="Zoomed view" class="max-w-[92vw] max-h-[88vh] object-contain border-2 border-[#607938]" onclick="event.stopPropagation()">
 </div>
 
 <!-- Swup-Safe Carousel & Zoom Script -->
@@ -316,15 +213,7 @@
 
     function updateDisplay(index) {
         if (!totalItems || !galleryItems[index]) return;
-
-        if (index < 0) {
-            currentIndex = totalItems - 1;
-        } else if (index >= totalItems) {
-            currentIndex = 0;
-        } else {
-            currentIndex = index;
-        }
-
+        currentIndex = index < 0 ? totalItems - 1 : (index >= totalItems ? 0 : index);
         const item = galleryItems[currentIndex];
 
         if (mainDisplayImg) {
@@ -342,28 +231,23 @@
 
         thumbs.forEach((thumb, i) => {
             if (i === currentIndex) {
-                thumb.classList.remove('border-white/15', 'opacity-55');
-                thumb.classList.add('border-accent-500', 'ring-2', 'ring-accent-500/40', 'opacity-100', 'scale-102');
-                thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                thumb.classList.remove('border-[#131B2B]/20', 'opacity-60');
+                thumb.classList.add('border-[#607938]', 'opacity-100');
             } else {
-                thumb.classList.remove('border-accent-500', 'ring-2', 'ring-accent-500/40', 'opacity-100', 'scale-102');
-                thumb.classList.add('border-white/15', 'opacity-55');
+                thumb.classList.remove('border-[#607938]', 'opacity-100');
+                thumb.classList.add('border-[#131B2B]/20', 'opacity-60');
             }
         });
     }
 
-    function nextSlide() { updateDisplay(currentIndex + 1); }
-    function prevSlide() { updateDisplay(currentIndex - 1); }
-
     const prevBtn = document.getElementById('showcase-prev-btn');
     const nextBtn = document.getElementById('showcase-next-btn');
-    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+    if (prevBtn) prevBtn.addEventListener('click', () => updateDisplay(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => updateDisplay(currentIndex + 1));
 
     thumbs.forEach((thumb) => {
         thumb.addEventListener('click', () => {
-            const idx = parseInt(thumb.getAttribute('data-thumb-index'), 10);
-            updateDisplay(idx);
+            updateDisplay(parseInt(thumb.getAttribute('data-thumb-index'), 10));
         });
     });
 
@@ -371,26 +255,11 @@
         document.removeEventListener('keydown', window.__projectKeyHandler);
     }
     window.__projectKeyHandler = (e) => {
-        if (e.key === 'ArrowLeft') prevSlide();
-        else if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') updateDisplay(currentIndex - 1);
+        else if (e.key === 'ArrowRight') updateDisplay(currentIndex + 1);
         else if (e.key === 'Escape') window.closeZoomModal();
     };
     document.addEventListener('keydown', window.__projectKeyHandler);
-
-    const displayEl = document.getElementById('project-main-display');
-    if (displayEl) {
-        let touchStartX = 0;
-        displayEl.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-        displayEl.addEventListener('touchend', (e) => {
-            const diff = e.changedTouches[0].screenX - touchStartX;
-            if (Math.abs(diff) > 40) {
-                if (diff < 0) nextSlide();
-                else prevSlide();
-            }
-        }, { passive: true });
-    }
 
     window.openZoomModal = function (imgSrc) {
         const modal = document.getElementById('zoom-modal');
@@ -413,9 +282,7 @@
     };
 
     window.openActiveZoom = function () {
-        if (galleryItems[currentIndex]) {
-            window.openZoomModal(galleryItems[currentIndex].url);
-        }
+        if (galleryItems[currentIndex]) window.openZoomModal(galleryItems[currentIndex].url);
     };
 
     document.querySelectorAll('.article-content img').forEach((img) => {
@@ -427,90 +294,15 @@
 </script>
 
 <style>
-    .article-content {
-        color: #cbd5e1;
-        font-size: 1rem;
-        line-height: 1.85;
-    }
-    .article-content p {
-        margin-bottom: 1.25rem;
-    }
-    .article-content h2 {
-        font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif;
-        font-size: 1.45rem;
-        font-weight: 800;
-        color: #f8fafc;
-        letter-spacing: -0.02em;
-        margin-top: 2.25rem;
-        margin-bottom: 0.75rem;
-    }
-    .article-content h3 {
-        font-size: 1.2rem;
-        font-weight: 700;
-        color: #f1f5f9;
-        letter-spacing: -0.01em;
-        margin-top: 1.65rem;
-        margin-bottom: 0.5rem;
-    }
-    .article-content ul {
-        list-style-type: disc;
-        padding-left: 1.5rem;
-        margin-bottom: 1.25rem;
-    }
-    .article-content ol {
-        list-style-type: decimal;
-        padding-left: 1.5rem;
-        margin-bottom: 1.25rem;
-    }
-    .article-content li {
-        margin-bottom: 0.4rem;
-    }
-    .article-content blockquote {
-        border-left: 4px solid #ff4d2d;
-        padding: 0.9rem 1.25rem;
-        margin: 1.5rem 0;
-        background-color: rgba(255, 77, 45, 0.08);
-        border-radius: 0 14px 14px 0;
-        color: #e2e8f0;
-        font-style: italic;
-    }
-    .article-content pre {
-        background-color: #121218;
-        color: #e2e8f0;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 1rem 1.25rem;
-        border-radius: 12px;
-        overflow-x: auto;
-        font-size: 0.875rem;
-        margin: 1.25rem 0;
-    }
-    .article-content a {
-        color: #ff6e4f;
-        text-decoration: underline;
-        font-weight: 600;
-        transition: color 0.15s;
-    }
-    .article-content a:hover {
-        color: #ff4d2d;
-    }
-    .article-content img {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        max-height: 580px;
-        object-fit: cover;
-        border-radius: 1rem;
-        margin: 2rem 0;
-        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.65);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        cursor: zoom-in;
-        will-change: transform, opacity;
-        transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .article-content img:hover {
-        border-color: rgba(255, 77, 45, 0.5);
-        box-shadow: 0 24px 48px -12px rgba(255, 77, 45, 0.2);
-    }
+    .article-content { color: #262626; font-size: 1.05rem; line-height: 1.85; }
+    .article-content p { margin-bottom: 1.25rem; }
+    .article-content h2 { font-family: 'Big Shoulders Display', sans-serif; font-size: 2.25rem; font-weight: 900; text-transform: uppercase; color: #131B2B; line-height: 0.95; margin-top: 2.25rem; margin-bottom: 0.75rem; }
+    .article-content h3 { font-size: 1.25rem; font-weight: 700; color: #131B2B; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .article-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; }
+    .article-content ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.25rem; }
+    .article-content blockquote { border-left: 3px solid #607938; padding: 0.85rem 1.25rem; margin: 1.5rem 0; background-color: #F4F2EB; color: #131B2B; font-style: italic; }
+    .article-content pre { background-color: #131B2B; color: #EAE8DF; padding: 1rem 1.25rem; overflow-x: auto; font-size: 0.875rem; margin: 1.25rem 0; }
+    .article-content a { color: #607938; text-decoration: underline; font-weight: 600; }
+    .article-content img { display: block; width: 100%; max-height: 580px; object-fit: cover; margin: 2rem 0; border: 2px solid #607938; padding: 4px; background: #EAE8DF; cursor: zoom-in; }
 </style>
 @endsection

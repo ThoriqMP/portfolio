@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Portfolio Interactive Animations, Lenis Smooth Scroll, Swup & Custom Cursor
-   GPU-friendly (transform, opacity, clip-path only) + Reduced Motion Safe
+   Editorial Modernist Postcard & Print Monograph (daddyyankee.com Aesthetic)
+   Palette: Archival Cream #EAE8DF | Cerulean #2F4A63 | Cobalt #131B2B
+            Vermilion #607938 | Canary Yellow #5B91A3 | Ink #131B2B
    ========================================================================== */
 
 /* 1. Lenis Recommended Base Styles */
@@ -25,7 +26,7 @@ html.lenis body {
     pointer-events: none;
 }
 
-/* 2. Swup Page Transition Container & Curtain */
+/* 2. Swup Page Transition Container & Vermilion Curtain */
 #swup.transition-fade {
     transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     opacity: 1;
@@ -40,13 +41,101 @@ html.is-animating #swup.transition-fade {
     inset: 0;
     z-index: 9998;
     pointer-events: none;
-    background: #0a0a0a;
+    background: #28301c;
     transform: scaleY(0);
     transform-origin: bottom center;
     will-change: transform;
 }
 
-/* 3. Custom Magnetic Cursor (Desktop fine pointer only) */
+/* 3. Editorial Signature Flanked CTA (—— LABEL ——) */
+.editorial-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+    transition: gap 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.editorial-cta::before,
+.editorial-cta::after {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 1.5px;
+    background: currentColor;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-cta:hover {
+    gap: 1.45rem;
+}
+
+.editorial-cta:hover::before,
+.editorial-cta:hover::after {
+    width: 3.5rem;
+}
+
+/* 4. Postcard Stamp Borders & Film Grain */
+.postcard-frame-red {
+    border: 2px solid #607938;
+    padding: 6px;
+    background: #eae8df;
+}
+
+.postcard-frame-yellow {
+    border: 2px solid #5B91A3;
+    padding: 6px;
+    background: transparent;
+}
+
+.display-compressed {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.84;
+    letter-spacing: -0.02em;
+}
+
+.editorial-serif {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+}
+
+/* 5. Adaptive Fixed 5-Slot Header Contrast */
+#main-header {
+    transition: color 0.3s ease;
+}
+
+#main-header[data-contrast='light'] {
+    color: #ffffff;
+}
+
+#main-header[data-contrast='dark'] {
+    color: #131B2B;
+}
+
+/* Full-Screen Deep Forest Olive (#28301C) Menu Overlay */
+#editorial-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background-color: #28301c;
+    color: #eae8df;
+    clip-path: inset(0 0 100% 0);
+    pointer-events: none;
+    transition: clip-path 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+#editorial-menu-overlay.is-open {
+    clip-path: inset(0 0 0% 0);
+    pointer-events: auto;
+}
+
+/* 6. Custom Magnetic Cursor (Desktop fine pointer only) */
 #custom-cursor {
     position: fixed;
     inset: 0;
@@ -64,11 +153,11 @@ html.is-animating #swup.transition-fade {
     position: fixed;
     top: 0;
     left: 0;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 9999px;
-    border: 1.5px solid rgba(255, 77, 45, 0.65);
-    background: rgba(255, 77, 45, 0.04);
+    border: 1.5px solid #607938;
+    background: rgba(96, 121, 56, 0.05);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -77,8 +166,7 @@ html.is-animating #swup.transition-fade {
         width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+        border-color 0.25s ease;
 }
 
 .custom-cursor-dot {
@@ -88,43 +176,42 @@ html.is-animating #swup.transition-fade {
     width: 6px;
     height: 6px;
     border-radius: 9999px;
-    background: #ff4d2d;
+    background: #607938;
     will-change: transform, opacity;
     transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
 .custom-cursor-label {
-    font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif;
-    font-size: 9px;
-    font-weight: 800;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ffffff;
+    color: #5B91A3;
     opacity: 0;
-    transform: scale(0.7);
+    transform: scale(0.75);
     transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     white-space: nowrap;
 }
 
 #custom-cursor.is-hovering .custom-cursor-ring {
-    width: 52px;
-    height: 52px;
-    border-color: rgba(255, 77, 45, 0.95);
-    background: rgba(255, 77, 45, 0.12);
-    box-shadow: 0 0 24px rgba(255, 77, 45, 0.25);
+    width: 48px;
+    height: 48px;
+    border-color: #131B2B;
+    background: rgba(47, 74, 99, 0.1);
 }
 
 #custom-cursor.is-pressed .custom-cursor-ring {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
 }
 
 #custom-cursor.is-label-active .custom-cursor-ring {
-    width: 84px;
-    height: 84px;
-    background: rgba(255, 77, 45, 0.92);
-    border-color: rgba(255, 255, 255, 0.25);
-    box-shadow: 0 12px 35px rgba(255, 77, 45, 0.45);
+    width: 86px;
+    height: 86px;
+    background: #607938;
+    border-color: #5B91A3;
+    box-shadow: 0 12px 32px rgba(96, 121, 56, 0.35);
 }
 
 #custom-cursor.is-label-active .custom-cursor-dot {
@@ -136,26 +223,7 @@ html.is-animating #swup.transition-fade {
     transform: scale(1);
 }
 
-/* 4. Obsidian Dark Glass Header & Hero Helpers */
-.glass-header-obsidian {
-    background: rgba(10, 10, 14, 0.78);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
-}
-
-.gpu-layer {
-    will-change: transform, opacity;
-    transform: translateZ(0);
-}
-
-.split-line-mask {
-    overflow: hidden;
-    display: block;
-}
-
-/* 3D Perspective Tilt Card Specular Glare */
+/* 7. 3D Tilt & Marquee Helpers */
 [data-tilt-card] {
     transform-style: preserve-3d;
     will-change: transform;
@@ -170,21 +238,31 @@ html.is-animating #swup.transition-fade {
     transition: opacity 0.35s ease;
     background: radial-gradient(
         420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
-        rgba(255, 77, 45, 0.16),
-        rgba(255, 255, 255, 0.05) 35%,
+        rgba(91, 145, 163, 0.18),
+        rgba(96, 121, 56, 0.08) 40%,
         transparent 70%
     );
 }
 
-/* Marquee edge fade masks */
 .marquee-mask {
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
 
-/* 5. Accessibility: Respect Reduced Motion */
+.gpu-layer {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+}
+
+.split-line-mask {
+    overflow: hidden;
+    display: block;
+}
+
+/* 8. Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-    #swup.transition-fade {
+    #swup.transition-fade,
+    #editorial-menu-overlay {
         transition: none !important;
     }
 

@@ -91,18 +91,23 @@ export function initScrollAnimations() {
     }
 
     gsapContext = gsap.context(() => {
+        initEditorialHeader();
         initKineticTypography();
+        initPhotoUnmasks();
         initScrollReveals();
         initProjectCardHover();
         initProjectDetailAnimations();
         initTimelineSvg();
+        initOdometerTimeline();
         initDualMarquee();
         initTiltCards();
     });
 
-    // Responsive scroll animations (e.g., pinned horizontal gallery on desktop only)
+    // Responsive pinned scroll choreography (desktop only)
     gsapMatchMedia = gsap.matchMedia();
     gsapMatchMedia.add('(min-width: 1024px)', () => {
+        initPostcardHero();
+        initCobaltPosterPin();
         initHorizontalGallery();
     });
 
@@ -115,29 +120,65 @@ export function initScrollAnimations() {
 }
 
 /**
- * Kinetic typography reveal using GSAP SplitText.
+ * Kinetic typography reveal using GSAP SplitText (snappy char-by-char masked reveal).
  */
 function initKineticTypography() {
     const targets = document.querySelectorAll('[data-animate="kinetic"]');
     targets.forEach((el) => {
         const split = new SplitText(el, {
-            type: 'lines,words',
+            type: 'lines,chars',
             linesClass: 'split-line-mask',
         });
         splitInstances.push(split);
 
-        gsap.from(split.words, {
-            yPercent: 115,
-            opacity: 0,
+        gsap.from(split.chars, {
+            yPercent: 118,
             duration: 0.85,
-            stagger: 0.04,
-            ease: 'power4.out',
+            stagger: 0.018,
+            ease: 'expo.out',
             scrollTrigger: {
                 trigger: el,
-                start: 'top 88%',
+                start: 'top 86%',
                 once: true,
             },
         });
+    });
+}
+
+/**
+ * Editorial photo clip-path curtain unmask + subtle internal zoom-out ([data-photo-unmask]).
+ */
+function initPhotoUnmasks() {
+    const frames = document.querySelectorAll('[data-photo-unmask]');
+    frames.forEach((frame) => {
+        const img = frame.querySelector('img');
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: frame,
+                start: 'top 84%',
+                once: true,
+            },
+        });
+
+        tl.fromTo(
+            frame,
+            { clipPath: 'inset(100% 0% 0% 0%)' },
+            {
+                clipPath: 'inset(0% 0% 0% 0%)',
+                duration: 1.05,
+                ease: 'expo.out',
+                clearProps: 'clipPath',
+            }
+        );
+
+        if (img) {
+            tl.fromTo(
+                img,
+                { scale: 1.18 },
+                { scale: 1, duration: 1.2, ease: 'expo.out', clearProps: 'transform' },
+                0
+            );
+        }
     });
 }
 
@@ -460,6 +501,199 @@ function initTiltCards() {
             card.removeEventListener('pointermove', onMove);
             card.removeEventListener('pointerleave', onLeave);
         });
+    });
+}
+
+/**
+ * Adaptive 5-slot transparent header contrast + Full-Screen Vermilion Menu Overlay.
+ */
+function initEditorialHeader() {
+    const header = document.getElementById('main-header');
+    const toggleBtn = document.getElementById('editorial-menu-toggle');
+    const toggleLabel = document.getElementById('editorial-menu-label');
+    const overlay = document.getElementById('editorial-menu-overlay');
+    if (!header) return;
+
+    let savedContrast = header.dataset.contrast || 'light';
+
+    // Adaptive contrast based on current section [data-nav-theme]
+    const themedSections = document.querySelectorAll('[data-nav-theme]');
+    themedSections.forEach((sec) => {
+        const theme = sec.getAttribute('data-nav-theme') || 'dark';
+        ScrollTrigger.create({
+            trigger: sec,
+            start: 'top 64px',
+            end: 'bottom 64px',
+            onEnter: () => {
+                savedContrast = theme;
+                if (!overlay?.classList.contains('is-open')) {
+                    header.dataset.contrast = theme;
+                }
+            },
+            onEnterBack: () => {
+                savedContrast = theme;
+                if (!overlay?.classList.contains('is-open')) {
+                    header.dataset.contrast = theme;
+                }
+            },
+        });
+    });
+
+    // Menu overlay open/close
+    if (toggleBtn && overlay && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = 'true';
+
+        const setMenuOpen = (open) => {
+            overlay.classList.toggle('is-open', open);
+            overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+            toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (toggleLabel) toggleLabel.textContent = open ? 'CLOSE' : 'MENU';
+            header.dataset.contrast = open ? 'light' : savedContrast;
+
+            const lenis = window.PortfolioApp?.getLenis?.();
+            if (open) {
+                lenis?.stop?.();
+                document.body.style.overflow = 'hidden';
+            } else {
+                lenis?.start?.();
+                document.body.style.overflow = '';
+            }
+        };
+
+        toggleBtn.addEventListener('click', () => {
+            setMenuOpen(!overlay.classList.contains('is-open'));
+        });
+
+        overlay.querySelectorAll('.editorial-menu-link').forEach((link) => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+                setMenuOpen(false);
+            }
+        });
+    }
+}
+
+/**
+ * Signature Daddy Yankee Pinned Hero-to-Postcard transition:
+ * Pins full-bleed blue hero, scales into crimson-bordered postcard on Archival Cream,
+ * while giant cropped Vermilion Red typography slides in from left & right edges.
+ */
+function initPostcardHero() {
+    const heroWrapper = document.querySelector('[data-hero-postcard-wrap]');
+    const heroCard = document.querySelector('[data-hero-postcard]');
+    const flankLeft = document.querySelector('[data-flank-left]');
+    const flankRight = document.querySelector('[data-flank-right]');
+    if (!heroWrapper || !heroCard) return;
+
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: heroWrapper,
+            start: 'top top',
+            end: '+=110%',
+            pin: true,
+            scrub: 0.9,
+            anticipatePin: 1,
+        },
+    });
+
+    tl.to(
+        heroCard,
+        {
+            scale: 0.68,
+            boxShadow: '0 0 0 4px #607938, 0 32px 70px rgba(19, 27, 43, 0.22)',
+            ease: 'power2.inOut',
+        },
+        0
+    );
+
+    if (flankLeft) {
+        tl.to(flankLeft, { xPercent: 0, opacity: 1, ease: 'power2.out' }, 0.15);
+    }
+    if (flankRight) {
+        tl.to(flankRight, { xPercent: 0, opacity: 1, ease: 'power2.out' }, 0.15);
+    }
+}
+
+/**
+ * Pinned 3-Column Cobalt Poster counter-scroll (inspired by Daddy Yankee "19 | NO MER CY | 95").
+ */
+function initCobaltPosterPin() {
+    const section = document.querySelector('[data-poster-pin]');
+    if (!section) return;
+
+    const colLeft = section.querySelector('[data-poster-col="left"]');
+    const colCenter = section.querySelector('[data-poster-col="center"]');
+    const colRight = section.querySelector('[data-poster-col="right"]');
+
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: '+=115%',
+            pin: true,
+            scrub: 1,
+            anticipatePin: 1,
+        },
+    });
+
+    if (colLeft) {
+        tl.fromTo(colLeft, { yPercent: -32 }, { yPercent: 32, ease: 'none' }, 0);
+    }
+    if (colCenter) {
+        tl.fromTo(colCenter, { scale: 0.86 }, { scale: 1.08, ease: 'none' }, 0);
+    }
+    if (colRight) {
+        tl.fromTo(colRight, { yPercent: 32 }, { yPercent: -32, ease: 'none' }, 0);
+    }
+}
+
+/**
+ * Sticky Split-Screen Mechanical Odometer Year Roller for #experience.
+ * Directional vertical drum roll (rolls up on scroll down, rolls down on scroll up).
+ */
+function initOdometerTimeline() {
+    const yearDisplays = document.querySelectorAll('[data-odometer-year]');
+    const milestoneItems = document.querySelectorAll('[data-milestone-year]');
+    if (!yearDisplays.length || !milestoneItems.length) return;
+
+    milestoneItems.forEach((item) => {
+        const targetYear = item.getAttribute('data-milestone-year');
+        const group = item.getAttribute('data-milestone-group') || 'exp';
+        const display = document.querySelector(`[data-odometer-year="${group}"]`);
+        if (!targetYear || !display) return;
+
+        ScrollTrigger.create({
+            trigger: item,
+            start: 'top 52%',
+            end: 'bottom 48%',
+            onEnter: () => rollYear(display, targetYear, 1),
+            onEnterBack: () => rollYear(display, targetYear, -1),
+        });
+    });
+}
+
+function rollYear(el, nextYear, direction = 1) {
+    if (el.textContent.trim() === nextYear) return;
+
+    gsap.killTweensOf(el);
+    const outY = direction >= 0 ? -105 : 105;
+    const inY = direction >= 0 ? 105 : -105;
+
+    gsap.to(el, {
+        yPercent: outY,
+        duration: 0.24,
+        ease: 'power2.in',
+        onComplete: () => {
+            el.textContent = nextYear;
+            gsap.fromTo(
+                el,
+                { yPercent: inY },
+                { yPercent: 0, duration: 0.42, ease: 'expo.out' }
+            );
+        },
     });
 }
 

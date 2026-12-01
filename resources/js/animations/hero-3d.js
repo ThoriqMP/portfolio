@@ -72,53 +72,53 @@ export function initHero3D(selector = '[data-hero-3d]') {
     container.appendChild(renderer.domElement);
     container.dataset.hero3dState = 'active';
 
-    // Lighting setup (lightweight, high visual depth)
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+    // Editorial Sunlight & Modernist Print Lighting
+    const ambientLight = new THREE.AmbientLight(0xf8fafc, 1.1);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.PointLight(0xff4d2d, 18, 25);
-    keyLight.position.set(4, 3, 5);
+    const keyLight = new THREE.PointLight(0xf4ee51, 22, 28);
+    keyLight.position.set(4, 4, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x3b82f6, 14, 25);
-    rimLight.position.set(-4, -3, 3);
+    const rimLight = new THREE.PointLight(0xce4333, 16, 26);
+    rimLight.position.set(-4, -3, 4);
     scene.add(rimLight);
 
-    // Core 3D geometry group (Abstract Iridescent TorusKnot + Outer Wireframe Icosahedron)
+    // Core 3D geometry group (Sculptural Cobalt/Iridescent TorusKnot + Canary Wireframe Cage)
     meshGroup = new THREE.Group();
 
     const knotGeometry = new THREE.TorusKnotGeometry(
-        1.15,
-        0.34,
-        isMobile ? 96 : 160,
-        isMobile ? 16 : 28
+        1.1,
+        0.32,
+        isMobile ? 88 : 148,
+        isMobile ? 16 : 26
     );
     const knotMaterial = new THREE.MeshPhysicalMaterial({
-        color: 0x18181b,
-        emissive: 0x1e1b4b,
-        emissiveIntensity: 0.35,
-        metalness: 0.85,
-        roughness: 0.18,
-        iridescence: 0.9,
-        iridescenceIOR: 1.35,
+        color: 0x23458a,
+        emissive: 0x1d3b78,
+        emissiveIntensity: 0.25,
+        metalness: 0.45,
+        roughness: 0.22,
+        iridescence: 0.75,
+        iridescenceIOR: 1.3,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.12,
+        clearcoatRoughness: 0.14,
     });
     const knotMesh = new THREE.Mesh(knotGeometry, knotMaterial);
     meshGroup.add(knotMesh);
 
-    const cageGeometry = new THREE.IcosahedronGeometry(2.1, 1);
+    const cageGeometry = new THREE.IcosahedronGeometry(2.15, 1);
     const cageMaterial = new THREE.MeshBasicMaterial({
-        color: 0xff4d2d,
+        color: 0xf4ee51,
         wireframe: true,
         transparent: true,
-        opacity: 0.14,
+        opacity: 0.22,
     });
     const cageMesh = new THREE.Mesh(cageGeometry, cageMaterial);
     meshGroup.add(cageMesh);
 
-    // Subtle ambient starfield particles around the 3D sculpture
-    const particleCount = isMobile ? 60 : 130;
+    // Sunlit atmospheric particles
+    const particleCount = isMobile ? 55 : 110;
     const particlePositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
         particlePositions[i * 3] = (Math.random() - 0.5) * 9.5;
@@ -128,10 +128,10 @@ export function initHero3D(selector = '[data-hero-3d]') {
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
     const particleMaterial = new THREE.PointsMaterial({
-        color: 0xff7a5c,
-        size: isMobile ? 0.035 : 0.04,
+        color: 0xeae8df,
+        size: isMobile ? 0.035 : 0.042,
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.55,
     });
     const particles = new THREE.Points(particleGeometry, particleMaterial);
     scene.add(particles);
