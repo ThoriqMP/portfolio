@@ -206,18 +206,18 @@
                 </svg>
             </div>
 
-            <!-- Left 50% (Sticky Giant Odometer Year + Month — follows scroll smoothly!) -->
+            <!-- Left 50% (GSAP-Pinned Giant Odometer Year + Month — tracks full Experience list!) -->
             <div class="lg:col-span-6 lg:pr-12">
-                <div class="sticky top-16 lg:top-28 z-20 bg-[#EAE8DF]/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none py-3 lg:py-0 border-b border-[#131B2B]/15 lg:border-b-0 flex flex-row lg:flex-col items-baseline lg:items-start justify-between gap-2">
+                <div data-odometer-pin="exp" class="sticky top-16 lg:static z-20 bg-[#EAE8DF]/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none py-3 lg:py-0 border-b border-[#131B2B]/15 lg:border-b-0 flex flex-row lg:flex-col items-baseline lg:items-start justify-between gap-2">
                     <div>
-                        <div class="overflow-hidden">
-                            <span data-odometer-year="exp" class="display-compressed block text-7xl sm:text-8xl lg:text-[15rem] xl:text-[18rem] text-[#131B2B] leading-[0.82] select-none tabular-nums">
+                        <div class="overflow-hidden py-1" style="perspective: 900px;">
+                            <span data-odometer-year="exp" class="display-compressed block text-7xl sm:text-8xl lg:text-[15rem] xl:text-[18rem] text-[#131B2B] leading-[0.82] select-none tabular-nums will-change-transform">
                                 {{ $firstExpYear }}
                             </span>
                         </div>
                         @if (!empty($firstExpMonth))
-                            <div class="overflow-hidden mt-1.5 lg:mt-3">
-                                <span data-odometer-month="exp" class="block text-xs sm:text-sm lg:text-base font-bold uppercase tracking-[0.24em] text-[#607938] tabular-nums">
+                            <div class="overflow-hidden mt-1.5 lg:mt-3" style="perspective: 700px;">
+                                <span data-odometer-month="exp" class="block text-xs sm:text-sm lg:text-base font-bold uppercase tracking-[0.24em] text-[#607938] tabular-nums will-change-transform">
                                     {{ $firstExpMonth }}
                                 </span>
                             </div>
@@ -233,7 +233,7 @@
             </div>
 
             <!-- Right 50% (Scrolling Milestones) -->
-            <div class="lg:col-span-6 lg:pl-12 xl:pl-16 space-y-12">
+            <div data-odometer-list="exp" class="lg:col-span-6 lg:pl-12 xl:pl-16 space-y-12">
                 @if ($user->experiences && $user->experiences->count() > 0)
                     @foreach ($user->experiences as $exp)
                         @php
@@ -294,9 +294,9 @@
             </div>
 
             <div class="lg:col-span-6 lg:pr-12">
-                <div class="sticky top-16 lg:top-28 z-20 bg-[#EAE8DF]/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none py-3 lg:py-0 border-b border-[#131B2B]/15 lg:border-b-0 flex flex-row lg:flex-col items-baseline lg:items-start justify-between">
-                    <div class="overflow-hidden">
-                        <span data-odometer-year="edu" class="display-compressed block text-7xl sm:text-8xl lg:text-[15rem] xl:text-[18rem] text-[#607938] leading-[0.82] select-none tabular-nums">
+                <div data-odometer-pin="edu" class="sticky top-16 lg:static z-20 bg-[#EAE8DF]/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none py-3 lg:py-0 border-b border-[#131B2B]/15 lg:border-b-0 flex flex-row lg:flex-col items-baseline lg:items-start justify-between">
+                    <div class="overflow-hidden py-1" style="perspective: 900px;">
+                        <span data-odometer-year="edu" class="display-compressed block text-7xl sm:text-8xl lg:text-[15rem] xl:text-[18rem] text-[#607938] leading-[0.82] select-none tabular-nums will-change-transform">
                             {{ $firstEduYear }}
                         </span>
                     </div>
@@ -309,7 +309,7 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-6 lg:pl-12 xl:pl-16 space-y-12">
+            <div data-odometer-list="edu" class="lg:col-span-6 lg:pl-12 xl:pl-16 space-y-12">
                 @if ($user->educations && $user->educations->count() > 0)
                     @foreach ($user->educations as $edu)
                         <article data-timeline-card data-milestone-group="edu" data-milestone-year="{{ $edu->start_year }}" class="pb-10 border-b border-[#131B2B]/20 space-y-3 group">

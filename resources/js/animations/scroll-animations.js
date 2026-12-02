@@ -808,13 +808,38 @@ function initMobileProjectCards() {
 }
 
 /**
- * Sticky Split-Screen Mechanical Odometer Year Roller for #experience.
- * Directional vertical drum roll (rolls up on scroll down, rolls down on scroll up).
+ * GSAP-Pinned Split-Screen Mechanical 3D Odometer Year & Month Roller for #experience.
+ * - Uses ScrollTrigger pin (pinSpacing: false) on desktop so the giant Year + Month ALWAYS follows
+ *   all the way down to the last experience card (immune to CSS sticky quirks).
+ * - Deep 3D drum-roll (rotateX + vertical travel + blur/scale depth) on year & month transitions.
  */
 function initOdometerTimeline() {
     const yearDisplays = document.querySelectorAll('[data-odometer-year]');
     const milestoneItems = document.querySelectorAll('[data-milestone-year]');
     if (!yearDisplays.length || !milestoneItems.length) return;
+
+    // Pin each visible odometer column smoothly on Desktop (>= 1024px)
+    if (window.innerWidth >= 1024) {
+        ['exp', 'edu'].forEach((group) => {
+            const pinEl = document.querySelector(`[data-odometer-pin="${group}"]`);
+            const listEl = document.querySelector(`[data-odometer-list="${group}"]`);
+            const container = pinEl ? pinEl.closest('[data-timeline-container]') : null;
+            if (!pinEl || !listEl || !container) return;
+
+            ScrollTrigger.create({
+                trigger: container,
+                pin: pinEl,
+                pinSpacing: false,
+                start: 'top 116px',
+                end: () => {
+                    const travel = Math.max(listEl.offsetHeight - pinEl.offsetHeight - 24, 0);
+                    return `+=${travel}`;
+                },
+                invalidateOnRefresh: true,
+                refreshPriority: 25,
+            });
+        });
+    }
 
     milestoneItems.forEach((item) => {
         const targetYear = item.getAttribute('data-milestone-year');
@@ -826,37 +851,60 @@ function initOdometerTimeline() {
 
         ScrollTrigger.create({
             trigger: item,
-            start: 'top 52%',
-            end: 'bottom 48%',
+            start: 'top 56%',
+            end: 'bottom 44%',
             onEnter: () => {
                 rollYear(display, targetYear, 1);
-                if (monthDisplay && targetMonth) rollYear(monthDisplay, targetMonth, 1);
+                if (monthDisplay && targetMonth) rollYear(monthDisplay, targetMonth, 1, 0.06);
             },
             onEnterBack: () => {
                 rollYear(display, targetYear, -1);
-                if (monthDisplay && targetMonth) rollYear(monthDisplay, targetMonth, -1);
+                if (monthDisplay && targetMonth) rollYear(monthDisplay, targetMonth, -1, 0.06);
             },
         });
     });
 }
 
-function rollYear(el, nextYear, direction = 1) {
-    if (el.textContent.trim() === nextYear) return;
+function rollYear(el, nextValue, direction = 1, delay = 0) {
+    if (el.textContent.trim() === nextValue) return;
 
     gsap.killTweensOf(el);
-    const outY = direction >= 0 ? -105 : 105;
-    const inY = direction >= 0 ? 105 : -105;
+    const outY = direction >= 0 ? -115 : 115;
+    const inY = direction >= 0 ? 115 : -115;
+    const outRot = direction >= 0 ? 68 : -68;
+    const inRot = direction >= 0 ? -68 : 68;
 
     gsap.to(el, {
         yPercent: outY,
-        duration: 0.24,
-        ease: 'power2.in',
+        rotateX: outRot,
+        scale: 0.88,
+        opacity: 0.15,
+        filter: 'blur(4px)',
+        transformOrigin: '50% 50% -24px',
+        duration: 0.3,
+        delay,
+        ease: 'power3.in',
         onComplete: () => {
-            el.textContent = nextYear;
+            el.textContent = nextValue;
             gsap.fromTo(
                 el,
-                { yPercent: inY },
-                { yPercent: 0, duration: 0.42, ease: 'expo.out' }
+                {
+                    yPercent: inY,
+                    rotateX: inRot,
+                    scale: 0.86,
+                    opacity: 0.15,
+                    filter: 'blur(5px)',
+                },
+                {
+                    yPercent: 0,
+                    rotateX: 0,
+                    scale: 1,
+                    opacity: 1,
+                    filter: 'blur(0px)',
+                    duration: 0.62,
+                    ease: 'expo.out',
+                    clearProps: 'filter',
+                }
             );
         },
     });
