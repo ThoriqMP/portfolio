@@ -189,19 +189,14 @@
             @endforeach
         </div>
 
-        <!-- Center Monumental Staggered Kinetic Full Name -->
+        <!-- Center Monumental Centered Kinetic Full Name -->
         <div class="relative z-10 w-full flex flex-col items-center justify-center text-center px-2">
             @foreach ($nameParts as $nIdx => $word)
                 @php
-                    $offsetClass = match ($nIdx % 3) {
-                        0 => 'sm:-translate-x-10 md:-translate-x-16',
-                        1 => 'sm:translate-x-10 md:translate-x-20',
-                        default => 'sm:-translate-x-4 md:-translate-x-6',
-                    };
                     $colorClass = ($nIdx === 1) ? 'text-[#5B91A3]' : 'text-[#EAE8DF]';
                 @endphp
-                <div class="overflow-hidden py-0.5 {{ $offsetClass }}">
-                    <span class="kinetic-reveal-line display-compressed block text-[17vw] sm:text-[12vw] lg:text-[9.5vw] leading-[0.86] tracking-[-0.02em] {{ $colorClass }}"
+                <div class="overflow-hidden py-0.5 w-full flex justify-center">
+                    <span class="kinetic-reveal-line display-compressed block text-center text-[17vw] sm:text-[12vw] lg:text-[9.5vw] leading-[0.86] tracking-[-0.02em] {{ $colorClass }}"
                           data-kinetic-delay="{{ 120 + ($nIdx * 190) }}">
                         {{ $word }}
                     </span>
@@ -257,7 +252,7 @@
             <button type="button"
                     id="preloader-enter-btn"
                     class="kinetic-enter-btn inline-flex items-center gap-3 px-7 sm:px-9 py-3.5 rounded-full bg-[#EAE8DF] hover:bg-[#5B91A3] text-[#131B2B] hover:text-white border border-[#EAE8DF] font-bold text-xs sm:text-sm uppercase tracking-[0.22em] shadow-xl cursor-pointer">
-                <span>ENTER MONOGRAPH</span>
+                <span>ENTER PORTOFOLIO</span>
                 <span class="text-base leading-none">&crarr;</span>
             </button>
             <span class="text-[10px] uppercase tracking-[0.22em] text-[#EAE8DF]/55">
