@@ -55,6 +55,8 @@ function bootstrap() {
 
     const onPreloaderDone = () => {
         playHeroEntrance();
+        // Recalculate ScrollTrigger pin spacers cleanly once preloader dismisses
+        requestAnimationFrame(() => refreshScrollTriggers());
         // Fallback if preloader was skipped via prefers-reduced-motion
         if (!ambientAudio.getState().isPlaying) {
             ambientAudio.playWithFade({ unlockOnGesture: true, fadeMs: 1400 });

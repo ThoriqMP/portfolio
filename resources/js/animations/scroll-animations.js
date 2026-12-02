@@ -583,9 +583,10 @@ function initEditorialHeader() {
 }
 
 /**
- * Smooth Non-Blocking Hero-to-Postcard scroll transition:
- * Gently scales & rounds the full-bleed hero card as the user scrolls naturally
- * into Chapter 1 (#about) — no freezing/pin-hold and no abrupt section pop-up.
+ * Signature Pinned Hero-to-Postcard transition:
+ * Holds/pins the full-bleed hero in place while it scales down to 0.68 into a bordered postcard
+ * on Archival Cream, revealing the giant green flanking typography (THO / 26) behind it
+ * before smoothly releasing into Chapter 1 (#about).
  */
 function initPostcardHero() {
     const heroWrapper = document.querySelector('[data-hero-postcard-wrap]');
@@ -598,32 +599,34 @@ function initPostcardHero() {
         scrollTrigger: {
             trigger: heroWrapper,
             start: 'top top',
-            end: 'bottom top',
-            scrub: 0.6,
+            end: '+=100%',
+            pin: true,
+            scrub: 0.75,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
         },
     });
 
     tl.to(
         heroCard,
         {
-            scale: 0.92,
-            borderRadius: '24px',
-            boxShadow: '0 0 0 3px #607938, 0 28px 60px rgba(19, 27, 43, 0.22)',
-            ease: 'none',
+            scale: 0.68,
+            boxShadow: '0 0 0 4px #607938, 0 32px 70px rgba(19, 27, 43, 0.22)',
+            ease: 'power2.inOut',
         },
         0
     );
 
     if (flankLeft) {
-        tl.to(flankLeft, { xPercent: 0, opacity: 0.85, ease: 'power2.out' }, 0.05);
+        tl.to(flankLeft, { xPercent: 0, opacity: 1, ease: 'power2.out' }, 0.12);
     }
     if (flankRight) {
-        tl.to(flankRight, { xPercent: 0, opacity: 0.85, ease: 'power2.out' }, 0.05);
+        tl.to(flankRight, { xPercent: 0, opacity: 1, ease: 'power2.out' }, 0.12);
     }
 }
 
 /**
- * Smooth 3-Column Cobalt Poster counter-scroll (non-blocking natural scroll).
+ * Pinned 3-Column Cobalt Poster counter-scroll.
  */
 function initCobaltPosterPin() {
     const section = document.querySelector('[data-poster-pin]');
@@ -636,20 +639,23 @@ function initCobaltPosterPin() {
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: section,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.75,
+            start: 'top top',
+            end: '+=105%',
+            pin: true,
+            scrub: 0.85,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
         },
     });
 
     if (colLeft) {
-        tl.fromTo(colLeft, { yPercent: -18 }, { yPercent: 18, ease: 'none' }, 0);
+        tl.fromTo(colLeft, { yPercent: -28 }, { yPercent: 28, ease: 'none' }, 0);
     }
     if (colCenter) {
-        tl.fromTo(colCenter, { scale: 0.92 }, { scale: 1.04, ease: 'none' }, 0);
+        tl.fromTo(colCenter, { scale: 0.88 }, { scale: 1.06, ease: 'none' }, 0);
     }
     if (colRight) {
-        tl.fromTo(colRight, { yPercent: 18 }, { yPercent: -18, ease: 'none' }, 0);
+        tl.fromTo(colRight, { yPercent: 28 }, { yPercent: -28, ease: 'none' }, 0);
     }
 }
 
