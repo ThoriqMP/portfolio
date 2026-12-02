@@ -613,7 +613,7 @@
     @include('partials.navbar')
 
     <!-- Main Content (Swup Transition Container) -->
-    <main id="swup" class="transition-fade flex-grow w-full max-w-full overflow-x-hidden">
+    <main id="swup" class="transition-fade flex-grow w-full max-w-full overflow-x-clip">
         @yield('content')
     </main>
 

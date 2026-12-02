@@ -5,9 +5,13 @@
     $firstName = strtoupper(explode(' ', $user->name ?? 'THORIQ')[0]);
     $fullName = strtoupper($user->name ?? 'THORIQ MUHAMMAD PASYA');
     $ghUsername = $user->github_username ?? 'ThoriqMP';
-    $firstExpYear = ($user->experiences && $user->experiences->count() > 0 && $user->experiences->first()->start_date)
-        ? $user->experiences->first()->start_date->format('Y')
+    $firstExp = ($user->experiences && $user->experiences->count() > 0) ? $user->experiences->first() : null;
+    $firstExpYear = ($firstExp && $firstExp->start_date)
+        ? $firstExp->start_date->format('Y')
         : date('Y');
+    $firstExpMonth = ($firstExp && $firstExp->start_date)
+        ? strtoupper($firstExp->start_date->format('M')) . ' — ' . ($firstExp->end_date ? strtoupper($firstExp->end_date->format('M Y')) : 'PRESENT')
+        : '';
     $firstEduYear = ($user->educations && $user->educations->count() > 0 && $user->educations->first()->start_year)
         ? $user->educations->first()->start_year
         : date('Y');
@@ -202,13 +206,22 @@
                 </svg>
             </div>
 
-            <!-- Left 50% (Sticky Giant Odometer Year — also sticks cleanly on mobile!) -->
+            <!-- Left 50% (Sticky Giant Odometer Year + Month — follows scroll smoothly!) -->
             <div class="lg:col-span-6 lg:pr-12">
-                <div class="sticky top-16 lg:top-28 z-20 bg-[#EAE8DF]/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none py-3 lg:py-0 border-b border-[#131B2B]/15 lg:border-b-0 flex flex-row lg:flex-col items-baseline lg:items-start justify-between">
-                    <div class="overflow-hidden">
-                        <span data-odometer-year="exp" class="display-compressed block text-7xl sm:text-8xl lg:text-[15rem] xl:text-[18rem] text-[#131B2B] leading-[0.82] select-none tabular-nums">
-                            {{ $firstExpYear }}
-                        </span>
+                <div class="sticky top-16 lg:top-28 z-20 bg-[#EAE8DF]/95 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none py-3 lg:py-0 border-b border-[#131B2B]/15 lg:border-b-0 flex flex-row lg:flex-col items-baseline lg:items-start justify-between gap-2">
+                    <div>
+                        <div class="overflow-hidden">
+                            <span data-odometer-year="exp" class="display-compressed block text-7xl sm:text-8xl lg:text-[15rem] xl:text-[18rem] text-[#131B2B] leading-[0.82] select-none tabular-nums">
+                                {{ $firstExpYear }}
+                            </span>
+                        </div>
+                        @if (!empty($firstExpMonth))
+                            <div class="overflow-hidden mt-1.5 lg:mt-3">
+                                <span data-odometer-month="exp" class="block text-xs sm:text-sm lg:text-base font-bold uppercase tracking-[0.24em] text-[#607938] tabular-nums">
+                                    {{ $firstExpMonth }}
+                                </span>
+                            </div>
+                        @endif
                     </div>
                     <div class="flex items-center gap-3 lg:mt-4">
                         <span class="hidden sm:inline-block w-8 h-[1.5px] bg-[#607938]"></span>
@@ -225,13 +238,22 @@
                     @foreach ($user->experiences as $exp)
                         @php
                             $expYear = $exp->start_date ? $exp->start_date->format('Y') : date('Y');
+                            $expStartLabel = $exp->start_date ? $exp->start_date->format('M Y') : $expYear;
+                            $expEndLabel = $exp->end_date ? $exp->end_date->format('M Y') : 'Present';
+                            $expMonthRange = $exp->start_date
+                                ? strtoupper($exp->start_date->format('M')) . ' — ' . ($exp->end_date ? strtoupper($exp->end_date->format('M Y')) : 'PRESENT')
+                                : $expYear;
                         @endphp
-                        <article data-timeline-card data-milestone-group="exp" data-milestone-year="{{ $expYear }}" class="pb-10 border-b border-[#131B2B]/20 space-y-3 group">
+                        <article data-timeline-card
+                                 data-milestone-group="exp"
+                                 data-milestone-year="{{ $expYear }}"
+                                 data-milestone-month="{{ $expMonthRange }}"
+                                 class="pb-10 border-b border-[#131B2B]/20 space-y-3 group">
                             <div class="flex items-baseline justify-between gap-4">
-                                <span class="editorial-serif text-xl text-[#607938]">
-                                    {{ $expYear }} &mdash; {{ $exp->end_date ? $exp->end_date->format('Y') : 'Present' }}
+                                <span class="editorial-serif text-xl text-[#607938] whitespace-nowrap">
+                                    {{ $expStartLabel }} &mdash; {{ $expEndLabel }}
                                 </span>
-                                <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#131B2B]">
+                                <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#131B2B] text-right">
                                     {{ $exp->company_name }}
                                 </span>
                             </div>

@@ -818,16 +818,24 @@ function initOdometerTimeline() {
 
     milestoneItems.forEach((item) => {
         const targetYear = item.getAttribute('data-milestone-year');
+        const targetMonth = item.getAttribute('data-milestone-month');
         const group = item.getAttribute('data-milestone-group') || 'exp';
         const display = document.querySelector(`[data-odometer-year="${group}"]`);
+        const monthDisplay = document.querySelector(`[data-odometer-month="${group}"]`);
         if (!targetYear || !display) return;
 
         ScrollTrigger.create({
             trigger: item,
             start: 'top 52%',
             end: 'bottom 48%',
-            onEnter: () => rollYear(display, targetYear, 1),
-            onEnterBack: () => rollYear(display, targetYear, -1),
+            onEnter: () => {
+                rollYear(display, targetYear, 1);
+                if (monthDisplay && targetMonth) rollYear(monthDisplay, targetMonth, 1);
+            },
+            onEnterBack: () => {
+                rollYear(display, targetYear, -1);
+                if (monthDisplay && targetMonth) rollYear(monthDisplay, targetMonth, -1);
+            },
         });
     });
 }
