@@ -41,19 +41,30 @@ function bootstrap() {
     bindAudioToggleButton(document.getElementById('editorial-audio-toggle'), {
         labelOn: 'SOUND ON',
         labelOff: 'SOUND OFF',
+        labelWaiting: 'TAP FOR SOUND',
     });
+
+    // Trigger ambient audio synchronously inside the ENTER MONOGRAPH click/Enter gesture
+    window.addEventListener(
+        'editorial:enter',
+        () => {
+            ambientAudio.playWithFade({ unlockOnGesture: false, fadeMs: 1400 });
+        },
+        { once: true }
+    );
 
     const onPreloaderDone = () => {
         playHeroEntrance();
-        // Start ambient acoustic music when first-load preloader finishes
-        // (with graceful first-gesture unlock if browser blocks unmuted autoplay)
-        ambientAudio.playWithFade({ unlockOnGesture: true, fadeMs: 1600 });
+        // Fallback if preloader was skipped via prefers-reduced-motion
+        if (!ambientAudio.getState().isPlaying) {
+            ambientAudio.playWithFade({ unlockOnGesture: true, fadeMs: 1400 });
+        }
     };
 
     if (document.body.classList.contains('page-loaded')) {
-        ambientAudio.playWithFade({ unlockOnGesture: true, fadeMs: 1600 });
+        ambientAudio.playWithFade({ unlockOnGesture: true, fadeMs: 1400 });
     } else {
-        // Trigger Hero kinetic typography & ambient music right as Preloader curtain wipes upward
+        // Trigger Hero kinetic typography right as Preloader curtain wipes upward
         window.addEventListener('portfolio:preloader:done', onPreloaderDone, { once: true });
     }
 
