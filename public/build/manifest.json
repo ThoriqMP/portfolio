@@ -1,6 +1,6 @@
 {
-  "_ambient-audio-DAppiP5y.js": {
-    "file": "assets/ambient-audio-DAppiP5y.js",
+  "_ambient-audio-DwQSrpVx.js": {
+    "file": "assets/ambient-audio-DwQSrpVx.js",
     "name": "ambient-audio"
   },
   "_gsap-fFbKpyM1.js": {
@@ -43,7 +43,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BTqVPI-1.js",
+    "file": "assets/app-DpLAo1Bg.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -51,18 +51,18 @@
       "_navigation-BT5SExR9.js",
       "_gsap-fFbKpyM1.js",
       "_three-Bc9xmiFi.js",
-      "_ambient-audio-DAppiP5y.js"
+      "_ambient-audio-DwQSrpVx.js"
     ]
   },
   "resources/js/sticker-canvas.js": {
-    "file": "assets/sticker-canvas-1B5PrVNp.js",
+    "file": "assets/sticker-canvas-83RjZL5f.js",
     "name": "sticker-canvas",
     "src": "resources/js/sticker-canvas.js",
     "isEntry": true,
     "imports": [
       "_three-Bc9xmiFi.js",
       "_gsap-fFbKpyM1.js",
-      "_ambient-audio-DAppiP5y.js"
+      "_ambient-audio-DwQSrpVx.js"
     ]
   }
 }

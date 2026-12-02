@@ -2,7 +2,7 @@
  * Shared Ambient Audio Controller (Rich & Luxurious Acoustic Ambient)
  * - Smooth fade-in / fade-out volume ramping
  * - Singleton on window.__AMBIENT_AUDIO__ so music persists smoothly across Swup transitions
- * - Graceful autoplay fallback (unlocks on first user gesture if browser blocks unmuted autoplay)
+ * - Graceful Chrome/Safari autoplay unlock on first user gesture (without double-toggling sound buttons)
  */
 
 const AUDIO_SRC = '/audio/ambient-acoustic.mp3';
@@ -56,26 +56,37 @@ function createController() {
         fadeRaf = requestAnimationFrame(step);
     };
 
+    const detachGestureUnlock = () => {
+        window.removeEventListener('click', onGestureUnlock, true);
+        window.removeEventListener('keydown', onGestureUnlock, true);
+        window.removeEventListener('touchstart', onGestureUnlock, true);
+        waitingForGesture = false;
+    };
+
+    const onGestureUnlock = (e) => {
+        // Ignore clicks on the toggle button itself so it doesn't double-toggle
+        if (e && e.target && typeof e.target.closest === 'function') {
+            if (e.target.closest('[data-ambient-toggle]')) {
+                return;
+            }
+        }
+
+        detachGestureUnlock();
+        if (!isMutedByUser && !isPlaying) {
+            playWithFade({ unlockOnGesture: false, fadeMs: 1100 });
+        } else {
+            notify();
+        }
+    };
+
     const attachGestureUnlock = () => {
         if (waitingForGesture) return;
         waitingForGesture = true;
         notify();
 
-        const unlock = () => {
-            window.removeEventListener('pointerdown', unlock, true);
-            window.removeEventListener('keydown', unlock, true);
-            window.removeEventListener('touchstart', unlock, true);
-            waitingForGesture = false;
-            if (!isMutedByUser) {
-                playWithFade({ unlockOnGesture: false });
-            } else {
-                notify();
-            }
-        };
-
-        window.addEventListener('pointerdown', unlock, true);
-        window.addEventListener('keydown', unlock, true);
-        window.addEventListener('touchstart', unlock, true);
+        window.addEventListener('click', onGestureUnlock, true);
+        window.addEventListener('keydown', onGestureUnlock, true);
+        window.addEventListener('touchstart', onGestureUnlock, true);
     };
 
     const playWithFade = ({ unlockOnGesture = true, fadeMs = 1400 } = {}) => {
@@ -85,8 +96,8 @@ function createController() {
         if (playPromise && typeof playPromise.then === 'function') {
             playPromise
                 .then(() => {
+                    detachGestureUnlock();
                     isPlaying = true;
-                    waitingForGesture = false;
                     rampVolume(TARGET_VOLUME, fadeMs);
                     notify();
                 })
@@ -99,6 +110,7 @@ function createController() {
                     }
                 });
         } else {
+            detachGestureUnlock();
             isPlaying = true;
             rampVolume(TARGET_VOLUME, fadeMs);
             notify();
@@ -106,8 +118,8 @@ function createController() {
     };
 
     const pauseWithFade = (fadeMs = 450) => {
+        detachGestureUnlock();
         isMutedByUser = true;
-        waitingForGesture = false;
         isPlaying = false;
         notify();
 
@@ -117,6 +129,7 @@ function createController() {
     };
 
     const toggle = () => {
+        detachGestureUnlock();
         if (isPlaying) {
             pauseWithFade(400);
         } else {
@@ -149,19 +162,28 @@ export function getAmbientAudio() {
 }
 
 /**
- * Mount a clean Sound ON/OFF toggle button into an existing DOM element or floating container.
+ * Mount a clean Sound ON/OFF toggle button into an existing DOM element.
  */
-export function bindAudioToggleButton(btn, { labelOn = 'SOUND ON', labelOff = 'SOUND OFF' } = {}) {
+export function bindAudioToggleButton(
+    btn,
+    { labelOn = 'SOUND ON', labelOff = 'SOUND OFF', labelWaiting = 'TAP FOR SOUND' } = {}
+) {
     if (!btn) return;
+    btn.setAttribute('data-ambient-toggle', '1');
     const ctrl = getAmbientAudio();
 
-    const render = ({ isPlaying }) => {
+    const render = ({ isPlaying, waitingForGesture }) => {
         btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
         btn.classList.toggle('is-playing', isPlaying);
+        btn.classList.toggle('animate-pulse', !isPlaying && waitingForGesture);
 
         const labelEl = btn.querySelector('[data-audio-label]');
         if (labelEl) {
-            labelEl.textContent = isPlaying ? labelOn : labelOff;
+            labelEl.textContent = isPlaying
+                ? labelOn
+                : waitingForGesture
+                    ? labelWaiting
+                    : labelOff;
         }
 
         const iconOn = btn.querySelector('[data-audio-icon="on"]');
