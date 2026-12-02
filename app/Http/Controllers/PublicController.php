@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Project;
 use App\Models\Testimonial;
+use App\Services\ThemeManager;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 
@@ -46,10 +47,16 @@ class PublicController extends Controller
             $testimonials = collect();
         }
 
+        $theme = ThemeManager::current();
+
+        if ($theme === 'editorial') {
+            return view('public.themes.editorial.index', compact('user', 'testimonials'));
+        }
+
         // Build dynamic 3D Sticker Canvas JSON payload (zero DB schema changes)
         $canvasItems = $this->buildCanvasItems($user, $testimonials);
 
-        return view('public.index', compact('user', 'testimonials', 'canvasItems'));
+        return view('public.themes.sticker3d.index', compact('user', 'testimonials', 'canvasItems'));
     }
 
     /**
@@ -365,7 +372,9 @@ class PublicController extends Controller
         $user = $project->user;
         $slides = $project->carousel_slides;
         
-        return view('public.projects.show', compact('project', 'user', 'slides'));
+        $theme = ThemeManager::current();
+
+        return view("public.themes.{$theme}.show", compact('project', 'user', 'slides'));
     }
 
     /**

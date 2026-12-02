@@ -97,6 +97,86 @@
         </div>
     </div>
 
+    <!-- Safe 1-Click Public Theme Switcher -->
+    <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+            <div>
+                <div class="inline-flex items-center gap-2 mb-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Live Theme Control</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 tracking-tight">Tampilan Tema Publik</h3>
+                <p class="text-xs text-slate-500 font-medium mt-0.5">Ganti desain website utama secara instan dari HP atau laptop tanpa SSH &amp; tanpa mengubah database.</p>
+            </div>
+            <a href="/" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition self-start sm:self-center">
+                <span>Lihat Live Website</span>
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            @foreach ($themes as $themeKey => $themeInfo)
+                @php
+                    $isActive = ($activeTheme ?? 'sticker3d') === $themeKey;
+                @endphp
+                <div class="relative rounded-2xl border-2 transition duration-200 overflow-hidden flex flex-col justify-between {{ $isActive ? 'border-emerald-500 bg-emerald-50/30 shadow-sm' : 'border-slate-200 bg-slate-50/40 hover:border-slate-300' }}">
+                    <!-- Mini Visual Preview Strip -->
+                    <div class="h-24 w-full bg-gradient-to-br {{ $themeInfo['preview_bg'] }} p-4 flex items-start justify-between relative overflow-hidden">
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold tracking-wider uppercase bg-black/75 text-white backdrop-blur-sm">
+                            {{ $themeInfo['badge'] }}
+                        </span>
+
+                        @if ($isActive)
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-white shadow-sm">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                                AKTIF
+                            </span>
+                        @endif
+
+                        <!-- Palette Dots -->
+                        <div class="absolute bottom-3 left-4 flex items-center gap-1.5">
+                            @foreach ($themeInfo['palette'] as $hex)
+                                <span class="w-4 h-4 rounded-full border border-white/80 shadow-xs" style="background-color: {{ $hex }};" title="{{ $hex }}"></span>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <!-- Card Details & Action -->
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <h4 class="text-base font-extrabold text-slate-900 tracking-tight">{{ $themeInfo['name'] }}</h4>
+                            <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">{{ $themeInfo['tagline'] }}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200/70">
+                            @if ($isActive)
+                                <div class="w-full py-2.5 px-4 rounded-xl bg-emerald-600/10 border border-emerald-600/20 text-emerald-800 text-xs font-bold flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                    </svg>
+                                    Sedang Digunakan di Website Publik
+                                </div>
+                            @else
+                                <form action="{{ url('/cms/theme') }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="theme" value="{{ $themeKey }}">
+                                    <button type="submit" class="w-full brutal-btn-admin text-xs py-2.5">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                                        </svg>
+                                        Aktifkan Tema {{ $themeInfo['name'] }}
+                                    </button>
+                                </form>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
     <!-- Quick Actions Section -->
     <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
         <div class="flex items-center justify-between mb-6">
