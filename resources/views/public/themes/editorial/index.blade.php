@@ -345,67 +345,80 @@
             $src = ($proj->image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($proj->image_path))
                 ? asset('storage/' . $proj->image_path)
                 : $posterPresetImages[$pIdx % count($posterPresetImages)];
-            $posterWallImages[] = ['src' => $src, 'title' => $proj->title];
+            $posterWallImages[] = [
+                'src' => $src,
+                'title' => $proj->title,
+                'num' => str_pad($pIdx + 1, 2, '0', STR_PAD_LEFT),
+            ];
         }
     }
     if (empty($posterWallImages)) {
         foreach ($posterPresetImages as $idx => $src) {
-            $posterWallImages[] = ['src' => $src, 'title' => 'Project ' . ($idx + 1)];
+            $posterWallImages[] = [
+                'src' => $src,
+                'title' => 'Selected Project ' . ($idx + 1),
+                'num' => str_pad($idx + 1, 2, '0', STR_PAD_LEFT),
+            ];
         }
     }
-    // Ensure at least 9 posters so 3 columns x 3 posters fill the tall reverse-scroll reel
     $basePosterCount = count($posterWallImages);
-    while (count($posterWallImages) < 9) {
+    while (count($posterWallImages) < 6) {
         $posterWallImages[] = $posterWallImages[count($posterWallImages) % $basePosterCount];
     }
     $posterCols = [
-        array_slice($posterWallImages, 0, 3),
-        array_slice($posterWallImages, 3, 3),
-        array_slice($posterWallImages, 6, 3),
+        array_slice($posterWallImages, 0, 2),
+        array_slice($posterWallImages, 2, 2),
+        array_slice($posterWallImages, 4, 2),
     ];
 @endphp
 <section data-nav-theme="light" data-poster-pin class="relative min-h-[85vh] lg:min-h-screen flex items-center bg-[#131B2B] text-[#EAE8DF] py-20 lg:py-0 overflow-hidden">
-    <!-- Blurred Reverse-Scrolling Project Poster Background Layer -->
-    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
-        <div class="grid grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 px-4 sm:px-10 -my-24 h-[155%] items-start opacity-45 blur-[4px] scale-[1.03]">
-            @foreach ($posterCols as $cIdx => $colItems)
-                <div data-poster-reel="{{ $cIdx }}"
-                     class="flex flex-col gap-5 sm:gap-8 will-change-transform {{ $cIdx === 2 ? 'hidden lg:flex' : 'flex' }}">
-                    @foreach ($colItems as $pItem)
-                        <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#EAE8DF]/15 shadow-2xl bg-[#1E293B]">
-                            <img src="{{ $pItem['src'] }}"
-                                 alt=""
-                                 loading="lazy"
-                                 class="w-full h-full object-cover">
-                        </div>
-                    @endforeach
-                </div>
-            @endforeach
-        </div>
-
-        <!-- Soft Frosted Vignette so Foreground Typography Stays Crisp -->
-        <div class="absolute inset-0 bg-[#131B2B]/60 backdrop-blur-[2px]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(19,27,43,0.22)_0%,rgba(19,27,43,0.88)_100%)]"></div>
-    </div>
-
-    <div class="relative z-10 max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 w-full">
+    <!-- Layer 1 (Initially Crisp Pure Dark Blue + Typography, Gradually Blurs as Posters Glide Over It) -->
+    <div data-poster-backdrop class="relative z-10 max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 w-full will-change-[filter,transform,opacity]">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 text-center lg:text-left">
             <div data-poster-col="left" class="lg:col-span-3 flex justify-center lg:justify-start will-change-transform">
-                <span class="display-compressed text-[20vw] lg:text-[13vw] text-[#5B91A3] leading-none drop-shadow-[0_10px_28px_rgba(19,27,43,0.75)]">
+                <span class="display-compressed text-[20vw] lg:text-[13vw] text-[#5B91A3] leading-none">
                     20
                 </span>
             </div>
             <div data-poster-col="center" class="lg:col-span-6 text-center will-change-transform">
-                <span class="editorial-serif text-xl sm:text-2xl text-[#5B91A3] block mb-2 drop-shadow-[0_4px_12px_rgba(19,27,43,0.8)]">3. Selected Work</span>
-                <h2 data-animate="kinetic" class="display-compressed text-[18vw] sm:text-[14vw] lg:text-[10.5vw] text-[#EAE8DF] leading-[0.82] drop-shadow-[0_14px_36px_rgba(19,27,43,0.85)]">
+                <span class="editorial-serif text-xl sm:text-2xl text-[#5B91A3] block mb-2">3. Selected Work</span>
+                <h2 data-animate="kinetic" class="display-compressed text-[18vw] sm:text-[14vw] lg:text-[10.5vw] text-[#EAE8DF] leading-[0.82]">
                     BUILD<br>WITH<br>CRAFT
                 </h2>
             </div>
             <div data-poster-col="right" class="lg:col-span-3 flex justify-center lg:justify-end will-change-transform">
-                <span class="display-compressed text-[20vw] lg:text-[13vw] text-[#5B91A3] leading-none drop-shadow-[0_10px_28px_rgba(19,27,43,0.75)]">
+                <span class="display-compressed text-[20vw] lg:text-[13vw] text-[#5B91A3] leading-none">
                     {{ date('y') }}
                 </span>
             </div>
+        </div>
+    </div>
+
+    <!-- Layer 2 (Foreground Project Posters: Enter on Scroll & Glide Slowly Downward in Front of Blurred Backdrop) -->
+    <div class="absolute inset-0 z-20 overflow-hidden pointer-events-none select-none px-5 sm:px-10 lg:px-16" aria-hidden="true">
+        <div class="max-w-[1500px] mx-auto h-full grid grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 lg:gap-14 items-start">
+            @foreach ($posterCols as $cIdx => $colItems)
+                <div data-poster-reel="{{ $cIdx }}"
+                     class="flex flex-col gap-12 sm:gap-20 will-change-transform opacity-0 {{ $cIdx === 2 ? 'hidden lg:flex' : 'flex' }} {{ $cIdx === 1 ? 'mt-24 sm:mt-36' : ($cIdx === 2 ? 'mt-12 sm:mt-20' : '') }}">
+                    @foreach ($colItems as $pItem)
+                        <div class="bg-[#EAE8DF] p-2 sm:p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.65)] border border-[#EAE8DF]/40 rounded-sm">
+                            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#131B2B]">
+                                <img src="{{ $pItem['src'] }}"
+                                     alt="{{ $pItem['title'] }}"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover">
+                                <span class="absolute top-2 left-2 bg-[#131B2B]/85 text-[#EAE8DF] text-[10px] font-bold tracking-[0.2em] px-2 py-0.5">
+                                    {{ $pItem['num'] }}
+                                </span>
+                            </div>
+                            <div class="pt-2 px-1 flex items-center justify-between gap-2 text-[#131B2B]">
+                                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] truncate">{{ $pItem['title'] }}</span>
+                                <span class="editorial-serif text-xs text-[#607938] shrink-0">{{ date('Y') }}</span>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endforeach
         </div>
     </div>
 </section>

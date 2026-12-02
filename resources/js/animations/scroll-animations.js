@@ -626,14 +626,17 @@ function initPostcardHero() {
 }
 
 /**
- * Pinned 3-Column Cobalt Poster counter-scroll + Blurred Reverse-Scrolling Project Poster Wall.
- * When scrolling down, the section holds in place while blurred project posters glide slowly
- * downward (opposite direction of normal scroll) behind the crisp foreground typography.
+ * Pinned 3-Column Cobalt Poster:
+ * 1. Starts pure clean dark blue with crisp "20 | BUILD WITH CRAFT | 26" typography.
+ * 2. As user scrolls down (section stays pinned), crisp framed project posters enter ON TOP
+ *    and glide slowly DOWNWARD (opposite direction of scroll), while the background typography
+ *    progressively blurs & dims following the scroll!
  */
 function initCobaltPosterPin() {
     const section = document.querySelector('[data-poster-pin]');
     if (!section) return;
 
+    const backdrop = section.querySelector('[data-poster-backdrop]');
     const colLeft = section.querySelector('[data-poster-col="left"]');
     const colCenter = section.querySelector('[data-poster-col="center"]');
     const colRight = section.querySelector('[data-poster-col="right"]');
@@ -643,38 +646,48 @@ function initCobaltPosterPin() {
         scrollTrigger: {
             trigger: section,
             start: 'top top',
-            end: '+=155%',
+            end: '+=190%',
             pin: true,
-            scrub: 1.15,
+            scrub: 1.0,
             anticipatePin: 1,
             invalidateOnRefresh: true,
         },
     });
 
-    // Blurred project poster reels slowly gliding DOWNWARD (opposite of user's downward scroll)
-    const reelRanges = [
-        { from: -34, to: 14 },
-        { from: -24, to: 22 },
-        { from: -38, to: 12 },
+    // 1. Progressive blur & subtle dim on the dark blue typography backdrop as posters arrive
+    if (backdrop) {
+        tl.fromTo(
+            backdrop,
+            { filter: 'blur(0px)', opacity: 1, scale: 1 },
+            { filter: 'blur(10px)', opacity: 0.42, scale: 0.94, ease: 'power1.inOut', duration: 0.45 },
+            0.12
+        );
+    }
+
+    // 2. Crisp project posters glide ON TOP of the section, moving DOWNWARD (opposite of downward scroll)
+    const reelConfigs = [
+        { fromY: -115, toY: 110, start: 0.08 },
+        { fromY: -125, toY: 95, start: 0.14 },
+        { fromY: -110, toY: 115, start: 0.1 },
     ];
     reels.forEach((reel, idx) => {
-        const range = reelRanges[idx % reelRanges.length];
+        const cfg = reelConfigs[idx % reelConfigs.length];
         tl.fromTo(
             reel,
-            { yPercent: range.from },
-            { yPercent: range.to, ease: 'none' },
-            0
+            { yPercent: cfg.fromY, opacity: 1 },
+            { yPercent: cfg.toY, opacity: 1, ease: 'none', duration: 0.92 },
+            cfg.start
         );
     });
 
     if (colLeft) {
-        tl.fromTo(colLeft, { yPercent: -24 }, { yPercent: 24, ease: 'none' }, 0);
+        tl.fromTo(colLeft, { yPercent: -18 }, { yPercent: 18, ease: 'none', duration: 1 }, 0);
     }
     if (colCenter) {
-        tl.fromTo(colCenter, { scale: 0.9 }, { scale: 1.06, ease: 'none' }, 0);
+        tl.fromTo(colCenter, { scale: 0.94 }, { scale: 1.04, ease: 'none', duration: 1 }, 0);
     }
     if (colRight) {
-        tl.fromTo(colRight, { yPercent: 24 }, { yPercent: -24, ease: 'none' }, 0);
+        tl.fromTo(colRight, { yPercent: 18 }, { yPercent: -18, ease: 'none', duration: 1 }, 0);
     }
 }
 
@@ -706,6 +719,7 @@ function initCobaltPosterMobile() {
     const section = document.querySelector('[data-poster-pin]');
     if (!section) return;
 
+    const backdrop = section.querySelector('[data-poster-backdrop]');
     const colLeft = section.querySelector('[data-poster-col="left"]');
     const colCenter = section.querySelector('[data-poster-col="center"]');
     const colRight = section.querySelector('[data-poster-col="right"]');
@@ -714,18 +728,27 @@ function initCobaltPosterMobile() {
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: section,
-            start: 'top 85%',
+            start: 'top 65%',
             end: 'bottom 15%',
             scrub: 0.9,
         },
     });
 
+    if (backdrop) {
+        tl.fromTo(
+            backdrop,
+            { filter: 'blur(0px)', opacity: 1 },
+            { filter: 'blur(8px)', opacity: 0.45, ease: 'none', duration: 0.5 },
+            0.15
+        );
+    }
+
     reels.forEach((reel, idx) => {
         tl.fromTo(
             reel,
-            { yPercent: idx % 2 === 0 ? -24 : -16 },
-            { yPercent: idx % 2 === 0 ? 12 : 18, ease: 'none' },
-            0
+            { yPercent: idx % 2 === 0 ? -110 : -125, opacity: 1 },
+            { yPercent: idx % 2 === 0 ? 95 : 85, opacity: 1, ease: 'none', duration: 0.9 },
+            0.08
         );
     });
 
