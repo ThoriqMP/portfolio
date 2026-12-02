@@ -2,6 +2,7 @@ import { createStickerScene } from './sticker-engine/scene.js';
 import { animateToCollage, animateToFocus, animateToGrid } from './sticker-engine/choreography.js';
 import { openStickerModal, closeStickerModal } from './sticker-engine/modal.js';
 import { run3DLogoPreloader } from './sticker-engine/preloader3d.js';
+import { getAmbientAudio, bindAudioToggleButton } from './ambient-audio.js';
 
 /**
  * One-Page Interactive 3D Sticker Canvas — Main Controller (Fase 1–3)
@@ -196,6 +197,16 @@ function bootstrap() {
             state.engine = createStickerScene(stageEl, state.items);
         }
     };
+
+    // Initialize ambient acoustic audio: plays when user clicks ENTER on 3D preloader
+    const ambientAudio = getAmbientAudio();
+    bindAudioToggleButton(document.getElementById('hud-audio-toggle'), {
+        labelOn: 'SOUND ON',
+        labelOff: 'SOUND OFF',
+    });
+    window.addEventListener('sticker:enter', () => {
+        ambientAudio.playWithFade({ unlockOnGesture: true, fadeMs: 1400 });
+    });
 
     // Run 3D Logo Pop-Up & Light Flash preloader, then pop in the 3D Sticker Board!
     run3DLogoPreloader(mountBoard);

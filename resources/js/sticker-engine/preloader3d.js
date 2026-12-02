@@ -179,6 +179,9 @@ export function run3DLogoPreloader(onComplete) {
         if (isExiting || finished) return;
         isExiting = true;
 
+        // Fire synchronously inside user click/Enter gesture so ambient audio plays immediately
+        window.dispatchEvent(new CustomEvent('sticker:enter'));
+
         if (enterBtn) {
             enterBtn.disabled = true;
             gsap.to(enterBtn, { y: 10, opacity: 0, duration: 0.25, ease: 'power2.in' });

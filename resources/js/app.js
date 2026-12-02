@@ -8,6 +8,7 @@ import {
 } from './animations/scroll-animations.js';
 import { initCursor, destroyCursorTargets } from './animations/cursor.js';
 import { initPageTransitions, getSwup } from './animations/transitions.js';
+import { getAmbientAudio, bindAudioToggleButton } from './ambient-audio.js';
 
 /**
  * Initialize all interactive client-side modules for the currently mounted public page.
@@ -36,10 +37,25 @@ function destroyPage() {
 function bootstrap() {
     initPage();
 
-    // Trigger Hero kinetic typography right as Preloader curtain wipes upward
-    window.addEventListener('portfolio:preloader:done', () => {
-        playHeroEntrance();
+    const ambientAudio = getAmbientAudio();
+    bindAudioToggleButton(document.getElementById('editorial-audio-toggle'), {
+        labelOn: 'SOUND ON',
+        labelOff: 'SOUND OFF',
     });
+
+    const onPreloaderDone = () => {
+        playHeroEntrance();
+        // Start ambient acoustic music when first-load preloader finishes
+        // (with graceful first-gesture unlock if browser blocks unmuted autoplay)
+        ambientAudio.playWithFade({ unlockOnGesture: true, fadeMs: 1600 });
+    };
+
+    if (document.body.classList.contains('page-loaded')) {
+        ambientAudio.playWithFade({ unlockOnGesture: true, fadeMs: 1600 });
+    } else {
+        // Trigger Hero kinetic typography & ambient music right as Preloader curtain wipes upward
+        window.addEventListener('portfolio:preloader:done', onPreloaderDone, { once: true });
+    }
 
     initPageTransitions({
         onBeforeReplace: destroyPage,
