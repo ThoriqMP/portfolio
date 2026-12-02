@@ -60,9 +60,9 @@
     </script>
     
     <style>
-        /* Prevent any unwanted horizontal overflow */
+        /* Prevent unwanted horizontal overflow without breaking position: sticky */
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
             max-width: 100vw;
             width: 100%;
         }

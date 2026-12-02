@@ -583,9 +583,9 @@ function initEditorialHeader() {
 }
 
 /**
- * Signature Daddy Yankee Pinned Hero-to-Postcard transition:
- * Pins full-bleed blue hero, scales into crimson-bordered postcard on Archival Cream,
- * while giant cropped Vermilion Red typography slides in from left & right edges.
+ * Smooth Non-Blocking Hero-to-Postcard scroll transition:
+ * Gently scales & rounds the full-bleed hero card as the user scrolls naturally
+ * into Chapter 1 (#about) — no freezing/pin-hold and no abrupt section pop-up.
  */
 function initPostcardHero() {
     const heroWrapper = document.querySelector('[data-hero-postcard-wrap]');
@@ -598,33 +598,32 @@ function initPostcardHero() {
         scrollTrigger: {
             trigger: heroWrapper,
             start: 'top top',
-            end: '+=110%',
-            pin: true,
-            scrub: 0.9,
-            anticipatePin: 1,
+            end: 'bottom top',
+            scrub: 0.6,
         },
     });
 
     tl.to(
         heroCard,
         {
-            scale: 0.68,
-            boxShadow: '0 0 0 4px #607938, 0 32px 70px rgba(19, 27, 43, 0.22)',
-            ease: 'power2.inOut',
+            scale: 0.92,
+            borderRadius: '24px',
+            boxShadow: '0 0 0 3px #607938, 0 28px 60px rgba(19, 27, 43, 0.22)',
+            ease: 'none',
         },
         0
     );
 
     if (flankLeft) {
-        tl.to(flankLeft, { xPercent: 0, opacity: 1, ease: 'power2.out' }, 0.15);
+        tl.to(flankLeft, { xPercent: 0, opacity: 0.85, ease: 'power2.out' }, 0.05);
     }
     if (flankRight) {
-        tl.to(flankRight, { xPercent: 0, opacity: 1, ease: 'power2.out' }, 0.15);
+        tl.to(flankRight, { xPercent: 0, opacity: 0.85, ease: 'power2.out' }, 0.05);
     }
 }
 
 /**
- * Pinned 3-Column Cobalt Poster counter-scroll (inspired by Daddy Yankee "19 | NO MER CY | 95").
+ * Smooth 3-Column Cobalt Poster counter-scroll (non-blocking natural scroll).
  */
 function initCobaltPosterPin() {
     const section = document.querySelector('[data-poster-pin]');
@@ -637,22 +636,20 @@ function initCobaltPosterPin() {
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: section,
-            start: 'top top',
-            end: '+=115%',
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.75,
         },
     });
 
     if (colLeft) {
-        tl.fromTo(colLeft, { yPercent: -32 }, { yPercent: 32, ease: 'none' }, 0);
+        tl.fromTo(colLeft, { yPercent: -18 }, { yPercent: 18, ease: 'none' }, 0);
     }
     if (colCenter) {
-        tl.fromTo(colCenter, { scale: 0.86 }, { scale: 1.08, ease: 'none' }, 0);
+        tl.fromTo(colCenter, { scale: 0.92 }, { scale: 1.04, ease: 'none' }, 0);
     }
     if (colRight) {
-        tl.fromTo(colRight, { yPercent: 32 }, { yPercent: -32, ease: 'none' }, 0);
+        tl.fromTo(colRight, { yPercent: 18 }, { yPercent: -18, ease: 'none' }, 0);
     }
 }
 
