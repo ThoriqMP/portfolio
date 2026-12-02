@@ -626,7 +626,9 @@ function initPostcardHero() {
 }
 
 /**
- * Pinned 3-Column Cobalt Poster counter-scroll.
+ * Pinned 3-Column Cobalt Poster counter-scroll + Blurred Reverse-Scrolling Project Poster Wall.
+ * When scrolling down, the section holds in place while blurred project posters glide slowly
+ * downward (opposite direction of normal scroll) behind the crisp foreground typography.
  */
 function initCobaltPosterPin() {
     const section = document.querySelector('[data-poster-pin]');
@@ -635,27 +637,44 @@ function initCobaltPosterPin() {
     const colLeft = section.querySelector('[data-poster-col="left"]');
     const colCenter = section.querySelector('[data-poster-col="center"]');
     const colRight = section.querySelector('[data-poster-col="right"]');
+    const reels = section.querySelectorAll('[data-poster-reel]');
 
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: section,
             start: 'top top',
-            end: '+=105%',
+            end: '+=155%',
             pin: true,
-            scrub: 0.85,
+            scrub: 1.15,
             anticipatePin: 1,
             invalidateOnRefresh: true,
         },
     });
 
+    // Blurred project poster reels slowly gliding DOWNWARD (opposite of user's downward scroll)
+    const reelRanges = [
+        { from: -34, to: 14 },
+        { from: -24, to: 22 },
+        { from: -38, to: 12 },
+    ];
+    reels.forEach((reel, idx) => {
+        const range = reelRanges[idx % reelRanges.length];
+        tl.fromTo(
+            reel,
+            { yPercent: range.from },
+            { yPercent: range.to, ease: 'none' },
+            0
+        );
+    });
+
     if (colLeft) {
-        tl.fromTo(colLeft, { yPercent: -28 }, { yPercent: 28, ease: 'none' }, 0);
+        tl.fromTo(colLeft, { yPercent: -24 }, { yPercent: 24, ease: 'none' }, 0);
     }
     if (colCenter) {
-        tl.fromTo(colCenter, { scale: 0.88 }, { scale: 1.06, ease: 'none' }, 0);
+        tl.fromTo(colCenter, { scale: 0.9 }, { scale: 1.06, ease: 'none' }, 0);
     }
     if (colRight) {
-        tl.fromTo(colRight, { yPercent: 28 }, { yPercent: -28, ease: 'none' }, 0);
+        tl.fromTo(colRight, { yPercent: 24 }, { yPercent: -24, ease: 'none' }, 0);
     }
 }
 
@@ -690,14 +709,24 @@ function initCobaltPosterMobile() {
     const colLeft = section.querySelector('[data-poster-col="left"]');
     const colCenter = section.querySelector('[data-poster-col="center"]');
     const colRight = section.querySelector('[data-poster-col="right"]');
+    const reels = section.querySelectorAll('[data-poster-reel]');
 
     const tl = gsap.timeline({
         scrollTrigger: {
             trigger: section,
             start: 'top 85%',
             end: 'bottom 15%',
-            scrub: 0.7,
+            scrub: 0.9,
         },
+    });
+
+    reels.forEach((reel, idx) => {
+        tl.fromTo(
+            reel,
+            { yPercent: idx % 2 === 0 ? -24 : -16 },
+            { yPercent: idx % 2 === 0 ? 12 : 18, ease: 'none' },
+            0
+        );
     });
 
     if (colLeft) {

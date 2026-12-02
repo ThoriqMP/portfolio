@@ -330,24 +330,79 @@
 
 <!-- ====================================================================== -->
 <!-- ARCHETYPE B: PINNED FULL-BLEED COBALT KINETIC POSTER DIVIDER           -->
-<!-- Exact Daddy Yankee "19 | NO MER CY | 95" Counter-Scrolling Columns     -->
+<!-- Pinned with Blurred Reverse-Scrolling Project Poster Wall Behind Type  -->
 <!-- ====================================================================== -->
-<section data-nav-theme="light" data-poster-pin class="relative min-h-[75vh] lg:min-h-screen flex items-center bg-[#131B2B] text-[#EAE8DF] py-20 lg:py-0 overflow-hidden">
-    <div class="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 w-full">
+@php
+    $posterPresetImages = [
+        'https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=80',
+    ];
+    $posterWallImages = [];
+    if ($user->projects && $user->projects->count() > 0) {
+        foreach ($user->projects as $pIdx => $proj) {
+            $src = ($proj->image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($proj->image_path))
+                ? asset('storage/' . $proj->image_path)
+                : $posterPresetImages[$pIdx % count($posterPresetImages)];
+            $posterWallImages[] = ['src' => $src, 'title' => $proj->title];
+        }
+    }
+    if (empty($posterWallImages)) {
+        foreach ($posterPresetImages as $idx => $src) {
+            $posterWallImages[] = ['src' => $src, 'title' => 'Project ' . ($idx + 1)];
+        }
+    }
+    // Ensure at least 9 posters so 3 columns x 3 posters fill the tall reverse-scroll reel
+    $basePosterCount = count($posterWallImages);
+    while (count($posterWallImages) < 9) {
+        $posterWallImages[] = $posterWallImages[count($posterWallImages) % $basePosterCount];
+    }
+    $posterCols = [
+        array_slice($posterWallImages, 0, 3),
+        array_slice($posterWallImages, 3, 3),
+        array_slice($posterWallImages, 6, 3),
+    ];
+@endphp
+<section data-nav-theme="light" data-poster-pin class="relative min-h-[85vh] lg:min-h-screen flex items-center bg-[#131B2B] text-[#EAE8DF] py-20 lg:py-0 overflow-hidden">
+    <!-- Blurred Reverse-Scrolling Project Poster Background Layer -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 px-4 sm:px-10 -my-24 h-[155%] items-start opacity-45 blur-[4px] scale-[1.03]">
+            @foreach ($posterCols as $cIdx => $colItems)
+                <div data-poster-reel="{{ $cIdx }}"
+                     class="flex flex-col gap-5 sm:gap-8 will-change-transform {{ $cIdx === 2 ? 'hidden lg:flex' : 'flex' }}">
+                    @foreach ($colItems as $pItem)
+                        <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#EAE8DF]/15 shadow-2xl bg-[#1E293B]">
+                            <img src="{{ $pItem['src'] }}"
+                                 alt=""
+                                 loading="lazy"
+                                 class="w-full h-full object-cover">
+                        </div>
+                    @endforeach
+                </div>
+            @endforeach
+        </div>
+
+        <!-- Soft Frosted Vignette so Foreground Typography Stays Crisp -->
+        <div class="absolute inset-0 bg-[#131B2B]/60 backdrop-blur-[2px]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(19,27,43,0.22)_0%,rgba(19,27,43,0.88)_100%)]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 w-full">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 text-center lg:text-left">
             <div data-poster-col="left" class="lg:col-span-3 flex justify-center lg:justify-start will-change-transform">
-                <span class="display-compressed text-[20vw] lg:text-[13vw] text-[#5B91A3] leading-none">
+                <span class="display-compressed text-[20vw] lg:text-[13vw] text-[#5B91A3] leading-none drop-shadow-[0_10px_28px_rgba(19,27,43,0.75)]">
                     20
                 </span>
             </div>
             <div data-poster-col="center" class="lg:col-span-6 text-center will-change-transform">
-                <span class="editorial-serif text-xl sm:text-2xl text-[#5B91A3] block mb-2">3. Selected Work</span>
-                <h2 data-animate="kinetic" class="display-compressed text-[18vw] sm:text-[14vw] lg:text-[10.5vw] text-[#EAE8DF] leading-[0.82]">
+                <span class="editorial-serif text-xl sm:text-2xl text-[#5B91A3] block mb-2 drop-shadow-[0_4px_12px_rgba(19,27,43,0.8)]">3. Selected Work</span>
+                <h2 data-animate="kinetic" class="display-compressed text-[18vw] sm:text-[14vw] lg:text-[10.5vw] text-[#EAE8DF] leading-[0.82] drop-shadow-[0_14px_36px_rgba(19,27,43,0.85)]">
                     BUILD<br>WITH<br>CRAFT
                 </h2>
             </div>
             <div data-poster-col="right" class="lg:col-span-3 flex justify-center lg:justify-end will-change-transform">
-                <span class="display-compressed text-[20vw] lg:text-[13vw] text-[#5B91A3] leading-none">
+                <span class="display-compressed text-[20vw] lg:text-[13vw] text-[#5B91A3] leading-none drop-shadow-[0_10px_28px_rgba(19,27,43,0.75)]">
                     {{ date('y') }}
                 </span>
             </div>
