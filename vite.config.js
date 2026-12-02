@@ -8,7 +8,9 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/css/animations.css',
+                'resources/css/sticker-canvas.css',
                 'resources/js/app.js',
+                'resources/js/sticker-canvas.js',
             ],
             refresh: true,
         }),

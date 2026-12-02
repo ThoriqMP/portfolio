@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\SocialLinkController;
 // Public Home & SEO
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::get('/sitemap.xml', [PublicController::class, 'sitemap'])->name('sitemap');
+Route::get('/cv/download', [PublicController::class, 'downloadCv'])->name('public.cv.download');
 Route::get('/projects/{project}', [PublicController::class, 'showProject'])->name('projects.show');
 Route::post('/testimonials', [PublicController::class, 'storeTestimonial'])->name('testimonials.store');
 
@@ -25,6 +26,7 @@ Route::post('/cms/logout', [AuthController::class, 'logout'])->name('logout');
 // CMS Protected Admin Panel
 Route::middleware('auth')->prefix('cms')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/theme', [DashboardController::class, 'switchTheme'])->name('theme.switch');
     Route::post('projects/upload-content-image', [ProjectController::class, 'uploadContentImage'])->name('projects.uploadContentImage');
     Route::resource('projects', ProjectController::class);
     

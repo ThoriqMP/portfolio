@@ -7,8 +7,8 @@
     "file": "assets/navigation-BT5SExR9.js",
     "name": "navigation"
   },
-  "_three-3wUfPpCV.js": {
-    "file": "assets/three-3wUfPpCV.js",
+  "_three-Bc9xmiFi.js": {
+    "file": "assets/three-Bc9xmiFi.js",
     "name": "three"
   },
   "resources/css/animations.css": {
@@ -21,7 +21,7 @@
     "isEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-N0aw6Buw.css",
+    "file": "assets/app-C9fCMfUF.css",
     "name": "app",
     "names": [
       "app.css"
@@ -29,15 +29,34 @@
     "src": "resources/css/app.css",
     "isEntry": true
   },
+  "resources/css/sticker-canvas.css": {
+    "file": "assets/sticker-canvas-DkSMxgWB.css",
+    "name": "sticker-canvas",
+    "names": [
+      "sticker-canvas.css"
+    ],
+    "src": "resources/css/sticker-canvas.css",
+    "isEntry": true
+  },
   "resources/js/app.js": {
-    "file": "assets/app-CNhJOZm9.js",
+    "file": "assets/app-DtzYxpZ6.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "imports": [
       "_navigation-BT5SExR9.js",
       "_gsap-fFbKpyM1.js",
-      "_three-3wUfPpCV.js"
+      "_three-Bc9xmiFi.js"
+    ]
+  },
+  "resources/js/sticker-canvas.js": {
+    "file": "assets/sticker-canvas-rPK7aNhV.js",
+    "name": "sticker-canvas",
+    "src": "resources/js/sticker-canvas.js",
+    "isEntry": true,
+    "imports": [
+      "_three-Bc9xmiFi.js",
+      "_gsap-fFbKpyM1.js"
     ]
   }
 }
