@@ -145,13 +145,57 @@
             <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-[#637544] font-bold mb-2">
                 // WEAVING 3D STICKER CANVAS
             </span>
-            <h1 class="font-brand text-2xl sm:text-4xl font-black uppercase tracking-tight text-[#455230]">
+            <p class="font-brand text-2xl sm:text-4xl font-black uppercase tracking-tight text-[#455230]">
                 {{ $user->name ?? 'THORIQ MUHAMMAD PASYA' }}
-            </h1>
+            </p>
             <p class="font-mono text-xs text-[#637544] mt-2 max-w-md">
                 {{ count($canvasItems ?? []) }} dynamic items loaded from SQLite.
             </p>
         </div>
+
+        <!-- Semantic Accessible Portfolio Summary (for Screen Readers & Search Engine Crawlers indexing the 3D WebGL Canvas) -->
+        <section class="sr-only" aria-label="Ringkasan Portofolio {{ $user->name ?? 'Thoriq Muhammad Pasya' }}">
+            <h1>{{ $user->name ?? 'Thoriq Muhammad Pasya' }} — {{ $user->title ?? 'Fullstack Web Developer & UI/UX Designer' }}</h1>
+            <p>{{ strip_tags($user->bio ?? 'Portofolio resmi Thoriq Muhammad Pasya, Fullstack Web Developer dan UI/UX Designer berbasis di Kota Bogor, Jawa Barat, Indonesia.') }}</p>
+            <p>Lokasi: Kota Bogor, Jawa Barat, Indonesia.</p>
+
+            @if($user->projects && $user->projects->count() > 0)
+                <h2>Proyek Portofolio {{ $user->name ?? 'Thoriq Muhammad Pasya' }}</h2>
+                <ul>
+                    @foreach($user->projects as $project)
+                        <li>
+                            <a href="{{ route('projects.show', $project->id) }}">{{ $project->title }}</a>
+                            — {{ \Illuminate\Support\Str::limit(strip_tags($project->cv_description ?: $project->description), 160) }}
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
+            @if($user->experiences && $user->experiences->count() > 0)
+                <h2>Pengalaman Kerja</h2>
+                <ul>
+                    @foreach($user->experiences as $exp)
+                        <li>{{ $exp->position }} di {{ $exp->company_name }}</li>
+                    @endforeach
+                </ul>
+            @endif
+
+            @if($user->badges && $user->badges->count() > 0)
+                <h2>Keahlian Teknologi</h2>
+                <p>{{ $user->badges->pluck('name')->implode(', ') }}</p>
+            @endif
+
+            @if($user->socialLinks && $user->socialLinks->count() > 0)
+                <h2>Tautan Resmi &amp; Sosial Media</h2>
+                <ul>
+                    @foreach($user->socialLinks as $social)
+                        @if(!empty($social->link))
+                            <li><a href="{{ $social->link }}" rel="me noopener noreferrer">{{ $social->name }}</a></li>
+                        @endif
+                    @endforeach
+                </ul>
+            @endif
+        </section>
 
         <!-- Bottom Floating Archival Paper HUD Bar -->
         <div class="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
