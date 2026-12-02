@@ -91,6 +91,18 @@ export function initScrollAnimations() {
         return;
     }
 
+    // Register top-of-page pinned choreography FIRST so pin-spacer heights cascade cleanly top-to-bottom
+    gsapMatchMedia = gsap.matchMedia();
+    gsapMatchMedia.add('(min-width: 1024px)', () => {
+        initPostcardHero();
+        initCobaltPosterPin();
+    });
+
+    gsapMatchMedia.add('(max-width: 1023px)', () => {
+        initPostcardHeroMobile();
+        initCobaltPosterMobile();
+    });
+
     gsapContext = gsap.context(() => {
         initEditorialHeader();
         initKineticTypography();
@@ -105,24 +117,13 @@ export function initScrollAnimations() {
         initTiltCards();
     });
 
-    // Responsive scroll choreography: Desktop pinned + Mobile smooth scrubbed equivalents
-    gsapMatchMedia = gsap.matchMedia();
-    gsapMatchMedia.add('(min-width: 1024px)', () => {
-        initPostcardHero();
-        initCobaltPosterPin();
-    });
-
-    gsapMatchMedia.add('(max-width: 1023px)', () => {
-        initPostcardHeroMobile();
-        initCobaltPosterMobile();
-    });
-
     // If preloader is NOT active (e.g. after Swup navigation or skipped), play Hero immediately
     if (!document.body.classList.contains('preloader-active')) {
         playHeroEntrance();
     }
 
-    ScrollTrigger.refresh();
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh(true);
 }
 
 /**
@@ -236,6 +237,7 @@ function initHorizontalGallery() {
                 scrub: 1,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
+                refreshPriority: 10,
                 onUpdate: (self) => {
                     if (progressBar) {
                         progressBar.style.transform = `scaleX(${self.progress})`;
@@ -604,6 +606,7 @@ function initPostcardHero() {
             scrub: 0.75,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            refreshPriority: 30,
         },
     });
 
@@ -651,6 +654,7 @@ function initCobaltPosterPin() {
             scrub: 1.0,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            refreshPriority: 20,
         },
     });
 
