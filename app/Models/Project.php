@@ -22,6 +22,20 @@ class Project extends Model
     ];
 
     /**
+     * Automatically keep static public/sitemap.xml fresh for Nginx & Googlebot.
+     */
+    protected static function booted(): void
+    {
+        static::saved(function () {
+            \App\Services\SitemapGenerator::generate();
+        });
+
+        static::deleted(function () {
+            \App\Services\SitemapGenerator::generate();
+        });
+    }
+
+    /**
      * Get the user that owns the project.
      */
     public function user(): BelongsTo

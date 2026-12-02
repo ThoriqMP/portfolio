@@ -49,6 +49,11 @@ class PublicController extends Controller
 
         $theme = ThemeManager::current();
 
+        // Self-healing static sitemap.xml for Nginx servers that handle .xml directly
+        if (!file_exists(public_path('sitemap.xml'))) {
+            \App\Services\SitemapGenerator::generate();
+        }
+
         if ($theme === 'editorial') {
             return view('public.themes.editorial.index', compact('user', 'testimonials'));
         }
@@ -382,12 +387,9 @@ class PublicController extends Controller
      */
     public function sitemap()
     {
-        $projects = Project::orderBy('updated_at', 'desc')->get();
-        $user = User::first();
-
-        $content = view('public.sitemap', compact('projects', 'user'))->render();
+        $content = \App\Services\SitemapGenerator::generate();
 
         return response($content, 200)
-            ->header('Content-Type', 'text/xml');
+            ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 }
